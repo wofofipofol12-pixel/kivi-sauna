@@ -180,3 +180,13 @@ body.ready .hero .rv{opacity:1;transform:none}
 .doc a{color:var(--ember)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.split .w>span{opacity:1!important;transform:none!important}html{scroll-behavior:auto}.parallax{background-attachment:scroll}}
+.ticks.small{font-size:14.5px;margin-top:18px;gap:6px}
+.ticks.small li{padding-left:26px}.ticks.small li::before{width:14px}
+.btn.dark-btn{background:var(--ink);color:#fff}.btn.dark-btn:hover{background:var(--ember)}
+.btn.solid{background:var(--ink);color:#fff;border:0;cursor:pointer;justify-self:start}.btn.solid:hover{background:var(--ember)}
+.doc ul,.doc ol{padding-left:22px}.doc li{margin-bottom:8px}
+.cform{display:grid;gap:16px;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px)}
+.cform label{display:grid;gap:6px;font-weight:400;font-size:15px}
+.cform input,.cform textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1px solid #d9d2c8;border-radius:6px;background:var(--bg);min-height:48px;width:100%}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--ember);outline-offset:1px}
+.small-note{font-size:13.5px;color:var(--soft);margin:0}

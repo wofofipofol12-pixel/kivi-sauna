@@ -1,3 +1,3 @@
-# Kivi Sauna
+# Saunakeskus
 
-Static website for Kivi Sauna, deployed on Netlify.
+New design for saunakeskus.com (static site on Netlify).
