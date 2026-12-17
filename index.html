@@ -3,349 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kivi lakeside sauna</title>
-<meta name="claude:search" content="A one-page website for a traditional Finnish lakeside sauna. Visitors read about the wood-fired and smoke saunas, follow the löyly ritual step by step, compare prices and book a session with a form. It opens on an illustrated poster of a timber sauna cabin by a lake at dusk with birch trees and rising steam.">
+<title>Kivi Sauna · Finnish saunas, heaters and accessories</title>
+<meta name="description" content="Kivi Sauna sells Finnish outdoor saunas, sauna heaters and sauna accessories, with help from design to installation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#f5f1e8,#0c1a20);--ink:light-dark(#14262d,#eef2ee);--soft:light-dark(#4b5f66,#a9bcbf);
---lake:#0f4c5c;--deep:#0a3440;--birch:#f5f1e8;--ember:#e2462c;--wood:#b8773f;--card:light-dark(#fffdf8,#132a32);--line:light-dark(#ddd4c4,#23414b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
-h1{font-size:clamp(38px,6vw,64px);font-weight:800}
-h2{font-size:clamp(30px,4vw,46px);font-weight:800}
-h3{font-size:21px;font-weight:700}
-p{margin:0 0 1em;max-width:62ch}
-a{color:inherit}
-.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn.hot{background:var(--ember);color:#fff}
-.btn.ghost{border:2px solid currentColor;color:inherit;background:transparent}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
-
-/* nav */
-header{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--birch)}
-header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
-.logo{font:800 22px Outfit,sans-serif;text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:500;flex:none}
-nav a:hover{background:#ffffff1a}
-@media(max-width:760px){nav a.opt{display:none}}
-
-/* hero */
-.hero{background:var(--deep);color:var(--birch);position:relative;overflow:hidden;padding:0}
-.hero svg{display:block;width:100%;height:clamp(360px,58vh,620px)}
-.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 max(5vw,16px);max-width:1240px;margin:0 auto}
-.hero .txt>div{max-width:520px}
-.hero p{font-size:18px;color:#e7ecea}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-@media(max-width:700px){.hero .txt{position:static;padding:28px 16px 44px;background:var(--deep)}.hero svg{height:300px}}
-
-/* intro facts */
-.facts{background:var(--lake);color:var(--birch)}
-.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px}
-.facts b{display:block;font:800 clamp(34px,4vw,48px) Outfit,sans-serif;color:#fff}
-.facts span{color:#cfe0df}
-
-/* ritual */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;margin-top:28px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.step .ic{width:56px;height:56px;margin-bottom:14px}
-.step small{display:block;color:var(--ember);font-weight:600;margin-bottom:4px}
-.step p{color:var(--soft);margin:0}
-.temp{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:12px;align-items:center;margin:10px 0}
-.bar i{display:block;height:14px;border-radius:9px;background:linear-gradient(90deg,var(--wood),var(--ember))}
-.bar i.c{background:linear-gradient(90deg,#7fc4d4,#2a8aa3)}
-.bar em{font-style:normal;font-weight:600;text-align:right}
-@media(max-width:520px){.bar{grid-template-columns:6.5em minmax(0,1fr) 3.8em;font-size:14px}}
-
-/* saunas */
-.saunas{background:var(--deep);color:var(--birch)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:28px}
-.sc{background:#0f4553;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.sc svg{display:block;width:100%;height:170px}
-.sc div{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column}
-.sc p{color:#cfdcdb;flex:1}
-.sc .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #ffffff26;padding-top:12px;font-weight:600}
-.sc .meta b{color:#ffb39f}
-
-/* prices */
-.prices .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
-@media(max-width:860px){.prices .wrap{grid-template-columns:minmax(0,1fr)}}
-.plist{display:grid;gap:12px}
-.pr{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
-.pr div{flex:1}
-.pr strong{font:700 18px Outfit,sans-serif;display:block}
-.pr span{color:var(--soft);font-size:15px}
-.pr b{font:800 28px Outfit,sans-serif;white-space:nowrap}
-.pr.best{border:2px solid var(--ember)}
-.note{font-size:13.5px;color:var(--soft);margin-top:10px}
-
-/* booking */
-.book{background:var(--ember);color:#fff}
-.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
-@media(max-width:860px){.book .wrap{grid-template-columns:minmax(0,1fr)}}
-form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-form .full{grid-column:1/-1}
-@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,select,textarea{font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-textarea{min-height:90px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
-.chips input{min-height:0;width:18px;height:18px;accent-color:var(--ember)}
-#total{font:800 26px Outfit,sans-serif}
-#ok{display:none;background:var(--lake);color:#fff;border-radius:14px;padding:14px 16px}
-.book ul{padding-left:20px;margin:0}
-.book li{margin-bottom:8px}
-
-/* visit */
-.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
-.hours div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
-.hours b{font-weight:600}
-.faq details{border-bottom:1px solid var(--line);padding:12px 0}
-.faq summary{font-weight:600;cursor:pointer;min-height:32px}
-.faq p{color:var(--soft);margin:8px 0 0}
-
-footer{background:var(--deep);color:#cfdcdb}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between}
-footer strong{color:#fff;font:800 22px Outfit,sans-serif}
-
-@media(prefers-reduced-motion:no-preference){.steam{animation:rise 7s ease-in-out infinite}.steam.b{animation-delay:-3s}@keyframes rise{0%{transform:translateY(8px);opacity:0}30%{opacity:.75}100%{transform:translateY(-40px);opacity:0}}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header><div class="wrap">
-  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 5l12 10v12H3z" fill="#b8773f"/><path d="M3 15 15 5l12 10" fill="none" stroke="#f5f1e8" stroke-width="2.5"/><path d="M11 3c-2 2 2 3 0 5M18 2c-2 2 2 3 0 5" stroke="#e2462c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Kivi Sauna</a>
-  <nav aria-label="Main">
-    <a href="#ritual" class="opt">Ritual</a>
-    <a href="#saunas">Saunas</a>
-    <a href="#prices" class="opt">Prices</a>
-    <a href="#visit" class="opt">Visit</a>
-    <a href="#book">Book</a>
-    <a href="contact.html" class="opt">Contact</a>
-  </nav>
-</div></header>
-
 <section class="hero" id="top">
-  <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-label="A timber sauna cabin on a lake shore at dusk, with birch trees and steam rising from the chimney">
+  <svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3440"/><stop offset="1" stop-color="#f08a5d"/></linearGradient>
-      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a62"/><stop offset="1" stop-color="#0a3440"/></linearGradient>
-      <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient>
+      <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#3a3632"/><stop offset="1" stop-color="#4a4540"/></linearGradient>
+      <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6cf"/><stop offset=".55" stop-color="#8fa79b"/><stop offset="1" stop-color="#4d6457"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a3c"/><stop offset="1" stop-color="#2c241d"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb878" stop-opacity=".55"/><stop offset="1" stop-color="#ffb878" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect width="1440" height="420" fill="url(#sky)"/>
-    <circle cx="1040" cy="372" r="58" fill="#ffc98f" opacity=".85"/>
-    <!-- far hills -->
-    <path d="M0 360 C180 320 320 345 470 330 S760 300 900 330 1200 315 1440 335 V420 H0Z" fill="#3e6a74" opacity=".75"/>
-    <!-- forest line -->
-    <path d="M0 400 L30 360 50 392 80 340 108 395 140 350 170 398 200 345 230 400 260 360 290 405 V420 H0Z" fill="#163f49"/>
-    <path d="M1080 405 L1110 352 1135 398 1170 340 1200 400 1230 355 1262 402 1295 345 1325 398 1360 350 1390 402 1420 360 1440 395 V420 H1080Z" fill="#163f49"/>
-    <rect y="418" width="1440" height="202" fill="url(#water)"/>
-    <ellipse cx="1040" cy="455" rx="70" ry="6" fill="#ffd6a8" opacity=".55"/>
-    <ellipse cx="1040" cy="478" rx="44" ry="4" fill="#ffd6a8" opacity=".4"/>
-    <!-- shore -->
-    <path d="M560 430 C700 410 940 408 1440 440 V620 H520 C540 560 520 470 560 430Z" fill="#0d2f38"/>
-    <!-- birches -->
-    <g>
-      <rect x="1255" y="190" width="14" height="250" fill="#f5f1e8"/><rect x="1255" y="190" width="5" height="250" fill="#cfc8bb"/>
-      <path d="M1255 240h8M1262 290h7M1255 340h9M1260 385h9" stroke="#1d2a2e" stroke-width="4"/>
-      <ellipse cx="1262" cy="190" rx="70" ry="95" fill="#d4a24a"/><ellipse cx="1240" cy="210" rx="40" ry="55" fill="#b6812f"/>
-      <rect x="1335" y="240" width="11" height="200" fill="#f5f1e8"/><path d="M1335 280h7M1338 330h8M1335 380h6" stroke="#1d2a2e" stroke-width="4"/>
-      <ellipse cx="1340" cy="235" rx="52" ry="70" fill="#e0b25b"/>
-    </g>
-    <!-- sauna cabin -->
-    <g>
-      <ellipse cx="930" cy="470" rx="210" ry="16" fill="#071f26" opacity=".7"/>
-      <rect x="760" y="330" width="330" height="140" fill="#8c5226"/>
-      <rect x="760" y="330" width="330" height="140" fill="#b8773f" clip-path="inset(0 50% 0 0)"/>
-      <g stroke="#6d3d1a" stroke-width="3" opacity=".55"><path d="M760 357h330M760 384h330M760 411h330M760 438h330"/></g>
-      <path d="M735 336 L925 236 L1115 336Z" fill="#2c2524"/>
-      <path d="M735 336 L925 236 L925 250 L752 340Z" fill="#4a3f3c"/>
-      <rect x="985" y="232" width="28" height="70" fill="#3b3433"/><rect x="980" y="226" width="38" height="10" fill="#2a2423"/>
-      <rect x="810" y="372" width="92" height="58" rx="4" fill="url(#win)"/><path d="M856 372v58M810 401h92" stroke="#6d3d1a" stroke-width="5"/>
-      <rect x="960" y="360" width="70" height="110" fill="#5e3416"/><circle cx="1018" cy="418" r="4" fill="#d4a24a"/>
-      <!-- deck & ladder -->
-      <rect x="640" y="462" width="200" height="12" fill="#a46a35"/><path d="M660 474v40M700 474v46M780 474v42M820 474v36" stroke="#5e3416" stroke-width="7"/>
-      <path d="M648 462v-40M668 462v-40M648 432h20M648 446h20" stroke="#cfc8bb" stroke-width="4"/>
-      <ellipse cx="730" cy="520" rx="120" ry="5" fill="#ffd6a8" opacity=".25"/>
-      <!-- steam -->
-      <path class="steam" d="M999 222c-26-24 22-36-2-66s20-40 6-70" stroke="#f5f1e8" stroke-width="16" fill="none" stroke-linecap="round" opacity=".55"/>
-      <path class="steam b" d="M1007 214c22-22-18-34 6-62s-16-38 0-64" stroke="#f5f1e8" stroke-width="10" fill="none" stroke-linecap="round" opacity=".45"/>
-    </g>
-    <!-- reed -->
-    <path d="M560 460c5-30 4-50 10-70M575 465c3-24 10-40 14-56M590 470c0-20 6-34 4-48" stroke="#0a2a32" stroke-width="4" fill="none"/>
+    <rect width="1600" height="900" fill="url(#wall)"/>
+    <g stroke="#2d2a27" stroke-width="3" opacity=".6"><path d="M0 120H1600M0 200H1600M0 280H1600M0 360H1600M0 440H1600M0 520H1600M0 600H1600"/></g>
+    <!-- window to forest lake -->
+    <rect x="80" y="110" width="420" height="560" fill="url(#win)"/>
+    <path d="M80 430 L130 330 160 400 200 300 240 420 280 320 320 410 360 300 400 420 440 330 500 410 V470 H80Z" fill="#2f4a3c"/>
+    <rect x="80" y="470" width="420" height="200" fill="#6f8c88"/>
+    <rect x="80" y="470" width="420" height="16" fill="#b9cbc4" opacity=".5"/>
+    <rect x="70" y="100" width="440" height="580" fill="none" stroke="#1f1c1a" stroke-width="20"/>
+    <path d="M290 110v560" stroke="#1f1c1a" stroke-width="12"/>
+    <!-- benches -->
+    <rect x="560" y="520" width="1040" height="34" fill="#a5794f"/>
+    <rect x="560" y="554" width="1040" height="14" fill="#6e4f33"/>
+    <rect x="760" y="650" width="840" height="34" fill="#b58958"/>
+    <rect x="760" y="684" width="840" height="14" fill="#6e4f33"/>
+    <g stroke="#5b4129" stroke-width="2" opacity=".6"><path d="M560 537H1600M760 667H1600"/></g>
+    <rect x="600" y="568" width="20" height="300" fill="#4a3624"/><rect x="1500" y="698" width="20" height="200" fill="#4a3624"/>
+    <!-- heater -->
+    <ellipse cx="660" cy="860" rx="120" ry="18" fill="#000" opacity=".35"/>
+    <rect x="580" y="600" width="160" height="260" rx="10" fill="#26231f"/>
+    <rect x="580" y="600" width="44" height="260" fill="#33302b"/>
+    <g fill="#77716a"><circle cx="605" cy="595" r="22"/><circle cx="645" cy="585" r="26"/><circle cx="690" cy="592" r="22"/><circle cx="725" cy="598" r="18"/><circle cx="625" cy="570" r="18"/><circle cx="670" cy="562" r="20"/><circle cx="710" cy="572" r="16"/></g>
+    <g fill="#8f8880"><circle cx="640" cy="578" r="10"/><circle cx="680" cy="556" r="8"/></g>
+    <rect x="612" y="760" width="96" height="70" rx="6" fill="#120f0d"/>
+    <rect x="620" y="770" width="80" height="52" rx="4" fill="#ff8a3d"/>
+    <path d="M640 822c-6-20 14-26 8-44 16 12 24 26 16 44z" fill="#ffd36b"/>
+    <circle cx="660" cy="790" r="160" fill="url(#glow)"/>
+    <!-- bucket -->
+    <path d="M1180 600h90l-10 50h-70z" fill="#8c6640"/><path d="M1180 600h90" stroke="#3a3632" stroke-width="5"/><path d="M1190 610h70M1186 630h78" stroke="#5b4129" stroke-width="3"/>
+    <path d="M1265 596 1330 540" stroke="#6e4f33" stroke-width="8" stroke-linecap="round"/>
+    <!-- lamp -->
+    <path d="M1000 0v240" stroke="#1f1c1a" stroke-width="3"/><path d="M970 240h60l-14 46h-32z" fill="#7a5a3a"/><circle cx="1000" cy="300" r="90" fill="url(#glow)"/>
+    <rect y="860" width="1600" height="40" fill="url(#floor)"/>
   </svg>
-  <div class="txt"><div>
-    <h1>Real Finnish sauna, right on the lake</h1>
-    <p>Wood-fired heat, soft löyly steam and a cold plunge from our own jetty. Come for an hour, stay for the whole ritual.</p>
-    <div class="row"><a class="btn hot" href="#book">Book a session</a><a class="btn ghost" href="#saunas">See the saunas</a></div>
-  </div></div>
+  <div class="shade"></div>
+
+  <header>
+    <div class="top">
+      <span class="tagline">Finnish saunas since day one</span>
+      <a class="logo" href="index.html" aria-label="Kivi Sauna home">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 26 20 14l11 12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 10c-2-2 2-3 0-6M24 10c-2-2 2-3 0-6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        <span>Kivi Sauna<small>Finnish sauna, made simple</small></span>
+      </a>
+      <a class="btn line sm" href="contact.html">Ask for an offer</a>
+    </div>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a><a href="#saunas">Saunas</a><a href="#heaters">Sauna heaters</a><a href="#accessories">Accessories</a><a href="#about">About</a><a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="htxt">
+    <h1>Your own Finnish sauna, done right</h1>
+    <p>From the first sketch to the first löyly, we help you choose, deliver and install.</p>
+    <div class="row"><a class="btn white" href="#saunas">Our saunas <span aria-hidden="true">»</span></a><a class="btn line" href="contact.html">Ask for an offer <span aria-hidden="true">»</span></a></div>
+  </div>
 </section>
 
-<section class="facts band"><div class="wrap">
-  <div><b>80–90 °C</b><span>Classic Finnish sauna heat, with soft humid löyly</span></div>
-  <div><b>3 saunas</b><span>Wood-fired, smoke and a private lakeside cabin</span></div>
-  <div><b>4 °C</b><span>Typical winter lake water for the cold plunge (about)</span></div>
-  <div><b>12 guests</b><span>Maximum per session, so it never feels crowded</span></div>
-</div></section>
-
-<section class="band" id="ritual"><div class="wrap">
-  <h2>The sauna ritual, step by step</h2>
-  <p>A Finnish sauna is about rhythm: heat, steam, cold, rest. Repeat it two or three times and you leave lighter than you came.</p>
-  <div class="steps" id="steps"></div>
-  <div class="temp">
-    <h3>How hot is each part?</h3>
-    <div id="bars"></div>
+<main>
+<section class="band" id="saunas">
+  <div class="wrap">
+    <h2>Our saunas</h2>
+    <p class="lead">Built from Nordic spruce and thermo-treated wood, made to last decades of Finnish winters. Each one is delivered ready to assemble, or installed by our team.</p>
+    <div class="grid" id="g-saunas"></div>
   </div>
-</div></section>
+</section>
 
-<section class="saunas band" id="saunas"><div class="wrap">
-  <h2>Choose your sauna</h2>
-  <p style="color:#cfdcdb">Every sauna is built from Nordic spruce and heated with birch logs. Towels, linen seat covers and a birch vihta whisk are included.</p>
-  <div class="cards" id="cards"></div>
-</div></section>
-
-<section class="band prices" id="prices"><div class="wrap">
-  <div>
-    <h2>Prices</h2>
-    <p>Public sessions are shared and mixed, swimwear on. Private cabins are yours alone for the whole time slot.</p>
-    <p class="note">All prices in euros, VAT included. No hidden fees. See our <a href="refund.html">refund &amp; cancellation policy</a>.</p>
+<section class="band pattern" id="heaters">
+  <div class="wrap">
+    <h2>Sauna heaters</h2>
+    <p class="lead">The heater makes the sauna. Choose the classic crackle of wood or the easy comfort of electric heat.</p>
+    <div class="grid" id="g-heaters"></div>
   </div>
-  <div class="plist" id="plist"></div>
-</div></section>
+</section>
 
-<section class="book band" id="book"><div class="wrap">
-  <div>
-    <h2>Book your session</h2>
-    <p>Pick a sauna, a date and how many people. We'll confirm by email within a day.</p>
-    <ul>
-      <li>Arrive 15 minutes early to shower and settle in.</li>
-      <li>Bring swimwear and flip-flops. Everything else is here.</li>
-      <li>Free cancellation up to 24 hours before. <a href="refund.html">Full policy</a></li>
-    </ul>
+<section class="band" id="accessories">
+  <div class="wrap">
+    <h2>Accessories</h2>
+    <p class="lead">The small things that make every sauna evening better.</p>
+    <div class="grid four" id="g-acc"></div>
+    <p class="center"><a class="btn dark" href="contact.html">Ask about a product <span aria-hidden="true">»</span></a></p>
   </div>
-  <form id="f" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot" novalidate>
-    <input type="hidden" name="form-name" value="booking"><p hidden><label>Leave empty<input name="bot"></label></p>
-    <label class="full">Sauna
-      <select id="type" name="type"></select>
-    </label>
-    <label>Date<input id="date" name="date" type="date" required></label>
-    <label>Time
-      <select id="time" name="time"><option>10:00</option><option>12:00</option><option>14:00</option><option selected>16:00</option><option>18:00</option><option>20:00</option></select>
-    </label>
-    <label>People<input id="ppl" name="ppl" type="number" min="1" max="12" value="2"></label>
-    <label>Name<input id="name" name="name" autocomplete="name" required></label>
-    <label class="full">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
-    <div class="full"><span style="font-weight:600;font-size:15px">Extras</span>
-      <div class="chips" id="extras"></div>
+</section>
+
+<section class="band grey" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About Kivi Sauna</h2>
+      <p>Kivi Sauna brings the Finnish sauna tradition to your garden, cottage or home. We pick every sauna, heater and accessory ourselves, and stay with you from design to installation.</p>
+      <div class="acc">
+        <details open><summary>Real Finnish tradition</summary><p>Soft löyly, honest wood and heat that feels right. Everything we sell is chosen for how the sauna feels, not only how it looks.</p></details>
+        <details><summary>Help from design to installation</summary><p>Tell us your space and how many people will use it. We'll suggest the right sauna and heater, deliver it and, if you want, install it.</p></details>
+        <details><summary>Clear prices, no surprises</summary><p>All prices are in euros and include VAT. Delivery costs are shown before you pay.</p></details>
+      </div>
     </div>
-    <label class="full">Message<textarea id="msg" name="msg" placeholder="Anything we should know?"></textarea></label>
-    <div class="full" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <div><span style="color:var(--soft);font-size:14px">Estimated total</span><div id="total">€0</div></div>
-      <button class="btn hot" type="submit">Request booking</button>
-    </div>
-    <div id="ok" class="full" role="status"></div>
-  </form>
-</div></section>
-
-<section class="band visit" id="visit"><div class="wrap">
-  <div>
-    <h2>Visit us</h2>
-    <p><b>STREET ADDRESS, POSTCODE CITY, Finland</b></p><p>In the Alppiharju district of Helsinki, close to tram and metro stops.</p>
-    <div class="hours" id="hours"></div>
-    
+    <svg class="pic" viewBox="0 0 640 440" role="img" aria-label="An outdoor sauna with a large glass front on a wooden deck by a lake">
+      <defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3e0"/><stop offset="1" stop-color="#eef1ea"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf91"/><stop offset="1" stop-color="#c36b2c"/></linearGradient></defs>
+      <rect width="640" height="440" fill="url(#s2)"/>
+      <path d="M0 230 L40 170 70 220 110 150 150 225 190 160 230 230 V260 H0Z" fill="#3f5b48"/>
+      <path d="M430 240 L470 160 500 230 540 140 580 230 620 170 640 200 V260 H430Z" fill="#3f5b48"/>
+      <rect y="250" width="640" height="190" fill="#8ea9a6"/>
+      <rect y="300" width="640" height="140" fill="#b28a5c"/><g stroke="#8c6a43" stroke-width="2"><path d="M0 325H640M0 350H640M0 375H640M0 400H640M0 425H640"/></g>
+      <ellipse cx="320" cy="312" rx="190" ry="12" fill="#000" opacity=".25"/>
+      <rect x="150" y="130" width="340" height="180" rx="4" fill="#2b2825"/>
+      <rect x="150" y="130" width="340" height="14" fill="#1b1917"/>
+      <rect x="176" y="160" width="200" height="140" fill="url(#gl)"/>
+      <path d="M176 230h200M200 270h150" stroke="#7a4a22" stroke-width="6"/>
+      <path d="M276 160v140" stroke="#2b2825" stroke-width="6"/>
+      <rect x="396" y="160" width="70" height="140" fill="#3a3632"/><rect x="452" y="226" width="4" height="22" fill="#c9a36b"/>
+      <path d="M176 160l60 140h-60z" fill="#fff" opacity=".14"/>
+      <g fill="#c9a36b"><circle cx="200" cy="138" r="3"/><circle cx="270" cy="138" r="3"/><circle cx="340" cy="138" r="3"/><circle cx="410" cy="138" r="3"/></g>
+    </svg>
   </div>
-  <div class="faq">
-    <h3>Good to know</h3>
-    <details open><summary>Is it naked or with swimwear?</summary><p>Public sessions are with swimwear. In a private cabin you choose, as is traditional in Finland.</p></details>
-    <details><summary>What is löyly?</summary><p>Löyly is the wave of steam that rises when you throw water on the hot stones. It makes the heat feel softer and deeper.</p></details>
-    <details><summary>What is a smoke sauna?</summary><p>The oldest kind of Finnish sauna. It's heated for hours with no chimney, then the smoke is let out. The heat is gentle and the smell of wood stays with you.</p></details>
-    <details><summary>Do I have to jump in the lake?</summary><p>No. There is also a cool shower. But try it once, even for five seconds.</p></details>
-    <details><summary>Is the sauna safe for everyone?</summary><p>Drink water, don't drink alcohol before, and leave whenever you feel unwell. If you are pregnant or have a heart condition, ask your doctor first.</p></details>
-  </div>
-</div></section>
+</section>
+</main>
 
-<footer class="band"><div class="wrap">
-  <div><strong>Kivi Sauna</strong><p style="margin-top:8px">Heat, steam, lake, rest.</p></div>
-  <div><p><b style="color:#fff">Contact</b><br>BUSINESS LEGAL NAME<br>STREET ADDRESS, POSTCODE CITY, Finland<br>Email: EMAIL@YOURDOMAIN.FI<br>Phone: +358 PHONE NUMBER</p></div>
-  <div><p><a href="contact.html">Contact &amp; about us</a><br><a href="refund.html">Refund &amp; cancellation policy</a><br><a href="shipping.html">Delivery policy</a><br><a href="privacy.html">Privacy policy</a><br><a href="terms.html">Terms of service</a></p></div>
-</div><p class="wrap" style="margin-top:24px;font-size:14px">© 2026 Kivi Sauna. All prices in euros (EUR) and include Finnish VAT.</p></footer>
+<footer>
+  <div class="wrap fcols">
+    <div><span class="flogo">Kivi Sauna</span><p>We bring you a real Finnish sauna experience, by combining well-made saunas, heaters and accessories into one complete whole.</p></div>
+    <div><h3>Contact information</h3><ul>
+      <li>BUSINESS LEGAL NAME · Business ID: BUSINESS ID (Y-TUNNUS)</li>
+      <li>STREET ADDRESS, POSTCODE CITY, Finland</li>
+      <li>EMAIL@YOURDOMAIN.FI</li>
+      <li>+358 PHONE NUMBER</li></ul></div>
+    <div><h3>Resources</h3><ul class="links">
+      <li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms &amp; conditions</a></li><li><a href="refund.html">Returns &amp; refunds</a></li><li><a href="shipping.html">Shipping &amp; delivery</a></li><li><a href="contact.html">Customer support</a></li></ul></div>
+  </div>
+  <div class="wrap fbot"><span>© 2026 Kivi Sauna</span><span>All prices in euros, VAT included</span></div>
+</footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
-const icon={
- heat:'<svg class="ic" viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#fbe1d7"/><path d="M28 12c6 8 10 12 10 19a10 10 0 0 1-20 0c0-5 3-7 5-11 1 4 3 5 5 5-2-5-1-9 0-13z" fill="#e2462c"/></svg>',
- steam:'<svg class="ic" viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#f1e2cf"/><rect x="14" y="34" width="28" height="10" rx="3" fill="#6b5a4e"/><circle cx="20" cy="33" r="5" fill="#8a7a6f"/><circle cx="30" cy="32" r="6" fill="#7a6a5f"/><circle cx="38" cy="34" r="4" fill="#8a7a6f"/><path d="M22 24c-3-3 3-5 0-9M32 24c-3-3 3-5 0-9" stroke="#b8773f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
- cold:'<svg class="ic" viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#d6ecf0"/><path d="M8 34c5-4 10 4 15 0s10 4 15 0 10 4 10 0v13H8z" fill="#2a8aa3"/><path d="M28 10v18M20 14l16 10M36 14 20 24" stroke="#0f4c5c" stroke-width="3" stroke-linecap="round"/></svg>',
- rest:'<svg class="ic" viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#e4ead8"/><path d="M12 36h32M16 36v6M40 36v6M14 36c2-8 26-8 28 0" stroke="#0f4c5c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="38" cy="18" r="6" fill="#d4a24a"/></svg>'
-};
-const steps=[
- ['heat','10–15 min','Heat up','Sit on the upper bench and let the dry heat warm you to the bones.'],
- ['steam','A few ladles','Throw löyly','Pour water on the stones. The steam wave rolls down and the room feels alive.'],
- ['cold','30 sec – 2 min','Cool down','Walk down the jetty into the lake, or take the cold shower.'],
- ['rest','10–15 min','Rest','Sit outside wrapped in a towel, drink water, breathe. Then go again.']];
-$('steps').innerHTML=steps.map(s=>`<div class="step">${icon[s[0]]}<small>${s[1]}</small><h3>${s[2]}</h3><p>${s[3]}</p></div>`).join('');
-const bars=[['Smoke sauna',75,'75 °C'],['Wood-fired',90,'90 °C'],['Lakeside cabin',85,'85 °C'],['Relax room',22,'22 °C'],['Lake in winter',4,'4 °C','c']];
-$('bars').innerHTML=bars.map(b=>`<div class="bar"><span>${b[0]}</span><i class="${b[3]||''}" style="width:${Math.max(b[1],4)/100*100}%"></i><em>${b[2]}</em></div>`).join('');
-
-const art=(sky,body,extra)=>`<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="170" fill="${sky}"/>${extra}<rect y="128" width="400" height="42" fill="#0a3440"/>${body}</svg>`;
+const pic=(body,bg)=>`<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="${bg||'#f3f1ee'}"/>${body}</svg>`;
+const shadow='<ellipse cx="200" cy="262" rx="150" ry="10" fill="#000" opacity=".12"/>';
 const saunas=[
- {id:'wood',name:'Wood-fired sauna',p:24,cap:'12 guests',time:'2 hours',d:'Our main public sauna. A big iron stove full of hot stones, two levels of benches and a window to the lake.',
-  svg:art('#f08a5d','<rect x="120" y="70" width="160" height="62" fill="#b8773f"/><path d="M108 74 200 30 292 74Z" fill="#2c2524"/><rect x="236" y="34" width="14" height="30" fill="#3b3433"/><rect x="140" y="88" width="44" height="28" fill="#ffd27a"/>','<circle cx="320" cy="60" r="26" fill="#ffc98f"/>')},
- {id:'smoke',name:'Smoke sauna',p:32,cap:'10 guests',time:'2 hours',d:'Heated for six hours with birch wood, no chimney. Dark walls, gentle heat and a deep smoky smell. Fridays and Saturdays.',
-  svg:art('#3e6a74','<rect x="130" y="76" width="140" height="56" fill="#3a2a1f"/><path d="M118 80 200 40 282 80Z" fill="#1d1715"/><rect x="185" y="96" width="30" height="36" fill="#22170f"/><path d="M200 38c-20-12 16-20-4-36" stroke="#cfd8d6" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>','<circle cx="80" cy="40" r="3" fill="#fff"/><circle cx="330" cy="30" r="2" fill="#fff"/><circle cx="300" cy="60" r="2" fill="#fff"/>')},
- {id:'cabin',name:'Private lakeside cabin',p:140,cap:'Up to 6',time:'3 hours',d:'A small cabin with its own jetty, terrace and wood stove. Just you and your people. Price is for the whole cabin.',
-  svg:art('#e98a62','<rect x="150" y="84" width="100" height="48" fill="#8c5226"/><path d="M140 88 200 56 260 88Z" fill="#2c2524"/><rect x="250" y="126" width="90" height="6" fill="#a46a35"/><rect x="166" y="98" width="30" height="20" fill="#ffd27a"/><rect x="40" y="40" width="9" height="92" fill="#f5f1e8"/><ellipse cx="44" cy="44" rx="30" ry="40" fill="#d4a24a"/>','')}];
-$('cards').innerHTML=saunas.map(s=>`<article class="sc">${s.svg}<div><h3>${s.name}</h3><p>${s.d}</p><div class="meta"><span>${s.cap} · ${s.time}</span><b>from €${s.p}</b></div></div></article>`).join('');
-
-const prices=[
- ['Single session','Any public sauna, 2 hours','€24'],
- ['Smoke sauna evening','Fri & Sat, 2 hours','€32'],
- ['10-visit card','Public saunas, valid 12 months','€200',1],
- ['Private cabin','Up to 6 people, 3 hours','€140'],
- ['Kids under 12','With an adult, public sessions','€8']];
-$('plist').innerHTML=prices.map(p=>`<div class="pr${p[3]?' best':''}"><div><strong>${p[0]}</strong><span>${p[1]}${p[3]?' · best value':''}</span></div><b>${p[2]}</b></div>`).join('');
-
-const extras=[['towel','Extra towel',3],['vihta','Fresh birch vihta',12],['food','Sausage & snacks',14],['drink','Cider or kvass',6]];
-$('extras').innerHTML=extras.map(e=>`<label><input type="checkbox" id="x-${e[0]}" name="extra-${e[0]}"> ${e[1]} (€${e[2]})</label>`).join('');
-$('type').innerHTML=saunas.map(s=>`<option value="${s.id}">${s.name} · from €${s.p}</option>`).join('');
-
-const hours=[['Monday','Closed'],['Tue – Thu','14:00 – 21:00'],['Friday','12:00 – 22:00'],['Saturday','10:00 – 22:00'],['Sunday','10:00 – 19:00']];
-$('hours').innerHTML=hours.map(h=>`<div><b>${h[0]}</b><span>${h[1]}</span></div>`).join('');
-
-const d=new Date();d.setDate(d.getDate()+1);
-const pad=n=>String(n).padStart(2,'0');
-const tom=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-$('date').min=tom;if(!$('date').value)$('date').value=tom;
-
-const calc=()=>{
-  const s=saunas.find(x=>x.id===$('type').value)||saunas[0];
-  const n=Math.min(12,Math.max(1,+$('ppl').value||1));
-  let t=s.id==='cabin'?s.p:s.p*n;
-  extras.forEach(e=>{if($('x-'+e[0]).checked)t+=e[2]*(e[0]==='vihta'?1:n)});
-  $('total').textContent='€'+t;
-};
-$('f').addEventListener('input',calc);calc();
-$('f').addEventListener('submit',e=>{
-  e.preventDefault();
-  const ok=$('ok');
-  if(!$('name').value.trim()||!/\S+@\S+\.\S+/.test($('email').value)){ok.style.display='block';ok.style.background='#7a1f10';ok.textContent='Please add your name and a valid email.';return}
-  const s=saunas.find(x=>x.id===$('type').value);
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('f'))).toString()}).catch(()=>{});
-  ok.style.display='block';ok.style.background='';
-  ok.textContent=`Thanks ${$('name').value.trim()}! Your request for the ${s.name.toLowerCase()} on ${$('date').value} at ${$('time').value} has been received. We'll confirm it by email within one day.`;
-});
+ ['Outdoor sauna','Glass-front garden sauna',pic(shadow+'<rect x="70" y="90" width="260" height="170" rx="4" fill="#2b2825"/><rect x="70" y="90" width="260" height="12" fill="#1b1917"/><rect x="92" y="116" width="150" height="132" fill="#e09a5a"/><path d="M92 190h150M110 226h114" stroke="#7a4a22" stroke-width="5"/><path d="M92 116l46 132H92z" fill="#fff" opacity=".18"/><rect x="258" y="116" width="52" height="132" fill="#3a3632"/>','#e7eef0')],
+ ['Barrel sauna','Classic round spruce sauna',pic(shadow+'<path d="M70 250V160a130 70 0 0 1 260 0v90z" fill="#b5874f"/><path d="M70 250V160a130 70 0 0 1 260 0" fill="none" stroke="#7a5530" stroke-width="6"/><g stroke="#8c6640" stroke-width="2"><path d="M110 250V118M150 250V100M200 250V92M250 250V100M290 250V118"/></g><rect x="170" y="150" width="60" height="100" rx="30" fill="#5b3f25"/><rect x="180" y="160" width="40" height="40" rx="20" fill="#f0b36d"/><path d="M60 250h280" stroke="#3a2a1a" stroke-width="10"/>','#efe9df')],
+ ['Indoor sauna','Made to fit your home',pic(shadow+'<rect x="90" y="70" width="220" height="190" fill="#d8b98c"/><g stroke="#b9966a" stroke-width="2"><path d="M90 100h220M90 130h220M90 160h220M90 190h220M90 220h220"/></g><rect x="110" y="90" width="90" height="170" fill="#c9e0e6" opacity=".85"/><rect x="110" y="90" width="90" height="170" fill="none" stroke="#2b2825" stroke-width="6"/><rect x="220" y="190" width="70" height="16" fill="#9a6d42"/><rect x="230" y="150" width="34" height="40" fill="#2b2825"/><g fill="#77716a"><circle cx="238" cy="148" r="7"/><circle cx="252" cy="146" r="8"/></g>','#f3f1ee')]];
+const heaters=[
+ ['Wood-burning heater','Soft löyly and the sound of fire',pic(shadow+'<rect x="140" y="110" width="120" height="150" rx="8" fill="#2b2825"/><rect x="140" y="110" width="30" height="150" fill="#3a3632"/><g fill="#8a847d"><circle cx="160" cy="104" r="16"/><circle cx="195" cy="96" r="20"/><circle cx="232" cy="104" r="16"/><circle cx="178" cy="84" r="13"/><circle cx="215" cy="82" r="14"/></g><rect x="164" y="190" width="72" height="52" rx="5" fill="#120f0d"/><rect x="170" y="198" width="60" height="38" rx="3" fill="#ff8a3d"/><path d="M188 236c-5-14 10-18 6-32 12 9 18 20 12 32z" fill="#ffd36b"/><rect x="186" y="20" width="28" height="70" fill="#3a3632"/>')],
+ ['Electric heater','Warm in about 45 minutes',pic(shadow+'<rect x="150" y="120" width="100" height="140" rx="10" fill="#6b7a80"/><rect x="150" y="120" width="26" height="140" fill="#7d8c92"/><g fill="#8a847d"><circle cx="168" cy="114" r="14"/><circle cx="198" cy="106" r="17"/><circle cx="230" cy="114" r="14"/><circle cx="214" cy="94" r="11"/></g><circle cx="200" cy="200" r="12" fill="#2b2825"/><circle cx="200" cy="200" r="4" fill="#e8836b"/><rect x="180" y="228" width="40" height="6" rx="3" fill="#2b2825"/>')],
+ ['Stone tower heater','A big mass of stones for deep heat',pic(shadow+'<path d="M150 260V90h100v170z" fill="#2b2825"/><g fill="#8a847d">'+Array.from({length:30},(_,i)=>`<circle cx="${160+(i%4)*27}" cy="${100+Math.floor(i/4)*20}" r="12"/>`).join('')+'</g><rect x="172" y="222" width="56" height="34" rx="4" fill="#120f0d"/><rect x="178" y="228" width="44" height="22" rx="3" fill="#ff8a3d"/>')]];
+const acc=[
+ ['Bucket & ladle','Wood and copper',pic('<path d="M130 140h140l-16 100H146z" fill="#a5794f"/><path d="M130 140h140" stroke="#2b2825" stroke-width="7"/><path d="M140 170h120M146 210h108" stroke="#6e4f33" stroke-width="4"/><path d="M260 136 330 70" stroke="#6e4f33" stroke-width="9" stroke-linecap="round"/>')],
+ ['Birch whisk','Fresh or dried vihta',pic('<path d="M200 260 200 170" stroke="#6e4f33" stroke-width="10" stroke-linecap="round"/><g fill="#6f9a4f"><ellipse cx="200" cy="120" rx="70" ry="70"/></g><g fill="#86b062"><ellipse cx="170" cy="100" rx="24" ry="14" transform="rotate(-30 170 100)"/><ellipse cx="225" cy="95" rx="24" ry="14" transform="rotate(30 225 95)"/><ellipse cx="200" cy="140" rx="24" ry="14"/></g>')],
+ ['Sauna textiles','Towels, seat covers and robes',pic('<rect x="110" y="130" width="180" height="40" rx="6" fill="#e8e2d8"/><rect x="120" y="170" width="170" height="40" rx="6" fill="#c9b9a2"/><rect x="104" y="210" width="190" height="40" rx="6" fill="#3a3632"/><path d="M110 150h180M120 190h170" stroke="#fff" stroke-width="2" opacity=".5"/>')],
+ ['Thermometer','Temperature and humidity',pic('<circle cx="200" cy="150" r="80" fill="#a5794f"/><circle cx="200" cy="150" r="62" fill="#f7f3ec"/><path d="M200 150 240 118" stroke="#e8836b" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="150" r="6" fill="#2b2825"/><g stroke="#2b2825" stroke-width="3"><path d="M200 96v10M254 150h-10M146 150h10M162 112l7 7M238 112l-7 7"/></g>')]];
+const card=x=>`<article class="card"><div class="img">${x[2]}</div><small>Kivi Sauna</small><h3>${x[0]}</h3><p>${x[1]}</p><a class="more" href="contact.html">Ask for price <span aria-hidden="true">»</span></a></article>`;
+$('g-saunas').innerHTML=saunas.map(card).join('');
+$('g-heaters').innerHTML=heaters.map(card).join('');
+$('g-acc').innerHTML=acc.map(card).join('');
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
