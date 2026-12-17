@@ -4,173 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kivi Sauna · Finnish saunas, heaters and accessories</title>
-<meta name="description" content="Kivi Sauna sells Finnish outdoor saunas, sauna heaters and sauna accessories, with help from design to installation.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Kivi Sauna sells Finnish outdoor saunas, barrel saunas, indoor saunas, sauna heaters and accessories, with help from design to delivery and installation in Finland.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="home">
 
-<section class="hero" id="top">
-  <svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#3a3632"/><stop offset="1" stop-color="#4a4540"/></linearGradient>
-      <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6cf"/><stop offset=".55" stop-color="#8fa79b"/><stop offset="1" stop-color="#4d6457"/></linearGradient>
-      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a3c"/><stop offset="1" stop-color="#2c241d"/></linearGradient>
-      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb878" stop-opacity=".55"/><stop offset="1" stop-color="#ffb878" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="1600" height="900" fill="url(#wall)"/>
-    <g stroke="#2d2a27" stroke-width="3" opacity=".6"><path d="M0 120H1600M0 200H1600M0 280H1600M0 360H1600M0 440H1600M0 520H1600M0 600H1600"/></g>
-    <!-- window to forest lake -->
-    <rect x="80" y="110" width="420" height="560" fill="url(#win)"/>
-    <path d="M80 430 L130 330 160 400 200 300 240 420 280 320 320 410 360 300 400 420 440 330 500 410 V470 H80Z" fill="#2f4a3c"/>
-    <rect x="80" y="470" width="420" height="200" fill="#6f8c88"/>
-    <rect x="80" y="470" width="420" height="16" fill="#b9cbc4" opacity=".5"/>
-    <rect x="70" y="100" width="440" height="580" fill="none" stroke="#1f1c1a" stroke-width="20"/>
-    <path d="M290 110v560" stroke="#1f1c1a" stroke-width="12"/>
-    <!-- benches -->
-    <rect x="560" y="520" width="1040" height="34" fill="#a5794f"/>
-    <rect x="560" y="554" width="1040" height="14" fill="#6e4f33"/>
-    <rect x="760" y="650" width="840" height="34" fill="#b58958"/>
-    <rect x="760" y="684" width="840" height="14" fill="#6e4f33"/>
-    <g stroke="#5b4129" stroke-width="2" opacity=".6"><path d="M560 537H1600M760 667H1600"/></g>
-    <rect x="600" y="568" width="20" height="300" fill="#4a3624"/><rect x="1500" y="698" width="20" height="200" fill="#4a3624"/>
-    <!-- heater -->
-    <ellipse cx="660" cy="860" rx="120" ry="18" fill="#000" opacity=".35"/>
-    <rect x="580" y="600" width="160" height="260" rx="10" fill="#26231f"/>
-    <rect x="580" y="600" width="44" height="260" fill="#33302b"/>
-    <g fill="#77716a"><circle cx="605" cy="595" r="22"/><circle cx="645" cy="585" r="26"/><circle cx="690" cy="592" r="22"/><circle cx="725" cy="598" r="18"/><circle cx="625" cy="570" r="18"/><circle cx="670" cy="562" r="20"/><circle cx="710" cy="572" r="16"/></g>
-    <g fill="#8f8880"><circle cx="640" cy="578" r="10"/><circle cx="680" cy="556" r="8"/></g>
-    <rect x="612" y="760" width="96" height="70" rx="6" fill="#120f0d"/>
-    <rect x="620" y="770" width="80" height="52" rx="4" fill="#ff8a3d"/>
-    <path d="M640 822c-6-20 14-26 8-44 16 12 24 26 16 44z" fill="#ffd36b"/>
-    <circle cx="660" cy="790" r="160" fill="url(#glow)"/>
-    <!-- bucket -->
-    <path d="M1180 600h90l-10 50h-70z" fill="#8c6640"/><path d="M1180 600h90" stroke="#3a3632" stroke-width="5"/><path d="M1190 610h70M1186 630h78" stroke="#5b4129" stroke-width="3"/>
-    <path d="M1265 596 1330 540" stroke="#6e4f33" stroke-width="8" stroke-linecap="round"/>
-    <!-- lamp -->
-    <path d="M1000 0v240" stroke="#1f1c1a" stroke-width="3"/><path d="M970 240h60l-14 46h-32z" fill="#7a5a3a"/><circle cx="1000" cy="300" r="90" fill="url(#glow)"/>
-    <rect y="860" width="1600" height="40" fill="url(#floor)"/>
-  </svg>
-  <div class="shade"></div>
-
-  <header>
-    <div class="top">
-      <span class="tagline">Finnish saunas since day one</span>
-      <a class="logo" href="index.html" aria-label="Kivi Sauna home">
-        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 26 20 14l11 12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 10c-2-2 2-3 0-6M24 10c-2-2 2-3 0-6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
-        <span>Kivi Sauna<small>Finnish sauna, made simple</small></span>
-      </a>
-      <a class="btn line sm" href="contact.html">Ask for an offer</a>
-    </div>
-    <nav aria-label="Main">
-      <a href="index.html">Home</a><a href="#saunas">Saunas</a><a href="#heaters">Sauna heaters</a><a href="#accessories">Accessories</a><a href="#about">About</a><a href="contact.html">Contact</a>
+<header class="nav" id="nav">
+  <div class="in">
+    <a class="brand" href="index.html" aria-label="Kivi Sauna home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 26 20 15l10 11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 11c-1.6-1.6 1.6-2.4 0-4.6M23.5 11c-1.6-1.6 1.6-2.4 0-4.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <span>Kivi<b>Sauna</b></span>
+    </a>
+    <nav id="menu" aria-label="Main">
+      <a href="#saunas">Saunas</a><a href="#heaters">Heaters</a><a href="#accessories">Accessories</a><a href="#process">How it works</a><a href="#about">About</a><a href="contact.html">Contact</a>
     </nav>
-  </header>
-
-  <div class="htxt">
-    <h1>Your own Finnish sauna, done right</h1>
-    <p>From the first sketch to the first löyly, we help you choose, deliver and install.</p>
-    <div class="row"><a class="btn white" href="#saunas">Our saunas <span aria-hidden="true">»</span></a><a class="btn line" href="contact.html">Ask for an offer <span aria-hidden="true">»</span></a></div>
+    <a class="btn ghost small" href="contact.html">Get an offer</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </div>
+</header>
+
+<section class="hero">
+  <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1712659604528-b179a3634560?w=2400&q=80&auto=format')"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-txt">
+    <p class="kicker rv">Finnish saunas · Heaters · Accessories</p>
+    <h1 class="split">Heat, steam and silence. The real Finnish sauna.</h1>
+    <p class="sub rv" style="--d:.6s">Outdoor saunas, heaters and everything around them, chosen for how they feel. We help you from the first idea to the first löyly.</p>
+    <div class="cta rv" style="--d:.8s"><a class="btn light" href="#saunas">Explore saunas</a><a class="btn ghost" href="contact.html">Get a free offer</a></div>
+  </div>
+  <a class="scroll" href="#intro" aria-label="Scroll down"><span></span></a>
 </section>
 
-<main>
-<section class="band" id="saunas">
-  <div class="wrap">
-    <h2>Our saunas</h2>
-    <p class="lead">Built from Nordic spruce and thermo-treated wood, made to last decades of Finnish winters. Each one is delivered ready to assemble, or installed by our team.</p>
-    <div class="grid" id="g-saunas"></div>
-  </div>
-</section>
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Outdoor saunas</span><span>Wood-burning heaters</span><span>Electric heaters</span><span>Barrel saunas</span><span>Löyly</span><span>Delivered across Finland</span><span>Outdoor saunas</span><span>Wood-burning heaters</span><span>Electric heaters</span><span>Barrel saunas</span><span>Löyly</span><span>Delivered across Finland</span>
+</div></div>
 
-<section class="band pattern" id="heaters">
-  <div class="wrap">
-    <h2>Sauna heaters</h2>
-    <p class="lead">The heater makes the sauna. Choose the classic crackle of wood or the easy comfort of electric heat.</p>
-    <div class="grid" id="g-heaters"></div>
-  </div>
-</section>
-
-<section class="band" id="accessories">
-  <div class="wrap">
-    <h2>Accessories</h2>
-    <p class="lead">The small things that make every sauna evening better.</p>
-    <div class="grid four" id="g-acc"></div>
-    <p class="center"><a class="btn dark" href="contact.html">Ask about a product <span aria-hidden="true">»</span></a></p>
-  </div>
-</section>
-
-<section class="band grey" id="about">
-  <div class="wrap two">
-    <div>
-      <h2>About Kivi Sauna</h2>
-      <p>Kivi Sauna brings the Finnish sauna tradition to your garden, cottage or home. We pick every sauna, heater and accessory ourselves, and stay with you from design to installation.</p>
-      <div class="acc">
-        <details open><summary>Real Finnish tradition</summary><p>Soft löyly, honest wood and heat that feels right. Everything we sell is chosen for how the sauna feels, not only how it looks.</p></details>
-        <details><summary>Help from design to installation</summary><p>Tell us your space and how many people will use it. We'll suggest the right sauna and heater, deliver it and, if you want, install it.</p></details>
-        <details><summary>Clear prices, no surprises</summary><p>All prices are in euros and include VAT. Delivery costs are shown before you pay.</p></details>
-      </div>
+<section class="intro" id="intro">
+  <div class="in two">
+    <h2 class="rv">A sauna is not a room. It is a ritual.</h2>
+    <div class="rv" style="--d:.15s">
+      <p>For Finns, the sauna is where the week slows down. Wood, stone, fire and water, in the right balance. That is what we sell: not just cabins and heaters, but the feeling of a good sauna evening.</p>
+      <ul class="ticks"><li>Prices in euros with VAT, no hidden fees</li><li>14-day returns on unused products</li><li>Delivery anywhere in mainland Finland</li></ul>
     </div>
-    <svg class="pic" viewBox="0 0 640 440" role="img" aria-label="An outdoor sauna with a large glass front on a wooden deck by a lake">
-      <defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3e0"/><stop offset="1" stop-color="#eef1ea"/></linearGradient>
-      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf91"/><stop offset="1" stop-color="#c36b2c"/></linearGradient></defs>
-      <rect width="640" height="440" fill="url(#s2)"/>
-      <path d="M0 230 L40 170 70 220 110 150 150 225 190 160 230 230 V260 H0Z" fill="#3f5b48"/>
-      <path d="M430 240 L470 160 500 230 540 140 580 230 620 170 640 200 V260 H430Z" fill="#3f5b48"/>
-      <rect y="250" width="640" height="190" fill="#8ea9a6"/>
-      <rect y="300" width="640" height="140" fill="#b28a5c"/><g stroke="#8c6a43" stroke-width="2"><path d="M0 325H640M0 350H640M0 375H640M0 400H640M0 425H640"/></g>
-      <ellipse cx="320" cy="312" rx="190" ry="12" fill="#000" opacity=".25"/>
-      <rect x="150" y="130" width="340" height="180" rx="4" fill="#2b2825"/>
-      <rect x="150" y="130" width="340" height="14" fill="#1b1917"/>
-      <rect x="176" y="160" width="200" height="140" fill="url(#gl)"/>
-      <path d="M176 230h200M200 270h150" stroke="#7a4a22" stroke-width="6"/>
-      <path d="M276 160v140" stroke="#2b2825" stroke-width="6"/>
-      <rect x="396" y="160" width="70" height="140" fill="#3a3632"/><rect x="452" y="226" width="4" height="22" fill="#c9a36b"/>
-      <path d="M176 160l60 140h-60z" fill="#fff" opacity=".14"/>
-      <g fill="#c9a36b"><circle cx="200" cy="138" r="3"/><circle cx="270" cy="138" r="3"/><circle cx="340" cy="138" r="3"/><circle cx="410" cy="138" r="3"/></g>
-    </svg>
   </div>
 </section>
-</main>
 
-<footer>
-  <div class="wrap fcols">
-    <div><span class="flogo">Kivi Sauna</span><p>We bring you a real Finnish sauna experience, by combining well-made saunas, heaters and accessories into one complete whole.</p></div>
-    <div><h3>Contact information</h3><ul>
-      <li>BUSINESS LEGAL NAME · Business ID: BUSINESS ID (Y-TUNNUS)</li>
-      <li>STREET ADDRESS, POSTCODE CITY, Finland</li>
-      <li>EMAIL@YOURDOMAIN.FI</li>
-      <li>+358 PHONE NUMBER</li></ul></div>
-    <div><h3>Resources</h3><ul class="links">
-      <li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms &amp; conditions</a></li><li><a href="refund.html">Returns &amp; refunds</a></li><li><a href="shipping.html">Shipping &amp; delivery</a></li><li><a href="contact.html">Customer support</a></li></ul></div>
+<section class="sec" id="saunas">
+  <div class="in">
+    <div class="head rv"><p class="kicker">Collection</p><h2>Our saunas</h2></div>
+    <div class="tiles">
+      <a class="tile rv" href="contact.html" style="--d:0s"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1739869481946-c054e37a55b1?w=1200&q=75&auto=format" alt="Modern outdoor sauna cabin with a large glass front on a green lawn"></div><div class="cap"><small>01 · Garden</small><h3>Outdoor saunas</h3><span class="go">Ask for price</span></div></a>
+      <a class="tile rv" href="contact.html" style="--d:.12s"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1617372607364-f55cb6fa0502?w=1200&q=75&auto=format" alt="Wooden barrel sauna covered in snow in a winter forest"></div><div class="cap"><small>02 · Classic</small><h3>Barrel saunas</h3><span class="go">Ask for price</span></div></a>
+      <a class="tile rv" href="contact.html" style="--d:.24s"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1757940661240-f2e8d2ff93bf?w=1200&q=75&auto=format" alt="Light wooden indoor sauna with glass door and stone heater"></div><div class="cap"><small>03 · Home</small><h3>Indoor saunas</h3><span class="go">Ask for price</span></div></a>
+    </div>
   </div>
-  <div class="wrap fbot"><span>© 2026 Kivi Sauna</span><span>All prices in euros, VAT included</span></div>
+</section>
+
+<section class="parallax" style="--img:url('https://images.unsplash.com/photo-1660735698223-23a4edefa264?w=2400&q=75&auto=format')">
+  <div class="pin"><p class="rv">Löyly <em>/ˈløy.ly/</em></p><h2 class="rv" style="--d:.1s">The wave of steam that rises when water meets hot stone.</h2></div>
+</section>
+
+<section class="sec alt" id="heaters">
+  <div class="in">
+    <div class="head rv"><p class="kicker">The heart of the sauna</p><h2>Sauna heaters</h2><p class="lead">Wood or electric, the heater decides how the sauna feels. Big stone mass means softer, longer löyly.</p></div>
+    <div class="cards">
+      <article class="card rv"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1710772195999-92e5301e8587?w=900&q=75&auto=format" alt="Wood-burning sauna stove with a fire inside, next to a window to the forest"></div><div class="body"><small>Wood-burning</small><h3>Wood-burning heaters</h3><p>The crackle of birch logs and a soft, deep heat. For cottages and outdoor saunas.</p><a href="contact.html" class="go">Ask for price</a></div></article>
+      <article class="card rv" style="--d:.12s"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1712659601630-df4ad47defc8?w=900&q=75&auto=format" alt="Electric tower sauna heater full of stones beside dark wooden benches"></div><div class="body"><small>Electric</small><h3>Electric heaters</h3><p>Ready at the push of a button. Clean, quiet and easy to control. Installed by an electrician.</p><a href="contact.html" class="go">Ask for price</a></div></article>
+      <article class="card rv" style="--d:.24s"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1734594709647-7606448ba055?w=900&q=75&auto=format" alt="Round stone sauna heater with a ladle hanging above it"></div><div class="body"><small>Stone mass</small><h3>Stone heaters</h3><p>A large mass of stones that stores heat for long, gentle sauna evenings.</p><a href="contact.html" class="go">Ask for price</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="accessories">
+  <div class="in">
+    <div class="head rv"><p class="kicker">Details</p><h2>Accessories</h2></div>
+    <div class="acc-grid">
+      <a class="mini rv" href="contact.html"><img loading="lazy" src="https://images.unsplash.com/photo-1678988227223-45112511eca2?w=700&q=75&auto=format" alt="Black sauna bucket on a wooden bench"><span>Buckets &amp; ladles</span></a>
+      <a class="mini rv" href="contact.html" style="--d:.08s"><img loading="lazy" src="https://images.unsplash.com/photo-1743286159555-ea765c1bc5e6?w=700&q=75&auto=format" alt="Metal ladle pouring water over hot sauna stones"><span>Löyly tools</span></a>
+      <a class="mini rv" href="contact.html" style="--d:.16s"><img loading="lazy" src="https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?w=700&q=75&auto=format" alt="Wooden sauna headrest and accessories on a bench"><span>Wooden details</span></a>
+      <a class="mini rv" href="contact.html" style="--d:.24s"><img loading="lazy" src="https://images.unsplash.com/photo-1713270232675-db07a2074028?w=700&q=75&auto=format" alt="Dark sauna interior with stones and warm light"><span>Sauna stones &amp; lights</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="process">
+  <div class="in">
+    <div class="head rv"><p class="kicker">How it works</p><h2>From idea to first löyly</h2></div>
+    <ol class="steps">
+      <li class="rv"><b>Tell us your idea</b><p>Garden, cottage or home. How many people, wood or electric.</p></li>
+      <li class="rv" style="--d:.12s"><b>Get your offer</b><p>A clear price in euros with VAT and delivery, in writing.</p></li>
+      <li class="rv" style="--d:.24s"><b>Delivery</b><p>We agree the date with you and deliver across mainland Finland.</p></li>
+      <li class="rv" style="--d:.36s"><b>Installation</b><p>Do it yourself with our guide, or let our team install it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="in two center">
+    <div class="pic rv"><img loading="lazy" src="https://images.unsplash.com/photo-1713270176378-45fbf4a27099?w=1200&q=75&auto=format" alt="Sauna benches facing a large window with a lake view at sunset"></div>
+    <div class="rv" style="--d:.15s">
+      <p class="kicker">About us</p>
+      <h2>Kivi Sauna</h2>
+      <p>Kivi means stone in Finnish. The stones are what make the löyly, and that is where we start too: with what makes a sauna feel right.</p>
+      <details open><summary>Chosen for the feeling</summary><p>We only sell saunas, heaters and accessories we would use ourselves.</p></details>
+      <details><summary>Help from start to finish</summary><p>We help you pick the right size and heater, deliver it and, if you want, install it.</p></details>
+      <details><summary>Clear prices</summary><p>Every price includes VAT. Delivery cost is always shown before you pay.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" style="--img:url('https://images.unsplash.com/photo-1597686512950-fd9e47e920b1?w=2400&q=75&auto=format')">
+  <div class="in rv"><h2>Ready for your own sauna?</h2><p>Tell us what you have in mind. We'll reply within one business day with a clear offer.</p><a class="btn light" href="contact.html">Get a free offer</a></div>
+</section>
+
+<footer class="foot">
+  <div class="in fcols">
+    <div><a class="brand" href="index.html"><span>Kivi<b>Sauna</b></span></a><p>Finnish saunas, heaters and accessories, delivered across Finland.</p></div>
+    <div><h4>Contact</h4><ul><li>BUSINESS LEGAL NAME</li><li>Business ID: BUSINESS ID (Y-TUNNUS)</li><li>STREET ADDRESS, POSTCODE CITY, Finland</li><li>EMAIL@YOURDOMAIN.FI</li><li>+358 PHONE NUMBER</li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="index.html#saunas">Saunas</a></li><li><a href="index.html#heaters">Heaters</a></li><li><a href="index.html#accessories">Accessories</a></li><li><a href="contact.html">Get an offer</a></li></ul></div>
+    <div><h4>Customer care</h4><ul><li><a href="shipping.html">Shipping &amp; delivery</a></li><li><a href="refund.html">Returns &amp; refunds</a></li><li><a href="terms.html">Terms &amp; conditions</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></div>
+  </div>
+  <div class="in fbot"><span>© 2026 Kivi Sauna · All prices in euros, VAT included</span><span>Photos: Unsplash</span></div>
 </footer>
 
-<script>
-{
-const $=i=>document.getElementById(i);
-const pic=(body,bg)=>`<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="${bg||'#f3f1ee'}"/>${body}</svg>`;
-const shadow='<ellipse cx="200" cy="262" rx="150" ry="10" fill="#000" opacity=".12"/>';
-const saunas=[
- ['Outdoor sauna','Glass-front garden sauna',pic(shadow+'<rect x="70" y="90" width="260" height="170" rx="4" fill="#2b2825"/><rect x="70" y="90" width="260" height="12" fill="#1b1917"/><rect x="92" y="116" width="150" height="132" fill="#e09a5a"/><path d="M92 190h150M110 226h114" stroke="#7a4a22" stroke-width="5"/><path d="M92 116l46 132H92z" fill="#fff" opacity=".18"/><rect x="258" y="116" width="52" height="132" fill="#3a3632"/>','#e7eef0')],
- ['Barrel sauna','Classic round spruce sauna',pic(shadow+'<path d="M70 250V160a130 70 0 0 1 260 0v90z" fill="#b5874f"/><path d="M70 250V160a130 70 0 0 1 260 0" fill="none" stroke="#7a5530" stroke-width="6"/><g stroke="#8c6640" stroke-width="2"><path d="M110 250V118M150 250V100M200 250V92M250 250V100M290 250V118"/></g><rect x="170" y="150" width="60" height="100" rx="30" fill="#5b3f25"/><rect x="180" y="160" width="40" height="40" rx="20" fill="#f0b36d"/><path d="M60 250h280" stroke="#3a2a1a" stroke-width="10"/>','#efe9df')],
- ['Indoor sauna','Made to fit your home',pic(shadow+'<rect x="90" y="70" width="220" height="190" fill="#d8b98c"/><g stroke="#b9966a" stroke-width="2"><path d="M90 100h220M90 130h220M90 160h220M90 190h220M90 220h220"/></g><rect x="110" y="90" width="90" height="170" fill="#c9e0e6" opacity=".85"/><rect x="110" y="90" width="90" height="170" fill="none" stroke="#2b2825" stroke-width="6"/><rect x="220" y="190" width="70" height="16" fill="#9a6d42"/><rect x="230" y="150" width="34" height="40" fill="#2b2825"/><g fill="#77716a"><circle cx="238" cy="148" r="7"/><circle cx="252" cy="146" r="8"/></g>','#f3f1ee')]];
-const heaters=[
- ['Wood-burning heater','Soft löyly and the sound of fire',pic(shadow+'<rect x="140" y="110" width="120" height="150" rx="8" fill="#2b2825"/><rect x="140" y="110" width="30" height="150" fill="#3a3632"/><g fill="#8a847d"><circle cx="160" cy="104" r="16"/><circle cx="195" cy="96" r="20"/><circle cx="232" cy="104" r="16"/><circle cx="178" cy="84" r="13"/><circle cx="215" cy="82" r="14"/></g><rect x="164" y="190" width="72" height="52" rx="5" fill="#120f0d"/><rect x="170" y="198" width="60" height="38" rx="3" fill="#ff8a3d"/><path d="M188 236c-5-14 10-18 6-32 12 9 18 20 12 32z" fill="#ffd36b"/><rect x="186" y="20" width="28" height="70" fill="#3a3632"/>')],
- ['Electric heater','Warm in about 45 minutes',pic(shadow+'<rect x="150" y="120" width="100" height="140" rx="10" fill="#6b7a80"/><rect x="150" y="120" width="26" height="140" fill="#7d8c92"/><g fill="#8a847d"><circle cx="168" cy="114" r="14"/><circle cx="198" cy="106" r="17"/><circle cx="230" cy="114" r="14"/><circle cx="214" cy="94" r="11"/></g><circle cx="200" cy="200" r="12" fill="#2b2825"/><circle cx="200" cy="200" r="4" fill="#e8836b"/><rect x="180" y="228" width="40" height="6" rx="3" fill="#2b2825"/>')],
- ['Stone tower heater','A big mass of stones for deep heat',pic(shadow+'<path d="M150 260V90h100v170z" fill="#2b2825"/><g fill="#8a847d">'+Array.from({length:30},(_,i)=>`<circle cx="${160+(i%4)*27}" cy="${100+Math.floor(i/4)*20}" r="12"/>`).join('')+'</g><rect x="172" y="222" width="56" height="34" rx="4" fill="#120f0d"/><rect x="178" y="228" width="44" height="22" rx="3" fill="#ff8a3d"/>')]];
-const acc=[
- ['Bucket & ladle','Wood and copper',pic('<path d="M130 140h140l-16 100H146z" fill="#a5794f"/><path d="M130 140h140" stroke="#2b2825" stroke-width="7"/><path d="M140 170h120M146 210h108" stroke="#6e4f33" stroke-width="4"/><path d="M260 136 330 70" stroke="#6e4f33" stroke-width="9" stroke-linecap="round"/>')],
- ['Birch whisk','Fresh or dried vihta',pic('<path d="M200 260 200 170" stroke="#6e4f33" stroke-width="10" stroke-linecap="round"/><g fill="#6f9a4f"><ellipse cx="200" cy="120" rx="70" ry="70"/></g><g fill="#86b062"><ellipse cx="170" cy="100" rx="24" ry="14" transform="rotate(-30 170 100)"/><ellipse cx="225" cy="95" rx="24" ry="14" transform="rotate(30 225 95)"/><ellipse cx="200" cy="140" rx="24" ry="14"/></g>')],
- ['Sauna textiles','Towels, seat covers and robes',pic('<rect x="110" y="130" width="180" height="40" rx="6" fill="#e8e2d8"/><rect x="120" y="170" width="170" height="40" rx="6" fill="#c9b9a2"/><rect x="104" y="210" width="190" height="40" rx="6" fill="#3a3632"/><path d="M110 150h180M120 190h170" stroke="#fff" stroke-width="2" opacity=".5"/>')],
- ['Thermometer','Temperature and humidity',pic('<circle cx="200" cy="150" r="80" fill="#a5794f"/><circle cx="200" cy="150" r="62" fill="#f7f3ec"/><path d="M200 150 240 118" stroke="#e8836b" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="150" r="6" fill="#2b2825"/><g stroke="#2b2825" stroke-width="3"><path d="M200 96v10M254 150h-10M146 150h10M162 112l7 7M238 112l-7 7"/></g>')]];
-const card=x=>`<article class="card"><div class="img">${x[2]}</div><small>Kivi Sauna</small><h3>${x[0]}</h3><p>${x[1]}</p><a class="more" href="contact.html">Ask for price <span aria-hidden="true">»</span></a></article>`;
-$('g-saunas').innerHTML=saunas.map(card).join('');
-$('g-heaters').innerHTML=heaters.map(card).join('');
-$('g-acc').innerHTML=acc.map(card).join('');
-}
-</script>
+<script src="site.js"></script>
 </body>
 </html>
