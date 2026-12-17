@@ -190,3 +190,13 @@ body.ready .hero .rv{opacity:1;transform:none}
 .cform input,.cform textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1px solid #d9d2c8;border-radius:6px;background:var(--bg);min-height:48px;width:100%}
 .cform input:focus,.cform textarea:focus{outline:2px solid var(--ember);outline-offset:1px}
 .small-note{font-size:13.5px;color:var(--soft);margin:0}
+/* logo 1 · Löylyhöyry */
+.brand .logo1{width:auto;height:44px;overflow:visible}
+.foot .brand .logo1{height:52px;color:#fff}
+.logo1 .dr{stroke-dasharray:130;stroke-dashoffset:130;animation:ldraw 1.4s cubic-bezier(.6,.1,.2,1) forwards}
+.logo1 .st{stroke-dasharray:60;stroke-dashoffset:60;animation:ldraw 1.2s ease forwards,lfloat 3.2s ease-in-out infinite}
+.logo1 .wm{opacity:0;animation:lfade .9s ease 1s forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+@keyframes lfloat{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-4px);opacity:.55}}
+@keyframes lfade{to{opacity:1}}
+@media(max-width:560px){.brand .logo1{height:36px}}
