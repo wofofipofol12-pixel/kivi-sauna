@@ -183,7 +183,7 @@
   }
   function load(quiet) {
     var p = state.page, P = PAGES[p];
-    return api(P.view || p, P.range ? { range: state.range } : {}).then(function (d) {
+    return api(P.view || p, Object.assign(P.range ? { range: state.range } : {}, P.params ? P.params() : {})).then(function (d) {
       if (state.page !== p) return;
       state.data = d; counts(d.counts);
       if (typeof P.sub === 'function') $('#sub').textContent = P.sub(d);
@@ -270,7 +270,7 @@
         });
         $('#otable').innerHTML = table(['Order', 'Date', 'Customer', '#Items', 'Source', '#Total', 'Status'], list.map(function (o) {
           var items = (o.items || []).reduce(function (a, i) { return a + (i.qty || 0); }, 0);
-          return '<tr class="click' + (state.ui.open == o.id ? ' open' : '') + '" data-o="' + o.id + '">' + td('<b>' + esc(o.number) + '</b>' + (o.livemode ? '' : ' ' + badge('TEST', 'test')) + (o.gift ? ' ' + badge('GIFT', 'gift') : '') + (o.paid ? '' : ' ' + badge('UNPAID', 'warn'))) +
+          return '<tr class="click' + (state.ui.open == o.id ? ' open' : '') + '" data-o="' + o.id + '">' + td('<b>' + esc(o.number) + '</b>' + (o.livemode ? '' : ' ' + badge('TEST', 'test')) + (o.gift ? ' ' + badge('GIFT', 'gift') : '') + (o.paid ? '' : ' ' + badge('UNPAID', 'warn')) + (o.stripe_account ? '<div class="hint">' + esc(o.stripe_account) + '</div>' : '')) +
             td(date(o.created_at)) + td(esc(o.name || '—') + '<div class="hint">' + esc(o.email || '') + '</div>') + td(items, 1) + td(o.source_label ? esc(o.source_label) + (o.estimated ? ' ' + badge('estimated', 'est') : '') : '—') +
             td(money(o.total_cents, o.currency), 1) + td(statusBadge(o.status)) + '</tr>' + (state.ui.open == o.id ? '<tr><td colspan="7" style="padding:0">' + orderDetail(o) + '</td></tr>' : '');
         }), { empty: d.orders.length ? 'No orders match.' : 'No orders yet.' });
@@ -280,9 +280,9 @@
       $$('[data-of]').forEach(function (b) { b.addEventListener('click', function () { state.ui.f = b.getAttribute('data-of'); $$('[data-of]').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }); });
       var oq = $('#oq'); oq.addEventListener('input', function () { state.ui.q = oq.value; draw(); });
       $('#ocsv').addEventListener('click', function () {
-        csv('orders.csv', ['Order', 'Date', 'Status', 'Name', 'Email', 'Phone', 'Items', 'Subtotal', 'Tax', 'Total', 'Carrier', 'Tracking', 'Source'], d.orders.map(function (o) {
+        csv('orders.csv', ['Order', 'Date', 'Status', 'Name', 'Email', 'Phone', 'Items', 'Subtotal', 'Tax', 'Total', 'Carrier', 'Tracking', 'Source', 'Stripe account'], d.orders.map(function (o) {
           return [o.number, new Date(o.created_at).toISOString(), o.status, o.name, o.email, o.phone, (o.items || []).map(function (i) { return i.qty + 'x ' + i.name; }).join('; '),
-            (o.subtotal_cents / 100).toFixed(2), (o.tax_cents / 100).toFixed(2), (o.total_cents / 100).toFixed(2), o.tracking_carrier, o.tracking_number, o.source_label || ''];
+            (o.subtotal_cents / 100).toFixed(2), (o.tax_cents / 100).toFixed(2), (o.total_cents / 100).toFixed(2), o.tracking_carrier, o.tracking_number, o.source_label || '', o.stripe_account || ''];
         }));
       });
       draw();
@@ -294,8 +294,8 @@
     lines += o.shipping_cents > 0 ? '<div class="express"><span>EXPRESS delivery</span><span>' + money(o.shipping_cents, o.currency) + '</span></div>' : '<div><span>Standard delivery</span><span>free</span></div>';
     lines += '<div><span>Tax</span><span>' + money(o.tax_cents, o.currency) + '</span></div><div class="t"><span>Total</span><span>' + money(o.total_cents, o.currency) + '</span></div>';
     var gift = o.gift ? '<div class="gift">🎁 <b>Gift order</b> · pack with no prices or receipt.' + (o.gift.msg ? '<br>Message: ' + esc(o.gift.msg) : '') + (o.gift.from ? '<br>From: ' + esc(o.gift.from) : '') + '</div>' : '';
-    return '<div class="detail" data-d="' + o.id + '"><div><h3>Items</h3><div class="lines">' + lines + '</div>' + (o.paid ? '' : '<p class="note" style="margin-top:12px">Order form order: not paid online. Send the customer a payment link or invoice before shipping.</p>') + '</div>' +
-      '<div><h3>Ship to' + (o.gift ? ' (gift recipient)' : '') + '</h3>' + gift + '<p style="margin:0 0 8px">' + (addr(o.shipping) || '—') + '</p>' + (o.email ? '<p style="margin:0"><a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a></p>' : '') + (o.phone ? '<p style="margin:4px 0 0">' + esc(o.phone) + '</p>' : '') + '</div>' +
+    return '<div class="detail" data-d="' + o.id + '"><div><h3>Items</h3><div class="lines">' + lines + '</div>' + (o.paid ? '' : '<p class="note" style="margin-top:12px">Order form order: not paid online. Send the customer a payment link or invoice before shipping.</p>') +
+      (o.stripe_account ? '<p class="hint" style="margin-top:12px">Paid with Stripe account: <b>' + esc(o.stripe_account) + '</b></p>' : '') + '</div>' + '<div><h3>Ship to' + (o.gift ? ' (gift recipient)' : '') + '</h3>' + gift + '<p style="margin:0 0 8px">' + (addr(o.shipping) || '—') + '</p>' + (o.email ? '<p style="margin:0"><a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a></p>' : '') + (o.phone ? '<p style="margin:4px 0 0">' + esc(o.phone) + '</p>' : '') + '</div>' +
       '<div><h3>Fulfilment</h3><div class="row"><input class="in" data-k="carrier" placeholder="Carrier" value="' + esc(o.tracking_carrier || '') + '"><input class="in" data-k="tracking" placeholder="Tracking number" value="' + esc(o.tracking_number || '') + '"></div>' +
       '<div class="row"><button class="btn pri" data-a="ship">Mark shipped</button>' + (o.shipped_at ? '<span class="hint">Shipped ' + date(o.shipped_at) + '</span>' : '') + '</div>' +
       '<div class="row"><select class="in" data-k="status">' + ['paid', 'shipped', 'delivered', 'refunded', 'cancelled'].map(function (s) { return '<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + STATUS[s][0] + '</option>'; }).join('') + '</select><button class="btn" data-a="status">Save status</button></div>' +
@@ -338,7 +338,7 @@
       }), { empty: 'No abandoned carts.' }), true);
       var st = !d.stripe_connected ? '<p class="note">Stripe is not connected. <a href="#stripe">Connect it on Stripe &amp; payouts</a>.</p>' : d.stripe_error ? '<p class="note note--bad">' + esc(d.stripe_error) + '</p>' :
         table(['Started', 'Email', 'Name', 'SKUs', '#Amount'], d.stripe.map(function (s) {
-          return '<tr>' + td(date(s.created) + (s.livemode ? '' : ' ' + badge('TEST', 'test'))) + td(s.email ? '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' : '<span class="hint">No email entered</span>') + td(esc(s.name || '—')) + td('<span class="mono">' + esc(s.skus || '—') + '</span>') + td(money(s.amount, s.currency), 1) + '</tr>';
+          return '<tr>' + td(date(s.created) + (s.livemode ? '' : ' ' + badge('TEST', 'test'))) + td(s.email ? '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' : '<span class="hint">No email entered</span>') + td(esc(s.name || '—')) + td('<span class="mono">' + esc(s.skus || '—') + '</span>') + td(money(s.amount, s.currency) + (s.account ? '<div class="hint">' + esc(s.account) + '</div>' : ''), 1) + '</tr>';
         }), { empty: 'No expired checkouts.' });
       h += panel('Stripe checkouts not completed', 'Latest 50 expired Stripe Checkout sessions', '', st, d.stripe_connected && !d.stripe_error);
       return h;
@@ -629,48 +629,80 @@
   };
 
   PAGES.stripe = {
-    title: 'Stripe & payouts', sub: 'One Stripe account. Customers pay on Stripe Checkout; orders are recorded by the webhook and by the order confirmation page.',
+    title: 'Stripe & payouts', sub: 'Up to 3 Stripe accounts. The active account takes new payments on Stripe Checkout; orders paid on any saved account are recorded.',
+    params: function () { return state.ui.acc ? { acc: state.ui.acc } : {}; },
     render: function (d) {
-      var st = d.connected ? badge('Connected', 'ok') + ' ' + badge(d.mode === 'live' ? 'Live mode' : 'Test mode', d.mode === 'live' ? 'ok' : 'test') : badge('Not connected');
-      var info = d.connected ? 'Key ending ····' + esc(d.last4) + ' · ' + (d.source === 'env' ? 'A Stripe key is set in Netlify.' : 'saved in this panel') + (d.publishable ? ' · publishable key ' + esc(d.publishable_mode) : '') : 'Paste the keys from Stripe › Developers › API keys.';
-      var h = '<div class="cards">' + panel('Stripe account', info, st,
-        (d.env_key ? '<p class="note">A Stripe key is set in Netlify (STRIPE_SECRET_KEY). It is used instead of a key saved here.</p>' : '') +
-        '<form class="form" id="kf"><div><label>Secret key</label><input class="in" name="secret" type="password" autocomplete="off" placeholder="sk_live_… or sk_test_…"></div><div><label>Publishable key</label><input class="in" name="publishable" autocomplete="off" placeholder="pk_live_… or pk_test_…"></div>' +
-        '<div class="tools"><button class="btn pri" id="ksave">Save</button>' + (d.connected ? '<button class="btn" type="button" id="ktest">Test</button>' + (d.source === 'panel' ? '<button class="btn danger" type="button" id="krm">Remove</button>' : '') : '') + '</div></form>');
-      if (d.connected && d.account) {
+      var mb = function (m) { return badge(m === 'live' ? 'Live' : 'Test', m === 'live' ? 'ok' : 'test'); };
+      var rows = d.accounts.map(function (a) {
+        return '<tr class="click' + (a.id === d.selected ? ' open' : '') + '" data-acc="' + esc(a.id) + '">' + td('<b>' + esc(a.label) + '</b>' + (a.active ? ' ' + badge('Active at checkout', 'ok') : '') + '<div class="hint">Key ····' + esc(a.last4) + (a.source === 'env' ? ' · set in Netlify' : '') + (a.publishable ? '' : ' · no publishable key') + '</div>') +
+          td(mb(a.mode)) + td(num(a.orders30), 1) + td(money(a.revenue30), 1) +
+          td('<div class="tools">' + (a.active ? '' : '<button class="btn pri" data-sa="activate" data-id="' + esc(a.id) + '">Use at checkout</button>') + '<button class="btn" data-sa="test" data-id="' + esc(a.id) + '">Test</button>' +
+            (a.source === 'panel' ? '<button class="btn" data-sa="rename" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Rename</button><button class="btn danger" data-sa="remove" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Remove</button>' : '') + '</div>') + '</tr>';
+      });
+      var form = d.can_add ? '<form class="form" id="kf" ' + (d.accounts.length && !state.ui.add ? 'hidden' : '') + '><div><label>Account name</label><input class="in" name="label" maxlength="40" autocomplete="off" placeholder="e.g. Stripe 2 · Company Oy"></div>' +
+        '<div><label>Secret key</label><input class="in" name="secret" type="password" autocomplete="off" placeholder="sk_live_… or sk_test_…"></div><div><label>Publishable key</label><input class="in" name="publishable" autocomplete="off" placeholder="pk_live_… or pk_test_…"></div>' +
+        '<div class="tools"><button class="btn pri" id="ksave">Save account</button></div><p class="hint">Keys come from Stripe › Developers › API keys. The secret key is encrypted and never shown again.</p></form>' : '<p class="note">3 Stripe accounts are saved. Remove one to add another.</p>';
+      var addBtn = d.can_add && d.accounts.length ? '<button class="btn pri" id="kadd">+ Add Stripe account</button>' : '';
+      var h = panel('Stripe accounts', d.accounts.length ? num(d.accounts.length) + ' of ' + (d.max + (d.env_key ? 1 : 0)) + ' · click an account to see its balance and payouts · orders and revenue: last 30 days' : 'No Stripe account yet. Add the first one below.', addBtn,
+        (d.accounts.length ? table(['Account', 'Mode', '#Orders', '#Revenue', ''], rows) : '') + '<div style="padding:' + (d.accounts.length ? '16px' : '0') + '">' + form + '</div>', !!d.accounts.length);
+      if (d.accounts.length > 1 || d.rotation.on) {
+        var R = d.rotation, per = { day: 'today', week: 'this week', month: 'this month' }[R.period];
+        h += panel('Switch account after an amount', 'When an account has taken its amount ' + per + ', new checkouts go to the next account in the list. It starts again from the active account each ' + R.period + '.',
+          R.on ? badge('On', 'ok') : badge('Off'),
+          (d.taking ? '<p class="note' + (d.taking.rotated ? '' : ' note--ok') + '" style="margin-top:0">Taking payments now: <b>' + esc(d.taking.label) + '</b>' + (d.taking.rotated ? ' (switched by this rule)' : '') + '</p>' : '') +
+          '<form class="form" id="rf"><label class="switch"><input type="checkbox" name="on"' + (R.on ? ' checked' : '') + '><i></i>Switch automatically</label>' +
+          '<div><label>Count the amount per</label><select class="in" name="period">' + ['day', 'week', 'month'].map(function (p) { return '<option value="' + p + '"' + (R.period === p ? ' selected' : '') + '>' + { day: 'Day', week: 'Week (Mon–Sun)', month: 'Month' }[p] + '</option>'; }).join('') + '</select></div>' +
+          table(['Account (in order)', '#Taken ' + per, '#Max ' + per + ' (€)'], d.accounts.map(function (a) {
+            return '<tr>' + td(esc(a.label) + (a.active ? ' ' + badge('Active', 'ok') : '')) + td(money(a.taken) + (a.limit && a.taken >= a.limit ? ' ' + badge('Full', 'warn') : ''), 1) +
+              td('<input class="in num" style="max-width:130px;text-align:right" name="lim_' + esc(a.id) + '" inputmode="decimal" placeholder="no limit" value="' + (a.limit ? (a.limit / 100) : '') + '">', 1) + '</tr>';
+          })) + '<div class="tools"><button class="btn pri" id="rsave">Save rule</button></div>' +
+          '<p class="hint">Empty = no limit. Counts paid orders that are not refunded or cancelled. If every account is full, the active account keeps taking payments.</p></form>');
+      }
+      var sel = d.accounts.filter(function (a) { return a.id === d.selected; })[0];
+      if (sel && d.account) {
         var a = d.account;
-        h += panel('Account state', a.error ? '' : esc(a.id) + ' · ' + esc((a.country || '') + ' ' + (a.currency || '').toUpperCase()), '', a.error ? '<p class="note note--bad">' + esc(a.error) + '</p>' :
+        h += '<h2 class="sect">' + esc(sel.label) + (a.name ? ' <span class="hint">· ' + esc(a.name) + '</span>' : '') + '</h2>';
+        h += panel('Account state', a.error ? '' : esc(a.id) + ' · ' + esc((a.country || '') + ' ' + (a.currency || '').toUpperCase()), mb(d.mode), a.error ? '<p class="note note--bad">' + esc(a.error) + '</p>' :
           '<div class="kv"><div>Payments</div><div>' + (a.charges_enabled ? badge('Enabled', 'ok') : badge('Disabled', 'bad')) + '</div><div>Payouts</div><div>' + (a.payouts_enabled ? badge('Enabled', 'ok') : badge('Disabled', 'bad')) + '</div></div>' +
           (a.due.length ? '<p class="note" style="margin-top:12px"><b>Action needed in Stripe:</b> ' + a.due.map(esc).join(', ') + (a.disabled_reason ? ' (' + esc(a.disabled_reason) + ')' : '') + '</p>' : ''));
-      }
-      h += '</div>';
-      if (d.connected && d.balance && !d.balance.error) {
-        var sum = function (arr) { return arr.map(function (b) { return money(b.amount, b.currency); }).join(' · ') || money(0); };
-        h += '<div class="kpis">' + kpi('Available balance', sum(d.balance.available), 'ready to pay out') + kpi('Pending balance', sum(d.balance.pending), 'on its way') + '</div>';
-      }
-      if (d.connected) {
+        if (d.balance && !d.balance.error) {
+          var sum = function (arr) { return arr.map(function (b) { return money(b.amount, b.currency); }).join(' · ') || money(0); };
+          h += '<div class="kpis">' + kpi('Available balance', sum(d.balance.available), 'ready to pay out') + kpi('Pending balance', sum(d.balance.pending), 'on its way') + '</div>';
+        }
         h += '<div class="grid2">' + panel('Payouts', 'Latest 10', '', d.payouts.error ? '<p class="note note--bad">' + esc(d.payouts.error) + '</p>' : table(['Arrival', 'Status', '#Amount'], d.payouts.map(function (p) { return '<tr>' + td(date(p.arrival)) + td(badge(p.status, p.status === 'paid' ? 'ok' : p.status === 'failed' ? 'bad' : 'warn')) + td(money(p.amount, p.currency), 1) + '</tr>'; }), { empty: 'No payouts yet.' }), !d.payouts.error) +
           panel('Payments', 'Latest 12', '', d.payments.error ? '<p class="note note--bad">' + esc(d.payments.error) + '</p>' : table(['Date', 'Customer', 'Card', '#Amount', '#Refunded', 'Status'], d.payments.map(function (p) {
             return '<tr>' + td(date(p.created) + (p.livemode ? '' : ' ' + badge('TEST', 'test'))) + td(esc(p.email || '—')) + td(p.brand ? esc(p.brand) + ' ···· ' + esc(p.last4) : '—') + td(money(p.amount, p.currency), 1) + td(p.refunded ? money(p.refunded, p.currency) : '—', 1) + td(badge(p.status, p.status === 'succeeded' ? 'ok' : p.status === 'failed' ? 'bad' : 'warn')) + '</tr>';
           }), { empty: 'No payments yet.' }), !d.payments.error) + '</div>';
-      }
-      h += panel('Webhook (recommended)', 'In Stripe › Developers › Webhooks, add this endpoint', '', '<div class="copy"><input class="in" readonly value="' + esc(d.webhook_url) + '"><button class="btn" data-copy="' + esc(d.webhook_url) + '">Copy</button></div>' +
-        '<p class="hint" style="margin-top:10px">Events: <span class="mono">checkout.session.completed</span> and <span class="mono">checkout.session.async_payment_succeeded</span>. The webhook (and the order confirmation page as a backup) records each order once, lowers stock, marks the cart ordered and sends the confirmation email and Telegram alert.</p>');
-      if (d.connected) {
         var w = d.wallet || {};
-        h += panel('Apple Pay / Google Pay', 'Domain ' + esc(d.domain), w.registered ? badge('Registered', 'ok') : badge('Not registered'),
+        h += panel('Apple Pay / Google Pay', 'Domain ' + esc(d.domain) + ' on ' + esc(sel.label), w.registered ? badge('Registered', 'ok') : badge('Not registered'),
           (w.error ? '<p class="note note--bad">' + esc(w.error) + '</p>' : w.registered ? '<div class="kv"><div>Apple Pay</div><div>' + esc(w.apple_pay || '—') + '</div><div>Google Pay</div><div>' + esc(w.google_pay || '—') + '</div></div>' : '<button class="btn" id="wreg">Register ' + esc(d.domain) + '</button>') +
-          '<p class="hint" style="margin-top:10px">Save the publishable key first: the wallet buttons belong to the payment form on your own checkout page.</p>');
+          '<p class="hint" style="margin-top:10px">Each Stripe account registers the domain once.</p>');
       }
-      h += panel('Calculate VAT with Stripe Tax', d.tax.source === 'env' ? 'Set by STRIPE_AUTOMATIC_TAX=true in Netlify' : 'Prices already include 25.5 % ALV. Turn this on only if Stripe Tax is set up in your Stripe account.', d.tax.on ? badge('On', 'ok') : badge('Off'),
+      h += panel('Webhook (recommended)', 'In each Stripe account › Developers › Webhooks, add this endpoint', '', '<div class="copy"><input class="in" readonly value="' + esc(d.webhook_url) + '"><button class="btn" data-copy="' + esc(d.webhook_url) + '">Copy</button></div>' +
+        '<p class="hint" style="margin-top:10px">Events: <span class="mono">checkout.session.completed</span> and <span class="mono">checkout.session.async_payment_succeeded</span>. The webhook (and the order confirmation page as a backup) records each order once, lowers stock, marks the cart ordered and sends the confirmation email and Telegram alert.</p>');
+      h += panel('Calculate VAT with Stripe Tax', d.tax.source === 'env' ? 'Set by STRIPE_AUTOMATIC_TAX=true in Netlify' : 'Prices already include 25.5 % ALV. Turn this on only if Stripe Tax is set up in the active Stripe account.', d.tax.on ? badge('On', 'ok') : badge('Off'),
         d.tax.source === 'env' ? '' : '<label class="switch"><input type="checkbox" id="taxon"' + (d.tax.on ? ' checked' : '') + '><i></i>Calculate VAT with Stripe Tax</label>');
       return h;
     },
-    bind: function () {
-      var kf = $('#kf'); kf.addEventListener('submit', function (e) { e.preventDefault(); var fd = new FormData(kf); act($('#ksave'), 'stripe_save', { secret: fd.get('secret'), publishable: fd.get('publishable') }, function (r) { return 'Stripe connected (' + r.mode + ' mode).'; }); });
-      var kt = $('#ktest'); if (kt) kt.addEventListener('click', function () { act(kt, 'stripe_test', {}, function (r) { return 'Stripe works (' + r.mode + ' mode).'; }); });
-      var kr = $('#krm'); if (kr) kr.addEventListener('click', function () { act(kr, 'stripe_remove', {}, 'Stripe key removed.'); });
-      var wr = $('#wreg'); if (wr) wr.addEventListener('click', function () { act(wr, 'stripe_domain_register', {}, 'Domain registered.'); });
+    bind: function (d) {
+      var kf = $('#kf'); if (kf) kf.addEventListener('submit', function (e) { e.preventDefault(); var fd = new FormData(kf); act($('#ksave'), 'stripe_save', { label: fd.get('label'), secret: fd.get('secret'), publishable: fd.get('publishable') }, function (r) { state.ui.add = false; state.ui.acc = r.id; return 'Stripe account saved (' + r.mode + ' mode).'; }); });
+      var ka = $('#kadd'); if (ka) ka.addEventListener('click', function () { state.ui.add = true; kf.hidden = false; kf.querySelector('input').focus(); });
+      $$('tr[data-acc]').forEach(function (tr) { tr.addEventListener('click', function (e) { if (e.target.closest('button')) return; state.ui.acc = tr.getAttribute('data-acc'); load(false); }); });
+      $$('[data-sa]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-id'), t = b.getAttribute('data-sa');
+          if (t === 'activate') act(b, 'stripe_activate', { id: id }, 'New checkouts now use this account.');
+          if (t === 'test') act(b, 'stripe_test', { id: id }, function (r) { return 'Stripe works (' + r.mode + ' mode).'; });
+          if (t === 'rename') { var l = prompt('Account name', b.getAttribute('data-l')); if (l) act(b, 'stripe_rename', { id: id, label: l }, 'Renamed.'); }
+          if (t === 'remove' && confirm('Remove ' + b.getAttribute('data-l') + ' from the panel? Its orders stay. You can add it again later.')) { if (state.ui.acc === id) state.ui.acc = null; act(b, 'stripe_remove', { id: id }, 'Stripe account removed.'); }
+        });
+      });
+      var rf = $('#rf'); if (rf) rf.addEventListener('submit', function (e) {
+        e.preventDefault(); var fd = new FormData(rf), lim = {};
+        d.accounts.forEach(function (a) { lim[a.id] = fd.get('lim_' + a.id); });
+        act($('#rsave'), 'stripe_rotation_save', { on: !!fd.get('on'), period: fd.get('period'), limits: lim }, 'Rule saved.');
+      });
+      var wr = $('#wreg'); if (wr) wr.addEventListener('click', function () { act(wr, 'stripe_domain_register', { id: d.selected }, 'Domain registered.'); });
       var tx = $('#taxon'); if (tx) tx.addEventListener('change', function () { act(tx, 'stripe_tax', { on: tx.checked }, 'Saved.'); });
       $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { toast('Copied.', true); }); }); });
     }

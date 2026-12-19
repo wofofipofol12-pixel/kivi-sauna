@@ -45,6 +45,8 @@ const SCHEMA = [
   `ALTER TABLE orders ADD COLUMN IF NOT EXISTS shipping_cents int NOT NULL DEFAULT 0`,
   `ALTER TABLE orders ADD COLUMN IF NOT EXISTS gift jsonb`,
   `ALTER TABLE orders ADD COLUMN IF NOT EXISTS paid bool NOT NULL DEFAULT true`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS stripe_account text`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS stripe_account_id text`,
   `CREATE INDEX IF NOT EXISTS orders_created ON orders (created_at DESC)`,
   `CREATE TABLE IF NOT EXISTS messages (id bigserial PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), name text, email text, phone text, order_ref text, message text, handled bool NOT NULL DEFAULT false)`,
   `ALTER TABLE messages ADD COLUMN IF NOT EXISTS ext_id text`,

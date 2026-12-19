@@ -98,3 +98,4 @@ details.tbl{margin-top:8px}details.tbl summary{cursor:pointer;color:var(--mute);
  .pbx{overflow-x:auto}table{min-width:560px}.kv{grid-template-columns:1fr}
 }
 @media print{.side,.head .tools{display:none}}
+[hidden]{display:none!important}
