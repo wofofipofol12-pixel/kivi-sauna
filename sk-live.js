@@ -62,7 +62,7 @@
   function loadCatalog() { return catalog || (catalog = fetch(R + 'products.json').then(function (r) { return r.json(); }).then(function (list) { var o = {}; list.forEach(function (p) { o[p.h] = p; }); return o; }).catch(function () { return {}; })); }
 
   fetch('/api/stock').then(function (r) { return r.ok ? r.json() : null; }).then(function (S) {
-    if (!S) return; window.SK_LIVE = S;
+    if (!S) return; window.SK_LIVE = S; initAds(S);
     // product page
     if (buy) {
       var sku = buy.getAttribute('data-s'), crumbs = D.querySelectorAll('.crumbs a'), dept = crumbs[1] ? crumbs[1].textContent : '';
@@ -160,11 +160,50 @@
       }).catch(function () {});
     })();
   })();
+  /* ---------- Google Ads: Consent Mode v2, cookie banner, purchase conversion (only when an Ads id is set) ---------- */
+  var pendingConv = null;
   function adsConversion(j) {
-    var S = window.SK_LIVE; if (!S || !S.ads || !j.livemode || get('sk_conv_' + j.number) || get('sk_consent') !== 'yes') return;
+    if (!j.livemode || get('sk_conv_' + j.number)) return;
+    var S = window.SK_LIVE;
+    if (!S || !window.gtag) { pendingConv = j; return; }
+    if (!S.ads) return;
     set('sk_conv_' + j.number, '1');
-    window.gtag && gtag('set', 'user_data', { sha256_email_address: j.email_sha256 });
-    window.gtag && gtag('event', 'conversion', { send_to: S.ads, value: j.total, currency: j.currency, transaction_id: j.number });
+    if (get('sk_consent') === 'yes' && j.email_sha256) gtag('set', 'user_data', { sha256_email_address: j.email_sha256 });
+    gtag('event', 'conversion', { send_to: S.ads, value: j.total, currency: j.currency, transaction_id: j.number });
+  }
+  function consent(yes) {
+    set('sk_consent', yes ? 'yes' : 'no');
+    var v = yes ? 'granted' : 'denied';
+    window.gtag && gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+    var b = D.getElementById('sk-cookie'); if (b) b.remove();
+  }
+  function cookieBanner() {
+    if (D.getElementById('sk-cookie')) return;
+    var b = D.createElement('div'); b.id = 'sk-cookie'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Evästeet');
+    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1d2620;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:18px 20px;font:14px/1.55 Manrope,Helvetica,Arial,sans-serif';
+    b.innerHTML = '<b style="font-size:16px">Evästeet</b><p style="margin:6px 0 14px">Käytämme välttämättömien evästeiden lisäksi Google Ads -evästeitä mainonnan tehokkuuden mittaamiseen. Voit hyväksyä ne tai jatkaa vain välttämättömillä. <a href="/tietosuojaseloste.html" style="color:#2e4a3c">Lue lisää</a></p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button data-c="no" style="padding:10px 16px;border-radius:8px;border:1px solid #cfd5d0;background:#fff;color:#1d2620;font-weight:600;cursor:pointer">Vain välttämättömät</button>' +
+      '<button data-c="yes" style="padding:10px 18px;border-radius:8px;border:0;background:#2e4a3c;color:#fff;font-weight:700;cursor:pointer">Hyväksy kaikki</button></div>';
+    D.body.appendChild(b);
+    b.addEventListener('click', function (e) { var c = e.target.getAttribute && e.target.getAttribute('data-c'); if (c) consent(c === 'yes'); });
+  }
+  function initAds(S) {
+    if (!S.ads || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    var c = get('sk_consent'), g = c === 'yes' ? 'granted' : 'denied';
+    gtag('consent', 'default', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g, wait_for_update: 500 });
+    gtag('set', 'ads_data_redaction', true);
+    gtag('set', 'url_passthrough', true);
+    gtag('js', new Date());
+    gtag('config', S.ads_id || S.ads.split('/')[0], { allow_enhanced_conversions: true });
+    var sc = D.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(S.ads_id || S.ads.split('/')[0]); D.head.appendChild(sc);
+    if (!c) cookieBanner();
+    // footer link to change the choice later
+    var fb = D.querySelector('footer.foot .fbot, footer.foot');
+    if (fb && !D.getElementById('sk-cookie-link')) { var a = D.createElement('a'); a.id = 'sk-cookie-link'; a.href = '#'; a.textContent = 'Evästeasetukset'; a.style.cssText = 'display:inline-block;margin:10px 0;color:inherit;opacity:.75;font-size:13px';
+      a.addEventListener('click', function (e) { e.preventDefault(); cookieBanner(); }); fb.appendChild(a); }
+    if (pendingConv) { var j = pendingConv; pendingConv = null; adsConversion(j); }
   }
 
   /* ---------- newsletter box in the footer ---------- */
