@@ -10,10 +10,32 @@
     if(!p.a)f.appendChild(el('span','tag no','Tilapäisesti loppu'));if(p.i)f.appendChild(el('span','tag ins','Sis. asennus · 10 v takuu'));
     a.appendChild(f);a.appendChild(el('p','pb',p.b));a.appendChild(el('h3',null,p.n));
     var pr=el('p','pp');if(p.f)pr.appendChild(el('small',null,'alkaen '));pr.appendChild(document.createTextNode(SK.fmt(p.p)));a.appendChild(pr);return a}
+
+  // search: Finnish word forms, compounds and intent ranking
+  var HEADS=['kiuas','sauna','allas','amme','tynnyri','tuoksu','pyyhe','kivet','takki','hattu','kiulu','kauha','tuoli','peitto','tyyny','lakana','mittari','kello','valaisin','ohjauskeskus'];
+  var ALIAS={kiuas:['kiuas','kiuka'],kiukaat:['kiuas','kiuka'],kiukaan:['kiuas','kiuka'],kiuasta:['kiuas','kiuka'],kiukaita:['kiuas','kiuka'],allas:['allas','alta'],altaat:['allas','alta'],poreallas:['poreal'],porealtaat:['poreal'],pyyhe:['pyyhe','pyyhk'],pyyhkeet:['pyyhe','pyyhk'],kivet:['kivet','kiviä'],kiuaskivet:['kiuaskiv']};
+  var HEAT=['Sähkökiukaat','Puukiukaat','BIO-saunan kiukaat'];
+  var INTENT=[[['kiuas','kiuka'],HEAT],[['sauna'],['Ulkosaunat','Sisäsaunat']],[['poreal','tynnyri'],['DROP-ympärivuotiset porealtaat','VESI-kylpytynnyrit']],[['allas','alta'],['Maanpäälliset ja puoliupotettavat altaat','Maanpäälliset minialtaat','DROP-ympärivuotiset porealtaat']],[['kiuaskiv'],['Kiuaskivet ja kiuastarvikkeet']]];
+  function tok(t){
+    var o={t:t,a:ALIAS[t]||(t.length>5?[t,t.slice(0,t.length-2)]:[t]),pre:null,head:null};
+    if(!ALIAS[t])for(var i=0;i<HEADS.length;i++){var h=HEADS[i],j=t.indexOf(h);if(j>2&&t.length-j-h.length<=3){o.pre=t.slice(0,j);o.head=ALIAS[h]||[h];break}}
+    return o}
+  function qtoks(q){return q.toLowerCase().replace(/[^a-z0-9åäöé\s-]/g,' ').split(/[\s-]+/).filter(function(t){return t.length>1}).map(tok)}
+  function wscore(name,x){var i=name.indexOf(x);if(i<0)return 0;var st=name.charAt(i-1)===' ',nx=name.charAt(i+x.length),end=!/[a-zåäö]/.test(nx)||x.length>=5&&!/[a-zåäö]/.test(name.charAt(i+x.length+2)||' ');return st&&end?8:st?5:end?6:3}
+  function score(p,toks){
+    var name=' '+p.n.toLowerCase()+' ',hay=name+(p.b+' '+p.c+' '+p.s+' '+(p.k||'')).toLowerCase(),sc=0;
+    for(var i=0;i<toks.length;i++){
+      var o=toks[i],best=0,keys=o.a.slice();
+      o.a.forEach(function(x){best=Math.max(best,wscore(name,x)||(hay.indexOf(x)>=0?2:0))});
+      if(o.head){var hb=0;o.head.forEach(function(x){hb=Math.max(hb,wscore(name,x)||(hay.indexOf(x)>=0?2:0))});
+        if(hb&&hay.indexOf(o.pre)>=0)best=Math.max(best,hb+2);else if(hb&&o.pre==='sauna')best=Math.max(best,hb);keys=keys.concat(o.head)}
+      if(!best)return 0;sc+=best;
+      INTENT.forEach(function(it){if(it[0].some(function(k){return keys.indexOf(k)>=0}))if(it[1].indexOf(p.s)>=0)sc+=6})}
+    return sc}
   function apply(){
-    var qq=q.toLowerCase();
-    list=P.filter(function(p){return(!cat||p.c===cat)&&(!sub||p.s===sub)&&(!only||p.a)&&(!qq||(p.n+' '+p.b+' '+p.s).toLowerCase().indexOf(qq)>=0)});
-    if(sort==='pa')list.sort(function(a,b){return a.p-b.p});else if(sort==='pd')list.sort(function(a,b){return b.p-a.p});else if(sort==='n')list.sort(function(a,b){return a.n.localeCompare(b.n,'fi')});
+    var toks=qtoks(q);
+    list=P.filter(function(p){if((cat&&p.c!==cat)||(sub&&p.s!==sub)||(only&&!p.a))return false;if(!toks.length)return true;p._sc=score(p,toks);return p._sc>0});
+    if(toks.length&&!sort)list.sort(function(a,b){return(b._sc-a._sc)||(b.a-a.a)});else if(sort==='pa')list.sort(function(a,b){return a.p-b.p});else if(sort==='pd')list.sort(function(a,b){return b.p-a.p});else if(sort==='n')list.sort(function(a,b){return a.n.localeCompare(b.n,'fi')});
     else list.sort(function(a,b){return(b.a-a.a)||(ORDER.indexOf(a.c)-ORDER.indexOf(b.c))});
     grid.textContent='';shown=0;page();cnt.textContent=list.length+' tuotetta'+(q?' haulla ”'+q+'”':'')}
   function page(){var fr=document.createDocumentFragment();list.slice(shown,shown+STEP).forEach(function(p){fr.appendChild(card(p))});grid.appendChild(fr);shown+=STEP;more.style.display=shown<list.length?'':'none'}

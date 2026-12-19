@@ -71,7 +71,10 @@
       if (pe && (pr.pay !== cat || pr.pct)) { var h = priceHtml(S, pr, from); if (h) pe.innerHTML = h; else pe.innerHTML = (from ? '<span class="from">alkaen</span> ' : '') + fmt(pr.pay); }
       buy.setAttribute('data-p', (pr.pay / 100).toFixed(2));
       var st = S.stock[sku], av = D.querySelector('.info .av');
-      if (av && st !== undefined) {
+      if (av && st !== undefined && av.getAttribute('data-ins')) {
+        av.className = st > 0 ? 'av ok' : 'av no';
+        av.textContent = st > 0 ? '● Saatavilla – toimitus- ja asennusaika sovitaan kanssasi' : '● Tilaustuote – toimitus- ja asennusaika sovitaan kanssasi';
+      } else if (av && st !== undefined) {
         if (st <= 0) { av.className = 'av no'; av.textContent = '● Tilapäisesti loppu – voit silti tilata, ilmoitamme toimitusajan'; }
         else if (!S.auto_restock && S.low > 0 && st <= S.low) { av.className = 'av ok'; av.textContent = '● Vain ' + st + ' jäljellä varastossa'; }
         else { av.className = 'av ok'; av.textContent = '● Varastossa – lähetetään 1–2 arkipäivässä'; }
@@ -180,7 +183,7 @@
   function cookieBanner() {
     if (D.getElementById('sk-cookie')) return;
     var b = D.createElement('div'); b.id = 'sk-cookie'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Evästeet');
-    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1d2620;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:18px 20px;font:14px/1.55 Manrope,Helvetica,Arial,sans-serif';
+    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:380px;margin:0;background:#fff;color:#1d2620;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 18px;font:13.5px/1.5 Manrope,Helvetica,Arial,sans-serif';
     b.innerHTML = '<b style="font-size:16px">Evästeet</b><p style="margin:6px 0 14px">Käytämme välttämättömien evästeiden lisäksi Google Ads -evästeitä mainonnan tehokkuuden mittaamiseen. Voit hyväksyä ne tai jatkaa vain välttämättömillä. <a href="/tietosuojaseloste.html" style="color:#2e4a3c">Lue lisää</a></p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button data-c="no" style="padding:10px 16px;border-radius:8px;border:1px solid #cfd5d0;background:#fff;color:#1d2620;font-weight:600;cursor:pointer">Vain välttämättömät</button>' +
       '<button data-c="yes" style="padding:10px 18px;border-radius:8px;border:0;background:#2e4a3c;color:#fff;font-weight:700;cursor:pointer">Hyväksy kaikki</button></div>';

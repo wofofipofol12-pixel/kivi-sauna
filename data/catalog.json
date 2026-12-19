@@ -11,7 +11,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Ylellinen maanpäällinen allas DOLCEVITA yhdistää italialaisen muotoilun ja mukavuuden ja tekee puutarhastasi rentoutumisen keitaan.",
+   "d": "Ylellinen maanpäällinen allas DOLCEVITA yhdistää italialaisen muotoilun ja mukavuuden ja tekee puutarhastasi rentoutumisen keitaan. Allas tarjoaa täysimittaisen uintikokemuksen jopa 125 cm syvyydellä, mutta ilman perinteisen upotettavan altaan raskaita kaivutöitä. Sivuverhoilun voi valita käsin punotusta rottingista ja huoltovapaasta komposiitista, tai altaan voi upottaa kokonaan terassiin. Kristallinkirkkaasta vedestä huolehtii laadukas hiekkasuodatus patentoidulla 360° pintakaivolla.",
    "sku": "LAGH-DV-1",
    "ean": "",
    "img": [
@@ -242,7 +242,7 @@
     ],
     [
      "Paino / määrä",
-     "10 L"
+     "10 L, 3 L"
     ]
    ],
    "hidden": false
@@ -358,7 +358,7 @@
     ],
     [
      "Paino / määrä",
-     "1 kg"
+     "1 kg, 10 kg, 3 kg, 5 kg"
     ]
    ],
    "hidden": false
@@ -387,7 +387,7 @@
     ],
     [
      "Paino / määrä",
-     "1 kg"
+     "1 kg, 3 kg"
     ]
    ],
    "hidden": false
@@ -502,7 +502,7 @@
     ],
     [
      "Paino / määrä",
-     "1 kg"
+     "1 kg, 3 kg"
     ]
    ],
    "hidden": false
@@ -589,7 +589,7 @@
     ],
     [
      "Paino / määrä",
-     "15 kg"
+     "15 kg, 5 kg"
     ]
    ],
    "hidden": false
@@ -617,7 +617,7 @@
     ],
     [
      "Paino / määrä",
-     "10 L"
+     "10 L, 28 kg"
     ]
    ],
    "hidden": false
@@ -646,7 +646,7 @@
     ],
     [
      "Paino / määrä",
-     "3 kg"
+     "3 kg, 5 kg"
     ]
    ],
    "hidden": false
@@ -738,7 +738,7 @@
     ],
     [
      "Paino / määrä",
-     "1,4 kg"
+     "1,4 kg, 2,8 kg"
     ]
    ],
    "hidden": false
@@ -1155,7 +1155,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Mini-uima-allas NINFEA tuo päivittäisen rentoutumisen sinne, minne tavallinen allas ei mahdu.",
+   "d": "Minialtaan NINFEA avulla rentoudut joka päivä myös siellä, missä tavallinen allas ei olisi järkevä. Kompaktin koon ja integroidun suodatuksen ansiosta vesi pysyy puhtaana ja tarjoaa virkistävän vilvoittelun ympäri vuoden – parvekkeella, terassilla tai sisätiloissa. Hieronta- ja poreominaisuudet tekevät kylvystä rauhoittavan wellness-elämyksen. Käsin punotut verhoilupaneelit antavat jokaiselle mallille oman ilmeen; valittavana ovat mallit NINFEA ja NINFEA THINY.",
    "sku": "LAGH-NIN-1-1",
    "ean": "",
    "img": [
@@ -1171,7 +1171,7 @@
     ],
     [
      "Pituus",
-     "233 cm"
+     "233 cm, 330 cm"
     ],
     [
      "Jännite (V)",
@@ -1191,7 +1191,7 @@
     ],
     [
      "Veden määrä",
-     "1 200 m3"
+     "1 200 m3, 2 000 m3"
     ]
    ],
    "hidden": false
@@ -1206,7 +1206,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Mini-uima-allas PLAYA tuo rentoutumisen kotiin – parvekkeelle, terassille tai sisätiloihin.",
+   "d": "Minialtaan PLAYA avulla rentoudut joka päivä kotona – parvekkeella, terassilla tai sisätiloissa. Se on paikka rauhoittumiselle, virkistäytymiselle ja yhteisille hetkille raskaan päivän jälkeen. Integroidut SPA-toiminnot tarjoavat hellävaraisen hieronnan. PLAYA on saatavana useana versiona, ja sitä voi täydentää PLAYA LIVING -kokoelmalla, joka tuo altaan ympärille mukavat istuin- ja laskutasot.",
    "sku": "LAGH-01-1",
    "ean": "",
    "img": [
@@ -1222,7 +1222,7 @@
     ],
     [
      "Pituus",
-     "220 cm"
+     "220 cm, 320 cm, 420 cm"
     ],
     [
      "Jännite (V)",
@@ -1242,7 +1242,7 @@
     ],
     [
      "Veden määrä",
-     "1 500 m3"
+     "1 500 m3, 2 500 m3, 3 500 m3"
     ]
    ],
    "hidden": false
@@ -1257,7 +1257,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Moderni puutarha-allas, joka sopii mihin tahansa pihaan ja tarjoaa täydellisen paikan rentoutua.",
+   "d": "Maanpäällinen allas ANTEA on moderni puutarha-allas, joka sopii tyylikkäästi kaikkiin ulkotiloihin ja tarjoaa täydellisen paikan rentoutumiseen. ANTEA yhdistää eleganssin luonnonmateriaaleihin ja kestävyyteen: verhoilu on tehty luonnonbambusta, joka antaa lämpimän ilmeen ja sulautuu luontoon. Altaaseen voi valita perinteisen hiekkasuodatuksen tai ympäristöystävällisen mikrosuodatusjärjestelmän. Varusteisiin kuuluu myös vedenalainen LED-valaistus, joka luo illalla tunnelmallisen valon puutarhaan.",
    "sku": "LAGH-AN-1",
    "ean": "",
    "img": [
@@ -1269,7 +1269,7 @@
    "spec": [
     [
      "Pituus",
-     "411 cm"
+     "411 cm, 511 cm, 611 cm, 711 cm"
     ],
     [
      "Jännite (V)",
@@ -1277,7 +1277,7 @@
     ],
     [
      "Leveys",
-     "211 cm"
+     "211 cm, 311 cm"
     ],
     [
      "Korkeus",
@@ -1289,7 +1289,7 @@
     ],
     [
      "Veden määrä",
-     "9,6 m3"
+     "9,6 m3, 12 m3, 18 m3, 21,6 m3, 25,2 m3"
     ]
    ],
    "hidden": false
@@ -1304,7 +1304,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Laghetto CITY on design-allas moderniin pihaan tai kaupunkitilaan, rentoutumiseen ja perheen yhteiseen aikaan.",
+   "d": "Laghetto CITY on moderni design-allas, joka sopii tyylikkäästi niin puutarhaan kuin kaupunkiympäristöön ja tarjoaa paikan rentoutumiseen ja perheen yhteiseen hauskanpitoon. Selkeät geometriset linjat yhdistyvät italialaiseen eleganssiin. Altaan voi asentaa kokonaan maanpäälliseksi tai osittain upotetuksi. Ulkoverhoilu on tehty innovatiivisista, erittäin kestävistä keraamisista levyistä, ja lisävarusteina saatavana ovat LED-valaistus sekä vastavirtauslaite.",
    "sku": "LAGH-CI-1",
    "ean": "",
    "img": [
@@ -1316,7 +1316,7 @@
    "spec": [
     [
      "Pituus",
-     "450 cm"
+     "450 cm, 550 cm, 650 cm, 750 cm, 850 cm"
     ],
     [
      "Jännite (V)",
@@ -1324,7 +1324,7 @@
     ],
     [
      "Leveys",
-     "250 cm"
+     "250 cm, 350 cm, 450 cm"
     ],
     [
      "Korkeus",
@@ -1336,7 +1336,7 @@
     ],
     [
      "Veden määrä",
-     "9,6 m3"
+     "9,6 m3, 12 m3, 18 m3, 21,6 m3, 25,2 m3, 38,4 m3"
     ]
    ],
    "hidden": false
@@ -1351,7 +1351,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Moderni allas design-elementtinä, joka viimeistelee ulkotilan ja tarjoaa paikan levolle.",
+   "d": "Osittain upotettava allas DIVINA on moderni design-elementti, joka viimeistelee ulkotilan ja tarjoaa täydellisen paikan rentoutumiseen. DIVINA yhdistää eleganssin ja perheen yhteisen hauskanpidon. Allas on varustettu pintakaivolla ja ammattitason hiekkasuodatuksella; saatavana myös LED-valaistus sekä lisävarusteina vastavirtauslaite tai hierontasuuttimet. Pehmeä ja miellyttävä aurinkotaso viimeistelee kokonaisuuden.",
    "sku": "LAGH-01-1-1",
    "ean": "",
    "img": [
@@ -1447,7 +1447,7 @@
     ],
     [
      "Tilavuus",
-     "11 ml"
+     "11 ml, 100 ml, 50 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -2521,7 +2521,7 @@
     ],
     [
      "Tilavuus",
-     "3 L"
+     "3 L, 400 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -2703,7 +2703,7 @@
     ],
     [
      "Tilavuus",
-     "3 L"
+     "3 L, 400 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -2983,7 +2983,7 @@
     ],
     [
      "Tilavuus",
-     "150 ml"
+     "150 ml, 400 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -3015,7 +3015,7 @@
     ],
     [
      "Tilavuus",
-     "150 ml"
+     "150 ml, 400 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -3426,7 +3426,7 @@
     ],
     [
      "Tilavuus",
-     "3 L"
+     "3 L, 400 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4059,7 +4059,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4095,7 +4095,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4131,7 +4131,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4167,7 +4167,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4203,7 +4203,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4239,7 +4239,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4275,7 +4275,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4311,7 +4311,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4347,7 +4347,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4383,7 +4383,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4419,7 +4419,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -4455,7 +4455,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml"
     ],
     [
      "Tuoksun kuvaus",
@@ -5744,7 +5744,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -5780,7 +5780,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -5816,7 +5816,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -5852,7 +5852,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -5888,7 +5888,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -5924,7 +5924,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -5960,7 +5960,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -5996,7 +5996,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -6032,7 +6032,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -6068,7 +6068,7 @@
     ],
     [
      "Tilavuus",
-     "1L"
+     "1L, 250 ml, 5L"
     ],
     [
      "Tuoksun kuvaus",
@@ -6111,7 +6111,7 @@
     ],
     [
      "Materiaali",
-     "Lehtikuusi"
+     "Lehtikuusi, Ruostumaton teräs, Sinkitty teräs"
     ]
    ],
    "hidden": false
@@ -6781,7 +6781,7 @@
     ],
     [
      "Materiaali",
-     "35 % puuvilla / 65 % polyesteri"
+     "35 % puuvilla / 65 % polyesteri, pyökkipuu, 100 % polyesterikangas, polypropeeniköysi"
     ],
     [
      "Kantavuus",
@@ -6820,7 +6820,7 @@
     ],
     [
      "Materiaali",
-     "35 % puuvilla / 65 % polyesteri"
+     "35 % puuvilla / 65 % polyesteri, pyökkipuu, 100 % polyesterikangas, polypropeeniköysi"
     ],
     [
      "Kantavuus",
@@ -7249,7 +7249,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta"
     ]
    ],
    "hidden": false
@@ -7484,7 +7484,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "16,5 SL"
+     "16,5 SL, 16,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -7535,7 +7535,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "16,5 SL"
+     "16,5 SL, 16,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -7562,7 +7562,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Lämpö ja loimuavat liekit luovat rauhoittavan tunnelman arjen keskelle.",
+   "d": "Lämpö ja loimuavat liekit luovat rauhoittavan tunnelman, jossa arjen kiireet unohtuvat. HUUM HIVE FLOW on puukiuas aitoon ja perinteiseen saunomiseen, ja se täyttää tiukan saksalaisen BImSchV II -päästöstandardin. LS-mallissa kiukaan voi lämmittää viereisestä huoneesta. Virolaisen HUUMin tuotteet yhdistävät vanhan saunaperinteen, pehmeät löylyt ja modernin tekniikan.",
    "sku": "HUUM-HIVE-FLOW-9-8",
    "ean": "",
    "img": [
@@ -7582,7 +7582,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "9,8"
+     "9,8, 9,8 LS"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -7605,7 +7605,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Lämpö ja loimuavat liekit luovat rauhoittavan tunnelman arjen keskelle.",
+   "d": "Lämpö ja loimuavat liekit luovat rauhoittavan tunnelman, jossa arjen kiireet unohtuvat. HUUM HIVE FLOW Mini on kompakti puukiuas aitoon ja perinteiseen saunomiseen, ja se täyttää tiukan saksalaisen BImSchV II -päästöstandardin. LS-mallissa kiukaan voi lämmittää viereisestä huoneesta. Virolaisen HUUMin tuotteet yhdistävät vanhan saunaperinteen, pehmeät löylyt ja modernin tekniikan.",
    "sku": "HUUM-HIVE-FLOWMINI-8-5",
    "ean": "",
    "img": [
@@ -7625,7 +7625,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "8,5"
+     "8,5, 8,5 LS"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -7648,7 +7648,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Lämpö ja loimuavat liekit luovat rauhoittavan tunnelman arjen keskelle.",
+   "d": "HUUM HIVE Wood on tyylikäs puukiuas aitoon ja perinteiseen saunomiseen. Malleja on kaksi: 13 kW (sauna 6–13 m³, kiviä 90 kg) ja 17 kW (sauna 8–16 m³, kiviä 130 kg). LS-mallissa kiukaan voi lämmittää viereisestä huoneesta. Virolaisen HUUMin tuotteet yhdistävät vanhan saunaperinteen, pehmeät löylyt ja modernin tekniikan.",
    "sku": "HUUM-HIVE-WOOD-13",
    "ean": "",
    "img": [
@@ -7668,11 +7668,11 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "13"
+     "13, 17, 17 LS"
     ],
     [
      "Kivimäärä enint. (kg)",
-     "130"
+     "130, 90"
     ],
     [
      "Asennus",
@@ -7711,7 +7711,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Hopea"
     ],
     [
      "Pituus",
@@ -7750,7 +7750,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Hopea"
     ],
     [
      "Pituus",
@@ -7789,7 +7789,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Hopea"
     ]
    ],
    "hidden": false
@@ -7824,7 +7824,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Hopea"
     ]
    ],
    "hidden": false
@@ -7857,7 +7857,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Hopea"
     ],
     [
      "Pituus",
@@ -7898,7 +7898,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Hopea"
     ],
     [
      "Pituus",
@@ -8006,11 +8006,11 @@
     ],
     [
      "Mitat",
-     "L 55x68 cm"
+     "L 55x68 cm, S 50x63 cm"
     ],
     [
      "Koko",
-     "S"
+     "S, L"
     ],
     [
      "Korkeus",
@@ -8048,11 +8048,11 @@
     ],
     [
      "Mitat",
-     "L 55x65cm"
+     "L 55x65cm, S 50x50 cm"
     ],
     [
      "Koko",
-     "S"
+     "S, L"
     ],
     [
      "Korkeus",
@@ -8150,7 +8150,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Moderni musta sähkökiuas suoralinjaisella muotoilulla.",
+   "d": "Moderni, suoralinjainen sähkökiuas mustana. Kiuas käytetään erillisellä ohjauskeskuksella, ja sen höyrystimen teho on 2 kW. Yhdistelmäkiuas sopii erityisesti niille, jotka arvostavat pehmeää kosteaa löylyä ja saunatuoksujen tunnelmaa. Teho 7 kW (sauna 5–10 m³), 9 kW (8–14 m³) tai 11 kW (9–18 m³).",
    "sku": "HA-VIRTAFLOORCOM-7-HL700400S",
    "ean": "",
    "img": [
@@ -8171,7 +8171,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "7"
+     "7, 9, 11"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -8202,7 +8202,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Moderni musta sähkökiuas suoralinjaisella muotoilulla.",
+   "d": "Moderni, suoralinjainen seinäkiuas mustana. Kiuas käytetään erillisellä ohjauskeskuksella, ja sen höyrystimen teho on 2 kW. Erinomainen hinta-laatusuhde sekä nopea ja helppo asennus. Teho 6 kW (sauna 5–8 m³) tai 9 kW (8–14 m³).",
    "sku": "HA-VIRTAWALLCOM6-HLW60SM",
    "ean": "",
    "img": [
@@ -8226,7 +8226,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6"
+     "6, 9"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -8345,7 +8345,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Älykäs ohjauskeskus patentoidulla tekniikalla ja intuitiivisella käytöllä bio- ja infrapunasaunoihin.",
+   "d": "Älykäs ohjauskeskus patentoidulla tekniikalla ja helppokäyttöisellä ohjauksella. Se ohjaa bio-saunan sähkökiukaita 10,5 kW asti (lisätehomoduulilla 30 kW asti) lämpötila-alueella 30–110 °C sekä infrapunapaneeleita. Höyrystintä voi ohjata 3,5 kW asti kosteusalueella 0–100 %. Käyttäjäprofiilit, ajastukset ja ohjaus mobiilisovelluksella; keskuksen voi asentaa saunan sisä- tai ulkopuolelle.",
    "sku": "HA-PRO-D3I",
    "ean": "",
    "img": [
@@ -8461,7 +8461,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Edistynyt digitaalinen luksusluokan ohjauskeskus vaativiin koti- ja ammattisaunoihin.",
+   "d": "Ylellinen digitaalinen ohjauskeskus vaativiin yksityis- ja liikesaunoihin. Se ohjaa bio-saunan sähkökiukaita 9 kW asti ja tehomoduulilla jopa 45 kW asti. Ohjauspaneelissa on värillinen TFT-näyttö (musta tai valkoinen), valikot 19 kielellä ja kapasitiiviset painikkeet; ohjaus myös mobiilisovelluksella. EOS valmistaa saunatuotteita Saksassa yli 50 vuoden kokemuksella.",
    "sku": "EOS-EMOSTYLE-H-B-94-6315",
    "ean": "",
    "img": [
@@ -8476,7 +8476,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta"
     ],
     [
      "Mitat L×S×K (mm)",
@@ -8510,7 +8510,7 @@
     ],
     [
      "Väri",
-     "Antrasiitti/musta"
+     "Antrasiitti/musta, Valkoinen/hopea"
     ],
     [
      "Mitat L×S×K (mm)",
@@ -8529,7 +8529,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Yhdellä EmoTouch 3 -näytöllä ohjaat jopa kahdeksaa erillistä kabiinia.",
+   "d": "Yhdellä EOS EmoTouch 3 -näytöllä voit ohjata jopa kahdeksaa erillistä kabiinia. Neljännen sukupolven EmoTouch on kasvanut saunan ohjauskeskuksesta skaalautuvaksi wellness-ohjausjärjestelmäksi. Erillisillä LSG-moduuleilla se ohjaa laajaa valikoimaa wellness-sovelluksia, myös mobiilisovelluksella. EOS valmistaa saunatuotteita Saksassa yli 50 vuoden kokemuksella.",
    "sku": "EOS-EMOTOUCH3-WHITE-94-6505",
    "ean": "",
    "img": [
@@ -8545,7 +8545,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta"
     ],
     [
      "Mitat L×S×K (mm)",
@@ -8564,7 +8564,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Sarja: älykäs PRO D3I -ohjauskeskus bio- ja infrapunasaunaan sekä IP65-tehoyksikkö.",
+   "d": "Sarja, jossa on älykäs PRO D3I -ohjauskeskus bio- ja infrapunasaunaan sekä IP65-suojattu tehomoduuli bio-saunaan. Kokonaisuus soveltuu 10,5 kW kiukaille. HARVIA AUSTRIA kehittää laadukkaita ja innovatiivisia tuotteita, jotka tekevät saunahetkistä mahdollisimman rentouttavia.",
    "sku": "HA-PRO-IP-D3I",
    "ean": "",
    "img": [
@@ -8577,7 +8577,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta"
     ]
    ],
    "hidden": false
@@ -8592,7 +8592,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Design-sähkökiuas terävin linjoin, grafiitinmusta ja ruostumaton kivitilan reunus.",
+   "d": "Design-sähkökiuas terävälinjaisella muotoilulla: moderni grafiitinmusta runko ja ruostumaton teräsreunus kivitilan ympärillä. Kiuas käytetään erillisellä ohjauskeskuksella. Ainutlaatuinen kolmikuorinen rakenne takaa erinomaiset tekniset ominaisuudet, ja sisäosat ovat kestävää ruostumatonta terästä. Lisävarusteena saatavana tyylikäs puinen suojakaide lehmuksesta tai pähkinäpuusta.",
    "sku": "HA-QUBE9-HQU904M",
    "ean": "",
    "img": [
@@ -8608,7 +8608,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Ruostumaton teräs"
     ],
     [
      "Paino ilman kiviä",
@@ -8616,7 +8616,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "9"
+     "9, 10,5, 12"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -8651,7 +8651,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Neliönmallisen HUURRE-kiukaan pinta on aaltoileva.",
+   "d": "Neliön muotoisessa Tulikivi HUURRE -kiukaassa on aaltoileva pinta valukiveä – materiaali, jota ei ole aiemmin käytetty kiukaissa. Väri ja muotoilu sopivat sekä tummaan että vaaleaan saunaan. Pienet suojaetäisyydet mahdollistavat kiukaan upottamisen lauteisiin tai vapaan sijoittelun. Suuri kivimäärä antaa pitkäkestoiset, kosteat ja pehmeät löylyt; kiuas käytetään erillisellä ohjauskeskuksella.",
    "sku": "TULIKIVI-HUURE-6-8-DBody",
    "ean": "",
    "img": [
@@ -8667,7 +8667,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6,8"
+     "6,8, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -8782,7 +8782,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "4,5"
+     "4,5, 6, 9"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -8834,7 +8834,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "4,5"
+     "4,5, 6, 7,5, 9"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -8924,7 +8924,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Upea luonnonkivipinta heijastaa pohjoisten kallioiden luonnetta.",
+   "d": "HUUM CLIFF -sähkökiukaan upea luonnonkivipinta heijastaa pohjoisten kallioiden luonnetta. Runko on valmistettu HUUM STEEL -kiukaiden valmistuksessa syntyvistä teräsleikkeistä, joten materiaali hyödynnetään kokonaan. Pienet suojaetäisyydet ja kapea muoto sopivat pienempiinkin saunoihin, ja sisäinen ilmakanava nopeuttaa lämpenemistä 25 % ja pidentää vastusten ikää. Suuri kivimäärä antaa pehmeät ja pitkät löylyt.",
    "sku": "HUUM-CLIFF-6",
    "ean": "",
    "img": [
@@ -8944,7 +8944,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6"
+     "6, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -8952,7 +8952,7 @@
     ],
     [
      "Asennus",
-     "Kiuas osittain upotettuna lauteeseen"
+     "Kiuas osittain upotettuna lauteeseen, Lattialle"
     ],
     [
      "Jännite (V)",
@@ -8979,7 +8979,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tyylikäs musta metallivaippa: yksinkertaisuutta ja tyyliä.",
+   "d": "HUUM CORE BLACK -sähkökiuas tyylikkäällä mustalla metallirungolla on yksinkertainen ja tyylikäs. Pienet suojaetäisyydet mahdollistavat monipuolisen sijoittelun, myös lauteisiin upotettuna. Kompaktista koostaan huolimatta tehokas kiuas lämmittää saunan nopeasti ja antaa pehmeät löylyt. Käytetään erillisellä ohjauskeskuksella; teho 6 kW (5–9 m³), 9 kW (8–13 m³) tai 10,5 kW (10–16 m³).",
    "sku": "HUUM-CORE-6-BLACK",
    "ean": "",
    "img": [
@@ -8999,7 +8999,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6"
+     "6, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9034,7 +9034,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "CORE-sähkökiuas tarjoaa joustavuutta ja tyyliä.",
+   "d": "HUUM CORE -sähkökiuas mukautuu saunasi tyyliin: verhoilun voi tehdä keraamisista laatoista, kivestä, lasista tai puusta, ja yläreunan listan sekä puupaneelien värin voi valita. Pienet suojaetäisyydet mahdollistavat monipuolisen sijoittelun, myös lauteisiin upotettuna. Kompaktista koostaan huolimatta tehokas kiuas lämmittää saunan nopeasti ja antaa pehmeät löylyt. Käytetään erillisellä ohjauskeskuksella.",
    "sku": "HUUM-CORE-6",
    "ean": "",
    "img": [
@@ -9047,11 +9047,11 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Leppä, Haapa, Lämpöhaapa"
     ],
     [
      "Kiukaan teho (kW)",
-     "6"
+     "6, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9106,7 +9106,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "4,5"
+     "4,5, 6, 7, 9"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9137,7 +9137,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tyylikäs lattialle asennettava sähkökiuas.",
+   "d": "Tyylikäs lattialle asennettava sähkökiuas. Pyöreän ja näyttävän muotonsa ansiosta HUUM HIVE Mini vetää jopa 170 kg kiviä, mikä takaa pitkäkestoiset ja pehmeät löylyt. Runko on kestävää ruostumatonta terästä, ja kiuas käytetään erillisellä ohjauskeskuksella. Lisävarusteina saatavana vaalea puinen suojakaide tai teräslaippa kiukaan osittaiseen upottamiseen lauteisiin.",
    "sku": "HUUM-HIVE-MINI-6",
    "ean": "",
    "img": [
@@ -9157,7 +9157,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6"
+     "6, 9, 11"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9165,7 +9165,7 @@
     ],
     [
      "Asennus",
-     "Kiuas osittain upotettuna lauteeseen"
+     "Kiuas osittain upotettuna lauteeseen, Lattialle"
     ],
     [
      "Jännite (V)",
@@ -9192,7 +9192,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Tyylikäs lattialle asennettava sähkökiuas.",
+   "d": "Tyylikäs lattialle asennettava sähkökiuas suuriin saunoihin. Pyöreän ja näyttävän muotonsa ansiosta HUUM HIVE vetää jopa 270 kg kiviä, mikä takaa pitkäkestoiset ja pehmeät löylyt. Runko on kestävää ruostumatonta terästä, ja kiuas käytetään erillisellä ohjauskeskuksella. Lisävarusteina saatavana vaalea puinen suojakaide tai teräslaippa kiukaan osittaiseen upottamiseen lauteisiin.",
    "sku": "HUUM-HIVE-12",
    "ean": "",
    "img": [
@@ -9212,7 +9212,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "15"
+     "15, 18, 12"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9220,7 +9220,7 @@
     ],
     [
      "Asennus",
-     "Kiuas osittain upotettuna lauteeseen"
+     "Kiuas osittain upotettuna lauteeseen, Lattialle"
     ],
     [
      "Jännite (V)",
@@ -9323,7 +9323,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6"
+     "6, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9331,7 +9331,7 @@
     ],
     [
      "Asennus",
-     "Kiuas osittain upotettuna lauteeseen"
+     "Kiuas osittain upotettuna lauteeseen, Lattialle"
     ],
     [
      "Jännite (V)",
@@ -9358,7 +9358,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Eero Aarnion suunnittelema valaistu FLOAT luo vaikutelman leijuvasta kiukaasta.",
+   "d": "Suomalaisen muotoilijan Eero Aarnion suunnittelema IKI FLOAT on valaistu niin, että kiuas näyttää leijuvan. Muoto muistuttaa ihmisiä nuotion ympärillä – saunomisen yhteisöllisyyttä. Valoja voi himmentää tunnelman mukaan. 160 kg kiviä ja 13,8 kW teho antavat runsaat löylyt, joten kiuas sopii ylellisiin yleisiin ja suuriin yksityissaunoihin; käytetään erillisellä ohjauskeskuksella.",
    "sku": "IKI-FLOAT-13-8",
    "ean": "",
    "img": [
@@ -9425,7 +9425,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Tyylikäs sähkökiuas kapean kivipylvään muodossa, ohjaus kiukaan vaipassa.",
+   "d": "Tyylikäs sähkökiuas kapean kivipylvään muodossa, ohjaimet kiukaan rungossa. Vapaa ilmankierto ruostumattoman teräsverkon läpi ja suuri kosketuspinta vastusten ja kivien välillä lämmittävät saunan erittäin nopeasti. Suuri kivimassa antaa pehmeät, kosteat ja happirikkaat löylyt. IKI-kiukaat valmistetaan käsityönä Suomessa ruostumattomasta teräksestä.",
    "sku": "IKI-PILLAR-FC-4-5",
    "ean": "",
    "img": [
@@ -9449,7 +9449,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "4,5"
+     "4,5, 6, 7,5, 9"
     ],
     [
      "Asennus",
@@ -9476,7 +9476,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Neliönmallisen Kuura 2 -kiukaan pinta on sileä.",
+   "d": "Neliön muotoisessa Tulikivi Kuura 2 -kiukaassa on sileä valukivipinta – materiaali, jota ei ole aiemmin käytetty kiukaissa. Väri ja muotoilu sopivat sekä tummaan että vaaleaan saunaan. Pienet suojaetäisyydet mahdollistavat kiukaan upottamisen lauteisiin tai vapaan sijoittelun. Suuri kivimäärä antaa pitkäkestoiset, kosteat ja pehmeät löylyt; kiuas käytetään erillisellä ohjauskeskuksella.",
    "sku": "TULIKIVI-KUURA-2-6-8-DBody",
    "ean": "",
    "img": [
@@ -9490,7 +9490,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6,8"
+     "6,8, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9525,7 +9525,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Vähemmän on enemmän: yksinkertainen ja tyylikäs Rae viimeistelee saunasi.",
+   "d": "Vähemmän on enemmän. Yksinkertainen ja tyylikäs Tulikivi Rae viimeistelee saunasi, valitsitpa pinnaksi tummanharmaan graniitin tai valkoisen marmorin. Kivien päälle asetettavat Deco White -koristekivet kruunaavat kiukaan ilmeen. Kiuas on suunniteltu kestämään vuosia, ja se käytetään erillisellä ohjauskeskuksella.",
    "sku": "TULIKIVI-RAE-GRANITE-6-8-DBody",
    "ean": "",
    "img": [
@@ -9545,7 +9545,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6,8"
+     "6,8, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9580,7 +9580,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Pyöreän RIITE-kiukaan pinta aaltoilee pystysuunnassa.",
+   "d": "Pyöreässä Tulikivi RIITE -kiukaassa on pystysuunnassa aaltoileva valukivipinta – materiaali, jota ei ole aiemmin käytetty kiukaissa. Väri ja muotoilu sopivat sekä tummaan että vaaleaan saunaan. Pienet suojaetäisyydet mahdollistavat kiukaan upottamisen lauteisiin tai vapaan sijoittelun. Suuri kivimäärä antaa pitkäkestoiset, kosteat ja pehmeät löylyt; kiuas käytetään erillisellä ohjauskeskuksella.",
    "sku": "TULIKIVI-RIITE-6-8-DBody",
    "ean": "",
    "img": [
@@ -9595,7 +9595,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6,8"
+     "6,8, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9630,7 +9630,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Routa Rigata yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan.",
+   "d": "Tulikivi Routa Rigata yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan. Uurrettu vuolukivi varaa lämpöä tehokkaasti ja luovuttaa sen tasaisesti, ja Rigata-pinta tuntuu lähes mokkanahalta. Muodon ja pienten suojaetäisyyksien ansiosta kiuas sopii pieneenkin saunaan, mutta kivitila on silti suuri – löylyt ovat pehmeät ja kosteat. Kiuas käytetään erillisellä ohjauskeskuksella.",
    "sku": "TULIKIVI-ROUTA-RIGATA-4-5D",
    "ean": "",
    "img": [
@@ -9649,7 +9649,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "4,5"
+     "4,5, 6, 9"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9684,7 +9684,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Tuisku Grafia yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan.",
+   "d": "Tulikivi Tuisku Grafia yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan perinteiseen saunomiseen. Uurrettu vuolukivi varaa lämpöä tehokkaasti ja luovuttaa sen tasaisesti. Grafia-pinta on alkuperäistä kivipintaa tummempi ja tuntuu lähes mokkanahalta. Kiuas on suunniteltu kestämään vuosia, ja se käytetään erillisellä ohjauskeskuksella.",
    "sku": "TULIKIVI-TUISKU-GRAFIA-6-8-DBody",
    "ean": "",
    "img": [
@@ -9704,7 +9704,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6,8"
+     "6,8, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9739,7 +9739,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Tuisku Nobile yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan.",
+   "d": "Tulikivi Tuisku Nobile yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan perinteiseen saunomiseen. Uurrettu vuolukivi varaa lämpöä tehokkaasti ja luovuttaa sen tasaisesti. Nobile-pinta on alkuperäistä kivipintaa tummempi ja tuntuu lähes mokkanahalta. Kiuas on suunniteltu kestämään vuosia, ja se käytetään erillisellä ohjauskeskuksella.",
    "sku": "TULIKIVI-TUISKU-NOBILE-6-8-DBody",
    "ean": "",
    "img": [
@@ -9758,7 +9758,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6,8"
+     "6,8, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9793,7 +9793,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Tuisku Rigata yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan.",
+   "d": "Tulikivi Tuisku Rigata yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan perinteiseen saunomiseen. Uurrettu vuolukivi varaa lämpöä tehokkaasti ja luovuttaa sen tasaisesti, ja Rigata-pinta tuntuu lähes mokkanahalta. Kiuas on suunniteltu kestämään vuosia, ja se käytetään erillisellä ohjauskeskuksella.",
    "sku": "TULIKIVI-TUISKU-RIGATA-6-8-DBody",
    "ean": "",
    "img": [
@@ -9813,7 +9813,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6,8"
+     "6,8, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9848,7 +9848,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Tuisku TBH yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan.",
+   "d": "Tulikivi Tuisku TBH yhdistää tinkimättömän muotoilun, suomalaisen vuolukiven ja huipputekniikan perinteiseen saunomiseen. Strukturoitu vuolukivi varaa lämpöä tehokkaasti ja luovuttaa sen tasaisesti, ja pinta tuntuu lähes mokkanahalta. Kiuas on suunniteltu kestämään vuosia, ja se käytetään erillisellä ohjauskeskuksella.",
    "sku": "TULIKIVI-TUISKU-TBH-6-8-DBody",
    "ean": "",
    "img": [
@@ -9865,7 +9865,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "6,8"
+     "6,8, 9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9900,7 +9900,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Kompakti design-sähkökiuas pyöristetyin linjoin ja kestävällä pulverimaalauksella.",
+   "d": "Kompakti design-sähkökiuas pyöristetyin linjoin; runko yhdistää kestävän grafiitinmustan jauhemaalauksen ja harjatun teräksen. Huolella valitut materiaalit ja innovatiivinen rakenne tekevät Concept R ministä täydellisen valinnan pienempiin saunoihin. Sisäosat ovat ruostumatonta terästä. Kiuas asennetaan seinälle tai lisävarusteena saatavalle jalustalle lattialle, ja se käytetään erillisellä ohjauskeskuksella.",
    "sku": "HA-CONCEPTRMINI-3-5-CP-RM-35",
    "ean": "",
    "img": [
@@ -9915,7 +9915,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Harjattu teräs"
     ],
     [
      "Paino ilman kiviä",
@@ -9923,7 +9923,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "3,5"
+     "3,5, 4,5, 6, 7,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -9931,7 +9931,7 @@
     ],
     [
      "Asennus",
-     "Lattialle"
+     "Lattialle, Lattialle jalustalla"
     ],
     [
      "Jännite (V)",
@@ -10039,7 +10039,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "4,5"
+     "4,5, 6, 9"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -10070,7 +10070,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Design-sähkökiuas pyöristetyin linjoin, moderni grafiitinmusta.",
+   "d": "Design-sähkökiuas pyöristetyin linjoin, moderni grafiitinmusta väri. Ainutlaatuinen kolmikuorinen rakenne takaa erinomaiset tekniset ominaisuudet, ja sisäosat ovat kestävää ruostumatonta terästä. Lisävarusteena saatavana tyylikäs puinen suojakaide lehmuksesta tai pähkinäpuusta. Kiuas käytetään erillisellä ohjauskeskuksella.",
    "sku": "HA-CONCEPTR9-HCR904M",
    "ean": "",
    "img": [
@@ -10094,7 +10094,7 @@
     ],
     [
      "Kiukaan teho (kW)",
-     "9"
+     "9, 10,5"
     ],
     [
      "Kivimäärä enint. (kg)",
@@ -10538,7 +10538,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Edistynyt digitaalinen luksusluokan ohjauskeskus vaativiin koti- ja ammattisaunoihin.",
+   "d": "Ylellinen digitaalinen ohjauskeskus vaativiin yksityis- ja liikesaunoihin. Se ohjaa suomalaisen saunan sähkökiukaita 9 kW asti ja tehomoduulilla jopa 45 kW asti. Ohjauspaneelissa on värillinen TFT-näyttö (musta tai valkoinen), valikot 19 kielellä ja kapasitiiviset painikkeet; ohjaus myös mobiilisovelluksella. EOS valmistaa saunatuotteita Saksassa yli 50 vuoden kokemuksella.",
    "sku": "EOS-EMOSTYLE-D-B-94-6316",
    "ean": "",
    "img": [
@@ -10553,7 +10553,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta"
     ],
     [
      "Mitat L×S×K (mm)",
@@ -10587,7 +10587,7 @@
     ],
     [
      "Väri",
-     "Antrasiitti/musta"
+     "Antrasiitti/musta, Valkoinen/hopea"
     ],
     [
      "Mitat L×S×K (mm)",
@@ -11506,7 +11506,7 @@
     ],
     [
      "Väri",
-     "Harmaa"
+     "Harmaa, Ruskea"
     ],
     [
      "Paino / määrä",
@@ -13866,7 +13866,7 @@
     ],
     [
      "Materiaali",
-     "Värianodisoitu alumiini"
+     "Värianodisoitu alumiini, Puu"
     ],
     [
      "Väri",
@@ -15781,7 +15781,7 @@
     ],
     [
      "Materiaali",
-     "Värianodisoitu alumiini"
+     "Värianodisoitu alumiini, Puu"
     ],
     [
      "Väri",
@@ -17723,7 +17723,7 @@
     ],
     [
      "Materiaali",
-     "Värianodisoitu alumiini"
+     "Värianodisoitu alumiini, Puu"
     ],
     [
      "Väri",
@@ -17809,7 +17809,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova moderni sisäsauna enintään 2 istujalle, massiivikuusta.",
+   "d": "Moderni vapaasti seisova sisäsauna jopa kahdelle istujalle, valmistettu 40 mm massiivikuusesta. Lehmuksiset sisustukset ja helppokäyttöinen tekniikka takaavat mukavan saunomisen. Karkaistusta 8 mm lasista tehty karmiton ovi antaa saunalle tyylikkään ilmeen. Kompaktin koon ansiosta sauna sopii pieniinkin tiloihin.",
    "sku": "SEN-Alaska-Mini",
    "ean": "",
    "img": [
@@ -17837,7 +17837,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Ruostumaton teräs, Lasi"
     ],
     [
      "Väri",
@@ -17876,7 +17876,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova kulmasauna 3 makaajalle tai 5 istujalle, selkeä muotoilu.",
+   "d": "Selkeälinjainen vapaasti seisova sisäsauna kolmelle makaavalle tai viidelle istuvalle, valmistettu 40 mm massiivikuusesta. Laadukkaat lehmuksiset sisustukset ja helppokäyttöinen tekniikka tekevät käytöstä vaivatonta. Osittain lasinen seinä ja karmiton 8 mm karkaistu lasiovi luovat avaruuden tunnun. Kompakti koko sopii myös pienempiin koteihin ja asuntoihin.",
    "sku": "SEN-Alaska-Corner",
    "ean": "",
    "img": [
@@ -17903,7 +17903,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Ruostumaton teräs, Lasi"
     ],
     [
      "Väri",
@@ -17942,7 +17942,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova sauna 3 makaajalle tai 5 istujalle, selkeä muotoilu.",
+   "d": "Selkeälinjainen vapaasti seisova sisäsauna kolmelle makaavalle tai viidelle istuvalle, valmistettu 40 mm massiivikuusesta. Laadukkaat lehmuksiset sisustukset ja helppokäyttöinen tekniikka takaavat mukavuuden. Kokolasinen etuseinä ja karmiton 8 mm karkaistu lasiovi tuovat saunaan avaruutta ja valoa. Kompaktin koon ansiosta sauna sopii pienempiinkin sisätiloihin.",
    "sku": "SEN-Alaska-View",
    "ean": "",
    "img": [
@@ -17970,7 +17970,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Ruostumaton teräs, Lasi"
     ],
     [
      "Väri",
@@ -18009,7 +18009,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova sisäsauna kahdessa koossa, enintään 3 makaajalle tai 5 istujalle.",
+   "d": "Vapaasti seisova sisäsauna kahtena kokona kolmelle makaavalle tai viidelle istuvalle. Sauna on valmistettu 40 mm massiivikuusesta, ja sisustukset ovat laadukasta lehmusta. Moderni ohjaustekniikka sekä karmiton, kokolasinen 8 mm karkaistu etuseinä luovat avaruuden tunnun. Kompakti koko sopii myös pienempiin koteihin.",
    "sku": "SEN-FAMILY",
    "ean": "",
    "img": [
@@ -18037,7 +18037,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Lasi"
     ],
     [
      "Väri",
@@ -18064,7 +18064,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova sauna kahdessa koossa, enintään 3 makaajalle tai 5 istujalle.",
+   "d": "Vapaasti seisova sisäsauna kahtena kokona kolmelle makaavalle tai viidelle istuvalle. Seinät ovat 64 mm massiivikuusta eristeineen, ja sisustukset laadukasta lehmusta. Kokolasinen etuseinä ja karmiton 8 mm karkaistu lasiovi tekevät saunasta valoisan. Kompaktin koon ansiosta sauna sopii pienempiinkin sisätiloihin.",
    "sku": "SEN-Panorama",
    "ean": "",
    "img": [
@@ -18092,7 +18092,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Ruostumaton teräs, Lasi"
     ],
     [
      "Väri",
@@ -18119,7 +18119,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova sisäsauna kahdessa koossa 2–3 henkilölle.",
+   "d": "Vapaasti seisova sisäsauna kahtena kokona: 2–3 tai 5–6 istujalle. Sauna on valmistettu 34 mm skandinaavisesta massiivikuusesta, ja sisustukset ovat laadukasta haapaa. Kokolasinen etuseinä ja karmiton 8 mm karkaistu lasiovi tekevät saunasta valoisan. Kompakti koko sopii myös pienempiin sisätiloihin.",
    "sku": "INM-IRRA-1",
    "ean": "",
    "img": [
@@ -18147,7 +18147,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, Skandinaavinen kuusi"
     ],
     [
      "Väri",
@@ -18174,7 +18174,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Kompakti sisäsauna yhdelle, 40 mm lämpöpuuta.",
+   "d": "Kompakti sisäsauna yhdelle hengelle, valmistettu 40 mm ThermoWood-puusta. Pystyrimoitettu etuseinä ja kirkas karkaistu lasiovi mustin yksityiskohdin antavat modernin ja minimalistisen ilmeen. Lauteet ovat laadukasta haapaa. Säästeliäiden mittojen ansiosta sauna mahtuu myös kaupunkiasuntoon tai kodin wellness-nurkkaukseen.",
    "sku": "LE-COM-1-120",
    "ean": "",
    "img": [
@@ -18202,11 +18202,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Jännite (V)",
@@ -18229,7 +18229,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Sisäsauna kahdelle, 40 mm lämpöpuuta.",
+   "d": "Sisäsauna kahdelle hengelle, valmistettu 40 mm ThermoWood-puusta. Pystyrimoitettu etuseinä ja kirkas karkaistu lasiovi mustin yksityiskohdin antavat modernin ja minimalistisen ilmeen. Haapalauteilla on tilaa mukavaan saunomiseen kahdestaan. Mitoitus on hyvä tasapaino kompaktiuden ja sisätilan mukavuuden välillä.",
    "sku": "LE-COM-2-150",
    "ean": "",
    "img": [
@@ -18257,11 +18257,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Jännite (V)",
@@ -18284,7 +18284,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Sisäsauna kolmelle, 40 mm lämpöpuuta.",
+   "d": "Sisäsauna kolmelle hengelle, valmistettu 40 mm ThermoWood-puusta. Pystyrimoitettu etuseinä ja kirkas karkaistu lasiovi mustin yksityiskohdin antavat modernin ja minimalistisen ilmeen. Haapalauteilla on tilaa kolmelle istujalle, mikä tekee saunasta ihanteellisen kodin omaan wellness-tilaan.",
    "sku": "LE-COM-3-180",
    "ean": "",
    "img": [
@@ -18312,11 +18312,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Jännite (V)",
@@ -18339,7 +18339,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Sisäsauna neljälle, 40 mm lämpöpuuta.",
+   "d": "Sisäsauna neljälle hengelle, valmistettu 40 mm ThermoWood-puusta. Pystyrimoitettu etuseinä ja kirkas karkaistu lasiovi mustin yksityiskohdin antavat modernin ja minimalistisen ilmeen. Vastakkain sijoitetut haapalauteet luovat mukavat puitteet yhteiselle saunomiselle.",
    "sku": "LE-COM-4-180",
    "ean": "",
    "img": [
@@ -18367,11 +18367,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Jännite (V)",
@@ -18394,7 +18394,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Ylellinen vapaasti seisova suomalainen sauna kahdelle makaajalle, tummanruskeaa lämpöleppää.",
+   "d": "Ylellinen vapaasti seisova sisäsauna jopa kahdelle makaavalle, valmistettu tummanruskeasta lämpökäsitellystä puusta laadukkain sandwich-seinin ja eristein. Sauna on rakennettu perinteisellä tavalla täysimittaisin materiaalein ja varustettu helppokäyttöisellä tekniikalla, joka takaa pitkän käyttöiän. Kompakti koko sopii pienempiinkin koteihin. Anders&Kafka valmistaa saunan käsityönä perinteisin menetelmin.",
    "sku": "AK-LUX-IN-FIN-2-TOLSE",
    "ean": "",
    "img": [
@@ -18414,7 +18414,7 @@
     ],
     [
      "Materiaali",
-     "harjattu lämpöleppä"
+     "harjattu lämpöleppä, Lasi, Lämpöhaapa"
     ],
     [
      "Väri",
@@ -18445,7 +18445,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova infrapunasauna yhdelle istujalle, ajaton muotoilu.",
+   "d": "Ajaton vapaasti seisova infrapunasauna yhdelle istujalle, valmistettu 40 mm massiivikuusesta. Sisustukset ovat laadukasta lehmusta, ja helppokäyttöinen tekniikka on rakennettu kestämään. Kokolasinen etuseinä ja 8 mm karkaistu lasiovi puukahvalla tuovat avaruutta; oven voi sijoittaa oikealle tai vasemmalle. Kompakti koko sopii pieniinkin tiloihin.",
    "sku": "SEN-MINIMY-120-B",
    "ean": "",
    "img": [
@@ -18472,7 +18472,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Lasi"
     ],
     [
      "Väri",
@@ -18511,7 +18511,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova infrapunasauna enintään 2 istujalle, laadukasta poppelia.",
+   "d": "Vapaasti seisova infrapunasauna jopa kahdelle istujalle, valmistettu laadukkaasta poppelista. Hiili-infrapunasäteilijät lämmittävät kehon tasaisesti ja miellyttävästi. Kokolasinen etuseinä ja karmiton karkaistu lasiovi antavat saunalle ilmavan ja modernin ilmeen.",
    "sku": "SEN-Onni-Infra-Mini",
    "ean": "",
    "img": [
@@ -18539,7 +18539,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Alumiini, Lasi"
     ],
     [
      "Väri",
@@ -18578,7 +18578,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova infrapunasauna kahdelle istujalle, ajaton muotoilu.",
+   "d": "Ajaton vapaasti seisova infrapunasauna kahdelle istujalle, valmistettu 46 mm abachipuusta, jossa on kaunis hienojakoinen syykuvio. Helppokäyttöinen tekniikka ja kokolasinen etuseinä; 6 mm karkaistu lasiovi mustassa alumiinikehyksessä antaa modernin ilmeen. Kompakti koko sopii pienempiin tiloihin. ”Onni” – nauti onnellisista hetkistä omassa Onni-saunassasi.",
    "sku": "SEN-Onni-Infra-Small",
    "ean": "",
    "img": [
@@ -18606,7 +18606,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Alumiini, Lasi"
     ],
     [
      "Väri",
@@ -18645,7 +18645,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova infrapunasauna enintään 2 istujalle, ajaton muotoilu.",
+   "d": "Ajaton vapaasti seisova infrapunasauna jopa kahdelle istujalle, valmistettu 40 mm massiivikuusesta. Sisustukset ovat laadukasta lehmusta, ja helppokäyttöinen tekniikka on rakennettu kestämään. Kokolasinen etuseinä ja 8 mm karkaistu lasiovi puukahvalla tuovat avaruutta; ovi aukeaa valinnan mukaan oikealle tai vasemmalle. Kompakti koko sopii pieniinkin tiloihin.",
    "sku": "SEN-VITAMY-164-B",
    "ean": "9120053864082",
    "img": [
@@ -18673,7 +18673,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Lasi"
     ],
     [
      "Väri",
@@ -18712,7 +18712,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova infrapunasauna yhdelle, massiivista lämpökuusta.",
+   "d": "Yksinkertaisen tyylikäs vapaasti seisova infrapunasauna yhdelle, valmistettu 40 mm lämpökäsitellystä massiivikuusesta. Sisustus on lämpöhaapaa, ja moderni tekniikka on helppokäyttöinen ja pitkäikäinen. Kokolasinen etuseinä ja karmiton 8 mm karkaistu lasiovi puukahvalla luovat avaruuden tunnun. ThermoWood®-käsitelty pohjoinen kuusi on tavallista kuusta kestävämpi ja eristää hyvin.",
    "sku": "VMS-LAVA",
    "ean": "",
    "img": [
@@ -18740,7 +18740,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, Lämpökuusi"
     ],
     [
      "Väri",
@@ -18779,7 +18779,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova yhdistelmäsauna 3 makaajalle tai 5 istujalle, selkeä muotoilu.",
+   "d": "Selkeälinjainen vapaasti seisova yhdistelmäsauna kolmelle makaavalle tai viidelle istuvalle, valmistettu 40 mm massiivikuusesta. Lehmuksiset sisustukset ja helppokäyttöinen tekniikka takaavat mukavuuden, ja osittain lasinen seinä sekä karmiton 8 mm lasiovi luovat avaruutta. Yhdistelmäsauna tuo yhteen perinteisen saunomisen ja infrapunalämmön palauttavat vaikutukset laadukkailla infrapunasäteilijöillä.",
    "sku": "SEN-Alaska-Corner-infra",
    "ean": "",
    "img": [
@@ -18807,7 +18807,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Ruostumaton teräs, Lasi"
     ],
     [
      "Väri",
@@ -18846,7 +18846,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Vapaasti seisova sisäsauna enintään 2 henkilölle, massiivikuusta.",
+   "d": "Selkeälinjainen vapaasti seisova yhdistelmäsauna, valmistettu 40 mm massiivikuusesta ja varustettu laadukkailla lehmuksisilla sisustuksilla. Kompakti koko sopii pienempiinkin tiloihin. Karmiton 8 mm karkaistu lasiovi ja helppokäyttöinen tekniikka takaavat vaivattoman käytön ja tyylikkään ilmeen. Yhdistelmäsauna tuo yhteen perinteisen saunomisen ja infrapunalämmön palauttavat vaikutukset; infrapunasäteilijät kuuluvat toimitukseen.",
    "sku": "SEN-Alaska-Mini-Infra",
    "ean": "",
    "img": [
@@ -18874,7 +18874,7 @@
     ],
     [
      "Materiaali",
-     "Puu"
+     "Puu, Ruostumaton teräs, Lasi"
     ],
     [
      "Väri",
@@ -18913,7 +18913,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Kompakti, automaattinen kylmäallas saunan jälkeen ulkona tai sisällä.",
+   "d": "Kompakti, automatisoitu SHOKKI-vilvoitteluallas saunomisen jälkeen ulkona tai sisällä. Allas mahtuu 80 cm ovesta, ja sen voi asentaa maanpäälliseksi tai upotettuna. Kestävä komposiittiallas ei vuoda, ja liukuestetyt portaat takaavat turvallisen nousun ja laskeutumisen. Valittavana kuusi graniittisävyä sekä lisävarusteina LED-valaistus ja elektroninen täyttöjärjestelmä.",
    "sku": "CAR-SHOKKI-B",
    "ean": "",
    "img": [
@@ -18960,7 +18960,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Kevyt ja kestävä kylmäamme.",
+   "d": "Kevyt ja kestävä vilvoitteluamme, jonka jaksaa kantaa kuka tahansa, mutta jota on lähes mahdoton rikkoa. Amme on helppo siirtää ja kuljettaa, ja kaksoisseinän ansiosta se ei juuri koskaan jäädy pohjaan asti. Minimalistinen muotoilu sopii puutarhaan, terassille, mökille tai urheilupaikalle. BUDFITTER valmistetaan Tšekissä omalla tekniikalla valikoiduista materiaaleista.",
    "sku": "CAR-BUDFITTER",
    "ean": "",
    "img": [
@@ -19003,7 +19003,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Erikoispaketti kevyen liikunnan ja kylmäaltistuksen aloittamiseen.",
+   "d": "Erikoispaketti kevyen liikunnan ja avantouinnin aloittamiseen. Paketissa on BUDFITTER-amme, kansi ja kannen pidike, askellauta, 6 kg kahvakuula sekä pitkä ja lyhyt kuminauha. Amme on kevyt ja lähes rikkoutumaton, helppo siirtää, ja kaksoisseinän ansiosta se ei juuri koskaan jäädy pohjaan asti.",
    "sku": "CAR-BUDFITTER-SHAPE-PACKET",
    "ean": "",
    "img": [
@@ -19050,7 +19050,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Laadukas käsintehty amme kestävästä massiivikambalasta, vedenpitävä lakka.",
+   "d": "Laadukas, käsin valmistettu vilvoittelu- ja kylpyamme kestävästä kambala-massiivipuusta, käsitelty vesitiiviillä lakalla. Saatavana sisä- ja ulkokäyttöön, 1–2 hengelle, useana kokona ja monin lisävarustein. Saksalainen Blumenberg GmbH on yli 100 vuoden perinteellä toimiva tynnyrintekijä. Ulkokäytössä amme tarvitsee ulkokäyttöön tarkoitetut vanteet ja varusteet.",
    "sku": "BLU-OCHLAKOUPKAD-KAM-K500-03",
    "ean": "",
    "img": [
@@ -19078,7 +19078,7 @@
     ],
     [
      "Mitat",
-     "100 x 72 cm"
+     "100 x 72 cm, 110 x 77 cm, 122 x 72 cm, 130 x 79 cm, 149 x 90 cm, 161 x 79 cm, 168 x 106 cm"
     ]
    ],
    "hidden": false
@@ -19093,7 +19093,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Lasikuituvuorattu kylmäamme saunan jälkeiseen vilvoitteluun.",
+   "d": "Lämpöpuinen vilvoitteluamme lasikuituisella sisäaltaalla – ihanteellinen nopeaan viilentymiseen saunomisen jälkeen tai kylmäaltistukseen. ThermoWood-puu kestää säätä, ja lasikuituinen allas on helppo pitää puhtaana.",
    "sku": "MLW-COLDTUB-1",
    "ean": "",
    "img": [
@@ -19148,7 +19148,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Lasikuituvuorattu kylmäamme saunan jälkeiseen vilvoitteluun ja avantouintiin.",
+   "d": "Vilvoitteluamme lasikuituisella sisäaltaalla – ihanteellinen nopeaan viilentymiseen saunomisen jälkeen tai kylmäaltistukseen. Kulmikas muotoilu sopii moderniin pihaan, ja lasikuituinen allas on helppo pitää puhtaana.",
    "sku": "MLW-COLDTUB-1-1",
    "ean": "",
    "img": [
@@ -19216,7 +19216,7 @@
     ],
     [
      "Materiaali",
-     "Lehtikuusi"
+     "Lehtikuusi, Ruostumaton teräs"
     ],
     [
      "Väri",
@@ -19224,7 +19224,7 @@
     ],
     [
      "Asennus",
-     "Seinälle"
+     "Seinälle, Kattoon"
     ],
     [
      "Tilavuus",
@@ -19260,7 +19260,7 @@
     ],
     [
      "Materiaali",
-     "Lehtikuusi"
+     "Lehtikuusi, Ruostumaton teräs"
     ],
     [
      "Väri",
@@ -19304,7 +19304,7 @@
     ],
     [
      "Materiaali",
-     "Lehtikuusi"
+     "Lehtikuusi, Ruostumaton teräs"
     ],
     [
      "Väri",
@@ -19356,7 +19356,7 @@
     ],
     [
      "Asennus",
-     "Seinälle"
+     "Seinälle, Kattoon"
     ],
     [
      "Tilavuus",
@@ -19399,7 +19399,7 @@
     ],
     [
      "Tilavuus",
-     "10 l"
+     "10 l, 23 l, 35 l"
     ],
     [
      "Materiaali",
@@ -19448,7 +19448,7 @@
     ],
     [
      "Asennus",
-     "Seinälle"
+     "Seinälle, Kattoon"
     ],
     [
      "Tilavuus",
@@ -19487,7 +19487,7 @@
     ],
     [
      "Materiaali",
-     "Ruostumaton teräs"
+     "Ruostumaton teräs, Kambala"
     ],
     [
      "Väri",
@@ -19495,7 +19495,7 @@
     ],
     [
      "Asennus",
-     "Seinälle"
+     "Seinälle, Kattoon"
     ],
     [
      "Tilavuus",
@@ -19534,7 +19534,7 @@
     ],
     [
      "Materiaali",
-     "Ruostumaton teräs"
+     "Ruostumaton teräs, Kambala"
     ],
     [
      "Väri",
@@ -19542,7 +19542,7 @@
     ],
     [
      "Asennus",
-     "Seinälle"
+     "Seinälle, Kattoon"
     ],
     [
      "Tilavuus",
@@ -19699,7 +19699,7 @@
     ],
     [
      "Materiaali",
-     "Alumiini"
+     "Alumiini, Lasi"
     ],
     [
      "Väri",
@@ -21064,7 +21064,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Punainen"
     ],
     [
      "Mitat L×S×K (mm)",
@@ -21308,7 +21308,7 @@
     ],
     [
      "Materiaali",
-     "Mänty"
+     "Mänty, Setri, Haapa"
     ],
     [
      "Mitat",
@@ -21384,7 +21384,7 @@
     ],
     [
      "Materiaali",
-     "Mänty"
+     "Mänty, Setri, Haapa"
     ],
     [
      "Halkaisija",
@@ -21503,7 +21503,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua ja puhdistautua.",
+   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua ja puhdistautua – se on myös kaunis lisä puutarhaan tai vapaa-ajan tilaan. Tyylikäs muotoilu, tehokas kiuas, laadukkaat materiaalit ja huolellinen käsityö takaavat pitkän käyttöiän. Ovi on kevyesti sävytettyä karkaistua lasia, joten näet ympäristöön ja yksityisyys säilyy. Toimitetaan valmiiksi koottuna.",
    "sku": "AaM-CUBE-MINI-1",
    "ean": "",
    "img": [
@@ -21531,7 +21531,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
@@ -21570,7 +21570,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Kulmikas tynnyrisauna terassilla, lasipääty ja L-lauteet kahdella tasolla.",
+   "d": "Kulmikas lämpöpuinen tynnyrisauna terassilla. Kokolasinen etuseinä tuo saunaan valoa ja näkymät puutarhaan, ja L-muotoiset lauteet kahdella korkeudella antavat valita mieleisen löylyn. Täydellinen paikka kehon ja mielen palautumiseen omalla pihalla.",
    "sku": "AUR-NORA-207",
    "ean": "",
    "img": [
@@ -21598,7 +21598,7 @@
     ],
     [
      "Pituus",
-     "207 cm"
+     "207 cm, 247 cm"
     ],
     [
      "Leveys",
@@ -21625,7 +21625,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua ja puhdistautua.",
+   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua – se on tyylikäs lisä puutarhaan tai vapaa-ajan tilaan. Tyylikäs muotoilu, laadukkaat materiaalit ja huolellinen viimeistely takaavat pitkän käyttöiän. Moderni ilme yhdistyy perinteeseen, ja suuri lasinen etuseinä tuo saunaan valoa ja kauniit näkymät luontoon.",
    "sku": "INM-CUBE-125",
    "ean": "",
    "img": [
@@ -21649,7 +21649,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
@@ -21688,7 +21688,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua ja puhdistautua.",
+   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua – se on tyylikäs lisä puutarhaan tai vapaa-ajan tilaan. Tyylikäs muotoilu, laadukkaat materiaalit ja huolellinen viimeistely takaavat pitkän käyttöiän. Moderni ilme yhdistyy perinteeseen, ja suuri lasinen etuseinä tuo saunaan valoa ja kauniit näkymät luontoon.",
    "sku": "INM-CUBE-125-BLACKEDITION",
    "ean": "",
    "img": [
@@ -21712,7 +21712,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
@@ -21751,7 +21751,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua ja puhdistautua.",
+   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua – se on tyylikäs lisä puutarhaan tai vapaa-ajan tilaan. Tyylikäs muotoilu, laadukkaat materiaalit ja huolellinen viimeistely takaavat pitkän käyttöiän. Moderni ilme yhdistyy perinteeseen, ja suuri lasinen etuseinä tuo saunaan valoa ja kauniit näkymät luontoon.",
    "sku": "INM-CUBE-160-1",
    "ean": "",
    "img": [
@@ -21775,7 +21775,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
@@ -21814,7 +21814,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Täydellinen ulkosaunakokemus – suurempi halkaisija, enemmän tilaa.",
+   "d": "CUBE 385 XL on täydellinen ulkosaunaelämys: tavallista suurempi halkaisija tuo lisää mukavuutta, ja sauna sisältää tilavan pukuhuoneen. Ylellinen sauna on valmistettu laadukkaasta ThermoWood-käsitellystä skandinaavisesta kuusesta, joka on erittäin kestävää ja luonnollisen tyylikästä.",
    "sku": "INM-CUBE-160-1-1",
    "ean": "",
    "img": [
@@ -21838,7 +21838,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
@@ -21877,7 +21877,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Kulmikas tynnyrisauna lasipäädyllä ja L-lauteilla kahdella tasolla.",
+   "d": "Kulmikas lämpöpuinen tynnyrisauna, jossa on kokolasinen etuseinä ja L-muotoiset lauteet kahdella korkeudella. Täydellinen paikka kehon ja mielen palautumiseen puutarhassa tai terassilla.",
    "sku": "VMS-SB-K-140",
    "ean": "",
    "img": [
@@ -21932,7 +21932,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Kulmikas tynnyrisauna lasipäädyllä ja L-lauteilla kahdella tasolla.",
+   "d": "Kulmikas lämpöpuinen tynnyrisauna, jossa on kokolasinen etuseinä ja L-muotoiset lauteet kahdella korkeudella. Saatavana kahtena pituutena. Täydellinen paikka kehon ja mielen palautumiseen omalla pihalla.",
    "sku": "VMS-SB-K-210-1",
    "ean": "",
    "img": [
@@ -21960,7 +21960,7 @@
     ],
     [
      "Pituus",
-     "210 cm"
+     "210 cm, 250 cm"
     ],
     [
      "Leveys",
@@ -21987,7 +21987,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua ja puhdistautua.",
+   "d": "Kulmikas tynnyrisauna on enemmän kuin paikka rentoutua ja puhdistautua – se on myös kaunis lisä puutarhaan tai vapaa-ajan tilaan. Tyylikäs muotoilu, tehokas kiuas, laadukkaat materiaalit ja huolellinen käsityö takaavat pitkän käyttöiän. Ovi on kevyesti sävytettyä karkaistua lasia. Toimitetaan valmiiksi koottuna ja kiuas kytkettynä; tämä yksilö on näyttelykappale.",
    "sku": "AaM-CUBE-MINI",
    "ean": "",
    "img": [
@@ -22015,7 +22015,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
@@ -22054,7 +22054,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Quadra tarjoaa unelmien rentoutumista jopa neljälle.",
+   "d": "QUADRA katetulla terassilla tarjoaa unelmien rentoutumista. Se yhdistää tinkimättömän mukavuuden ja hyvinvoinnin: kestävä lämpöpuurunko, laadukkaat materiaalit ja uusin tekniikka tekevät saunomisesta vaivatonta. Katettu terassi antaa paikan vilvoitteluun säällä kuin säällä. Toimitetaan valmiiksi koottuna.",
    "sku": "AaM-QUADRA-KRYTA-TERASA",
    "ean": "",
    "img": [
@@ -22117,7 +22117,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Quadra tarjoaa unelmien rentoutumista jopa neljälle.",
+   "d": "QUADRA pukuhuoneella tarjoaa unelmien rentoutumista. Kestävä lämpöpuurunko, laadukkaat materiaalit ja uusin tekniikka tekevät saunomisesta vaivatonta, ja erillinen pukuhuone antaa tilaa levähtää löylyjen välissä. Valittavana useita pintakäsittelyjä sekä kiuas- ja ohjausvaihtoehtoja. Toimitetaan valmiiksi koottuna.",
    "sku": "AaM-QUADRA-ODPOCIVARNA",
    "ean": "",
    "img": [
@@ -22180,7 +22180,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Quadra tarjoaa unelmien rentoutumista jopa neljälle.",
+   "d": "QUADRA isolla pukuhuoneella tarjoaa unelmien rentoutumista. Kestävä lämpöpuurunko, laadukkaat materiaalit ja uusin tekniikka tekevät saunomisesta vaivatonta, ja tilava pukuhuone antaa runsaasti tilaa levähtää löylyjen välissä. Toimitetaan valmiiksi koottuna.",
    "sku": "AaM-QUADRA-VELKA-ODPOCIVARNA",
    "ean": "",
    "img": [
@@ -22243,7 +22243,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Quadra tarjoaa unelmien rentoutumista jopa neljälle.",
+   "d": "QUADRA tarjoaa unelmien rentoutumista. Kestävä lämpöpuurunko, laadukkaat materiaalit ja uusin tekniikka yhdistyvät saunaan, joka on helppo sijoittaa pihalle. Selkeä nelikulmainen muoto sopii moderniin pihaan. Toimitetaan valmiiksi koottuna.",
    "sku": "AaM-QUADRA",
    "ean": "",
    "img": [
@@ -22306,7 +22306,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Chalet tarjoaa rentoutumista jopa neljälle saunassa ja avarassa pukuhuoneessa.",
+   "d": "CHALET tarjoaa unelmien rentoutumista saunahuoneessa ja pukuhuoneessa, joissa on avoin parvi ja kokolasinen etuseinä. Kestävä lämpöpuurunko, laadukkaat materiaalit ja uusin tekniikka tekevät saunomisesta mukavaa. Toimitetaan valmiiksi koottuna.",
    "sku": "AaM-CHALET",
    "ean": "",
    "img": [
@@ -22369,7 +22369,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tyylikkään JULIA-saunan suuri lasiseinä avaa näkymät luontoon.",
+   "d": "Tyylikkään JULIA-saunan suuri lasiseinä avaa laajat näkymät rentoutumisen ajaksi. Kokonaisuus on suunniteltu mukavaksi, ja sen voi sijoittaa lähes minne tahansa vähäisin asennusvaatimuksin. Sauna on valmistettu hitaasti kasvaneesta, laadukkaasta skandinaavisesta kuusesta. Toimitetaan valmiiksi koottuna.",
    "sku": "INM-JULIA-1",
    "ean": "",
    "img": [
@@ -22397,7 +22397,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, Skandinaavinen kuusi"
     ],
     [
      "Väri",
@@ -22432,7 +22432,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Harjakattoinen KATRI ihastuttaa suurella lasiseinällään.",
+   "d": "Harjakattoinen KATRI-sauna huomataan heti suuresta lasiseinästään, joka avaa laajat näkymät rentoutumisen ajaksi. Kokonaisuus on suunniteltu mukavaksi, ja sen voi sijoittaa lähes minne tahansa vähäisin asennusvaatimuksin. Sauna on valmistettu hitaasti kasvaneesta, laadukkaasta skandinaavisesta kuusesta. Toimitetaan valmiiksi koottuna.",
    "sku": "INM-KATRI-1",
    "ean": "",
    "img": [
@@ -22460,7 +22460,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, Skandinaavinen kuusi"
     ],
     [
      "Väri",
@@ -22495,7 +22495,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Jokaiseen pihaan sopiva ANNA yhdistää perinteisen saunan ja modernin muotoilun.",
+   "d": "ANNA-sauna on suunniteltu mahtumaan jokaiseen puutarhaan, ja se yhdistää perinteisen saunan edut tyylikkääseen moderniin ilmeeseen. Kompakti koko sopii pienempiin pihoihin tinkimättä mukavuudesta tai laadusta. Kaksitasoiset lauteet antavat valita mieleisen löylyn. Sävytetty lasiovi ja ikkuna pehmentävät valoa ja suojaavat yksityisyyttä.",
    "sku": "INM-ANNA",
    "ean": "",
    "img": [
@@ -22523,11 +22523,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -22562,7 +22562,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Jokaiseen pihaan sopiva ANNIKA yhdistää perinteisen saunan ja modernin muotoilun.",
+   "d": "ANNIKA-sauna on suunniteltu mahtumaan jokaiseen puutarhaan, ja se yhdistää perinteisen saunan edut tyylikkääseen moderniin ilmeeseen. Kompakti koko sopii pienempiin pihoihin tinkimättä mukavuudesta tai laadusta. Kaksitasoiset lauteet antavat valita mieleisen löylyn. Sävytetty lasiovi ja ikkuna pehmentävät valoa ja suojaavat yksityisyyttä.",
    "sku": "INM-ANNIKA",
    "ean": "",
    "img": [
@@ -22590,11 +22590,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -22629,7 +22629,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Puhdas pohjoismainen muotoilu ja mukavuutta jopa kuudelle.",
+   "d": "Leil PATIO L yhdistää puhtaan pohjoismaisen muotoilun ja tinkimättömän mukavuuden. 40 mm ThermoWood-runko eristää erinomaisesti ja kestää pitkään, ja suuret lasipinnat tuovat saunaan luonnonvaloa ja näkymät ympäristöön. Tilava kaksihuoneinen ratkaisu erillisellä pukuhuoneella antaa tilaa vilvoitteluun ja rentoutumiseen löylyjen välissä.",
    "sku": "LE-PAT-L",
    "ean": "",
    "img": [
@@ -22657,11 +22657,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -22696,7 +22696,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Puhdas pohjoismainen muotoilu ja mukavuutta jopa kuudelle.",
+   "d": "Leil PATIO L Plus yhdistää puhtaan pohjoismaisen muotoilun ja tinkimättömän mukavuuden. 40 mm ThermoWood-runko eristää erinomaisesti ja kestää pitkään, ja suuret lasipinnat tuovat saunaan luonnonvaloa. Saunahuone, erillinen sisäpukuhuone ja katettu ulkoterassi muodostavat täydelliset puitteet koko saunarituaalille.",
    "sku": "LE-PAT-L-PLUS",
    "ean": "",
    "img": [
@@ -22724,11 +22724,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -22763,7 +22763,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Puhdas pohjoismainen muotoilu ja mukavuutta jopa neljälle.",
+   "d": "Leil PATIO M yhdistää puhtaan pohjoismaisen muotoilun ja tinkimättömän mukavuuden. 40 mm ThermoWood-runko eristää erinomaisesti ja kestää pitkään, ja suuret lasipinnat tuovat saunaan luonnonvaloa ja näkymät ympäristöön. Kaksihuoneinen ratkaisu erillisellä pukuhuoneella antaa tilaa vilvoitteluun ja rentoutumiseen löylyjen välissä.",
    "sku": "LE-PAT-M",
    "ean": "",
    "img": [
@@ -22791,11 +22791,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -22830,7 +22830,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Puhdas pohjoismainen muotoilu ja mukavuutta jopa neljälle.",
+   "d": "Leil PATIO S yhdistää puhtaan pohjoismaisen muotoilun ja tinkimättömän mukavuuden. 40 mm ThermoWood-runko eristää erinomaisesti ja kestää pitkään, ja kahden sivun kulmalasitus tuo saunaan luonnonvaloa ja panoraamanäkymät. Neliön muotoinen pohja ja kulmalauteet tekevät siitä ihanteellisen yhteiseen rentoutumiseen.",
    "sku": "LE-PAT-S",
    "ean": "",
    "img": [
@@ -22858,11 +22858,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -22897,7 +22897,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Puhdas pohjoismainen muotoilu ja mukavuutta jopa neljälle.",
+   "d": "Leil PATIO S PLUS yhdistää puhtaan pohjoismaisen muotoilun ja tinkimättömän mukavuuden. 40 mm ThermoWood-runko eristää erinomaisesti ja kestää pitkään, ja kahden sivun kulmalasitus avaa panoraamanäkymät. Integroitu katettu ulkoterassi antaa paikan vilvoitteluun saunomisen jälkeen – oma rentoutumisen keidas tyylikkäässä koossa.",
    "sku": "LE-PAT-S-PLUS",
    "ean": "",
    "img": [
@@ -22925,11 +22925,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -22964,7 +22964,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Puhdas pohjoismainen muotoilu ja mukavuutta jopa neljälle.",
+   "d": "Leil PATIO XS yhdistää puhtaan pohjoismaisen muotoilun ja tinkimättömän mukavuuden. 40 mm ThermoWood-runko eristää erinomaisesti ja kestää pitkään, ja suuret lasipinnat tuovat saunaan luonnonvaloa. Harkitut L-muotoiset kulmalauteet tekevät siitä ihanteellisen yhteiseen rentoutumiseen.",
    "sku": "LE-PAT-XS",
    "ean": "",
    "img": [
@@ -22992,11 +22992,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -23031,7 +23031,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Puhdas pohjoismainen muotoilu ja mukavuutta jopa kolmelle.",
+   "d": "Leil PATIO XXS yhdistää puhtaan pohjoismaisen muotoilun ja tinkimättömän mukavuuden pienessä koossa. 40 mm ThermoWood-runko eristää erinomaisesti ja kestää pitkään, ja suuret lasipinnat tuovat saunaan luonnonvaloa ja näkymät ympäristöön. Ihanteellinen valinta, kun haet laadukasta viimeistelyä ja omaa rentoutumisen keidasta.",
    "sku": "LE-PAT-XXS",
    "ean": "",
    "img": [
@@ -23059,11 +23059,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, ThermoWood®"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -23098,7 +23098,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Poikkeuksellinen ulkosauna neljälle, tunnusomainen pyöreä ikkuna.",
+   "d": "Poikkeuksellinen ulkosauna, jonka tunnusmerkki on pyöreä ikkuna, tuo rauhaa ja eleganssia mihin tahansa ulkotilaan. KAIA on suunniteltu ympärivuotiseen käyttöön vähällä huollolla – täydellinen valinta modernin tyylin ja pitkäikäisyyden arvostajalle.",
    "sku": "VMS-KAIA",
    "ean": "",
    "img": [
@@ -23153,7 +23153,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tyylikäs käsityö ja ulkokestävyys – yksityinen ja mukava saunahetki.",
+   "d": "KOPPI yhdistää tyylikkään käsityön ja ulkokestävyyden ja tarjoaa yksityisen, rauhallisen tilan, josta voit nauttia ympäri vuoden. Muotoilu, laadukkaat materiaalit ja huolellinen viimeistely takaavat pitkän käyttöiän. Kestävä runko on valmistettu hitaasti kasvaneesta, laadukkaasta skandinaavisesta kuusesta.",
    "sku": "INM-KOPPI",
    "ean": "",
    "img": [
@@ -23181,7 +23181,7 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, Skandinaavinen kuusi"
     ],
     [
      "Väri",
@@ -23220,7 +23220,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Moderni sauna lasisella etuseinällä.",
+   "d": "Moderni EMMI-sauna lasisella etuseinällä yhdistää tyylikkään käsityön ja ulkokestävyyden. Se tarjoaa yksityisen, rauhallisen tilan, josta voit nauttia ympäri vuoden. Kestävä runko on valmistettu hitaasti kasvaneesta, laadukkaasta skandinaavisesta kuusesta.",
    "sku": "INM-EMMI-1-1",
    "ean": "",
    "img": [
@@ -23248,11 +23248,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, Skandinaavinen kuusi"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -23287,7 +23287,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tyylikäs käsityö ja ulkokestävyys – yksityinen ja mukava saunahetki.",
+   "d": "EMMI pukuhuoneella yhdistää tyylikkään käsityön ja ulkokestävyyden ja tarjoaa yksityisen, rauhallisen tilan ympärivuotiseen saunomiseen. Mukava pukuhuone lisää rentoutumisen tunnelmaa löylyjen välissä. Kestävä runko on valmistettu hitaasti kasvaneesta, laadukkaasta skandinaavisesta kuusesta.",
    "sku": "INM-EMMI-1-3",
    "ean": "",
    "img": [
@@ -23315,11 +23315,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, Skandinaavinen kuusi"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -23354,7 +23354,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tyylikäs käsityö ja ulkokestävyys – yksityinen ja mukava saunahetki.",
+   "d": "EMMI terassilla yhdistää tyylikkään käsityön ja ulkokestävyyden ja tarjoaa yksityisen, rauhallisen tilan ympärivuotiseen saunomiseen. Terassi antaa paikan vilvoitteluun löylyjen välissä. Kestävä runko on valmistettu hitaasti kasvaneesta, laadukkaasta skandinaavisesta kuusesta.",
    "sku": "INM-EMMI-1-2",
    "ean": "",
    "img": [
@@ -23382,11 +23382,11 @@
     ],
     [
      "Materiaali",
-     "Lasi"
+     "Lasi, Skandinaavinen kuusi"
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Luonnonvärinen"
     ],
     [
      "Syvyys",
@@ -23421,7 +23421,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Drop-sauna on täydellinen lisä rentoutumistilaasi.",
+   "d": "Drop-sauna täydentää rentoutumistilasi samoin kuin suomalaisen Dropin ikoniset porealtaat. Avaimet käteen -ulkosauna on valmis muuttamaan pihasi rentoutumisen keitaaksi. Valittavana käytännöllinen sähkökiuas tai puukiuas. Sauna on valmistettu CLT-paneeleista ja toimitetaan valmiiksi koottuna.",
    "sku": "DROP-SAUNA",
    "ean": "",
    "img": [
@@ -23449,7 +23449,7 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Kuusi, Kirkkaan valkoinen"
     ],
     [
      "Pituus",
@@ -23480,7 +23480,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tynnyrisauna pukuhuoneella ja kahdella lauteella, halkaisija 229 cm, pituus 301 cm.",
+   "d": "Lämpöpuinen tynnyrisauna pukuhuoneella. Tavallista suurempi 229 cm halkaisija ja 301 cm pituus tekevät saunasta tilavan, ja kaksi lauderiviä antavat valita mieleisen löylyn. Täydellinen paikka kehon ja mielen palautumiseen omalla pihalla.",
    "sku": "VMS-SB-RC-229-300",
    "ean": "",
    "img": [
@@ -23531,7 +23531,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tilava tynnyrisauna, halkaisija 229 cm, pituudet 227, 264 ja 301 cm.",
+   "d": "Lämpöpuinen tynnyrisauna terassilla. Tavallista suurempi 229 cm halkaisija tekee saunasta tilavan; saatavana pituuksina 227, 264 ja 301 cm. Täydellinen paikka kehon ja mielen palautumiseen omalla pihalla.",
    "sku": "VMS-SB-RT-229-223",
    "ean": "",
    "img": [
@@ -23559,7 +23559,7 @@
     ],
     [
      "Pituus",
-     "227 cm"
+     "227 cm, 264 cm, 301 cm"
     ],
     [
      "Halkaisija",
@@ -23582,7 +23582,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tilava tynnyrisauna, halkaisija 229 cm, pituudet 227, 264 ja 301 cm.",
+   "d": "Lämpöpuinen tynnyrisauna terassilla. Tavallista suurempi 229 cm halkaisija tekee saunasta tilavan; saatavana pituuksina 227, 264 ja 301 cm. Täydellinen paikka kehon ja mielen palautumiseen omalla pihalla.",
    "sku": "VMS-SB-RT-229-223-IGN",
    "ean": "",
    "img": [
@@ -23606,11 +23606,11 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Lämpökuusi, Thermory Ignite – poltetun puun efekti"
     ],
     [
      "Pituus",
-     "227 cm"
+     "227 cm, 264 cm, 301 cm"
     ],
     [
      "Halkaisija",
@@ -23633,7 +23633,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Tilava tynnyrisauna, halkaisija 229 cm, pituus 264 cm.",
+   "d": "Lämpöpuinen tynnyrisauna terassilla, halkaisija 229 cm ja pituus 264 cm. Tilava sauna on täydellinen paikka kehon ja mielen palautumiseen omalla pihalla. Asentajamme kokoaa saunan valmiiksi tasaiselle ja kantavalle alustalle.",
    "sku": "VMS-SB-RT-229-260-komplet",
    "ean": "",
    "img": [
@@ -23688,7 +23688,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Tilava tynnyrisauna, halkaisija 229 cm, pituus 227 cm.",
+   "d": "Lämpöpuinen tynnyrisauna, halkaisija 229 cm ja pituus 227 cm. Tilava sauna on täydellinen paikka kehon ja mielen palautumiseen omalla pihalla. Asentajamme kokoaa saunan valmiiksi tasaiselle ja kantavalle alustalle.",
    "sku": "VMS-SB-R-229-223-komplet",
    "ean": "",
    "img": [
@@ -23743,7 +23743,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tilava tynnyrisauna, halkaisija 229 cm, pituudet 227 ja 301 cm.",
+   "d": "Lämpöpuinen tynnyrisauna, tavallista suurempi 229 cm halkaisija; saatavana pituuksina 227 ja 301 cm. Tilava sauna on täydellinen paikka kehon ja mielen palautumiseen omalla pihalla.",
    "sku": "VMS-SB-R-229-223",
    "ean": "",
    "img": [
@@ -23775,7 +23775,7 @@
     ],
     [
      "Pituus",
-     "227 cm"
+     "227 cm, 301 cm"
     ],
     [
      "Halkaisija",
@@ -23798,7 +23798,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tilava tynnyrisauna, halkaisija 229 cm, pituudet 227 ja 301 cm.",
+   "d": "Lämpöpuinen tynnyrisauna, tavallista suurempi 229 cm halkaisija; saatavana pituuksina 227 ja 301 cm. Tilava sauna on täydellinen paikka kehon ja mielen palautumiseen omalla pihalla.",
    "sku": "VMS-SB-R-229-223-IGN",
    "ean": "",
    "img": [
@@ -23822,11 +23822,11 @@
     ],
     [
      "Väri",
-     "Musta"
+     "Musta, Lämpökuusi, Thermory Ignite – poltetun puun efekti"
     ],
     [
      "Pituus",
-     "227 cm"
+     "227 cm, 301 cm"
     ],
     [
      "Halkaisija",
@@ -23849,7 +23849,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Tynnyrisauna, halkaisija 194 cm, pituudet 153, 187 ja 227 cm.",
+   "d": "Kompakti lämpöpuinen tynnyrisauna, halkaisija 194 cm; saatavana pituuksina 153, 187 ja 227 cm. Täydellinen paikka kehon ja mielen palautumiseen pienemmälläkin pihalla.",
    "sku": "VMS-SB-R-190-149",
    "ean": "",
    "img": [
@@ -23877,7 +23877,7 @@
     ],
     [
      "Pituus",
-     "153 cm"
+     "153 cm, 187 cm, 227 cm"
     ],
     [
      "Halkaisija",
@@ -23916,7 +23916,7 @@
     ],
     [
      "Tilavuus",
-     "1 L"
+     "1 L, 10 l"
     ]
    ],
    "hidden": false
@@ -23947,7 +23947,7 @@
     ],
     [
      "Tilavuus",
-     "1 L"
+     "1 L, 10 l"
     ]
    ],
    "hidden": false
@@ -23978,7 +23978,7 @@
     ],
     [
      "Tilavuus",
-     "1 L"
+     "1 L, 10 l"
     ]
    ],
    "hidden": false
@@ -24119,7 +24119,7 @@
     ],
     [
      "Koko",
-     "1–5 v"
+     "1–5 v, 5-10 let"
     ]
    ],
    "hidden": false
@@ -24166,7 +24166,7 @@
     ],
     [
      "Koko",
-     "1–5 v"
+     "1–5 v, 5-10 let"
     ]
    ],
    "hidden": false
@@ -24213,7 +24213,7 @@
     ],
     [
      "Koko",
-     "1–5 v"
+     "1–5 v, 5-10 let"
     ]
    ],
    "hidden": false
@@ -24260,7 +24260,7 @@
     ],
     [
      "Koko",
-     "1–5 v"
+     "1–5 v, 5-10 let"
     ]
    ],
    "hidden": false
@@ -24307,7 +24307,7 @@
     ],
     [
      "Koko",
-     "1–5 v"
+     "1–5 v, 5-10 let"
     ]
    ],
    "hidden": false
@@ -24401,7 +24401,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -24447,7 +24447,7 @@
     ],
     [
      "Koko",
-     "110"
+     "110, 130, 150"
     ]
    ],
    "hidden": false
@@ -24493,7 +24493,7 @@
     ],
     [
      "Koko",
-     "110"
+     "110, 130, 150"
     ]
    ],
    "hidden": false
@@ -24539,7 +24539,7 @@
     ],
     [
      "Koko",
-     "110"
+     "110, 130, 150"
     ]
    ],
    "hidden": false
@@ -24585,7 +24585,7 @@
     ],
     [
      "Koko",
-     "110"
+     "110, 130, 150"
     ]
    ],
    "hidden": false
@@ -24753,7 +24753,7 @@
     ],
     [
      "Väri",
-     "harmaa"
+     "harmaa, mustaksi poltettu pohja"
     ],
     [
      "Koko",
@@ -24804,7 +24804,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -24851,7 +24851,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -24898,7 +24898,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -24945,7 +24945,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -25080,7 +25080,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ],
     [
      "Neliöpaino",
@@ -25129,7 +25129,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, M, L"
     ]
    ],
    "hidden": false
@@ -25174,7 +25174,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, M, L"
     ]
    ],
    "hidden": false
@@ -25221,7 +25221,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, M, L"
     ]
    ],
    "hidden": false
@@ -25268,7 +25268,7 @@
     ],
     [
      "Koko",
-     "M"
+     "M, L, XL"
     ]
    ],
    "hidden": false
@@ -25315,7 +25315,7 @@
     ],
     [
      "Koko",
-     "M"
+     "M, L, XL"
     ]
    ],
    "hidden": false
@@ -25361,7 +25361,7 @@
     ],
     [
      "Koko",
-     "M"
+     "M, L, XL"
     ]
    ],
    "hidden": false
@@ -25407,7 +25407,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -25454,7 +25454,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -25667,7 +25667,7 @@
     ],
     [
      "Väri",
-     "harmaa"
+     "harmaa, mustaksi poltettu pohja"
     ],
     [
      "Koko",
@@ -25755,7 +25755,7 @@
     ],
     [
      "Mitat",
-     "104 x 150 cm"
+     "104 x 150 cm, 104 x 180 cm, 50 x 100 cm, 70 x 140 cm"
     ],
     [
      "Paino / määrä",
@@ -25801,7 +25801,7 @@
     ],
     [
      "Mitat",
-     "104 x 150 cm"
+     "104 x 150 cm, 30 x 50 cm, 32 x 32 cm, 50 x 100 cm, 70 x 140 cm"
     ],
     [
      "Paino / määrä",
@@ -25847,7 +25847,7 @@
     ],
     [
      "Mitat",
-     "70 x 140 cm"
+     "70 x 140 cm, 70 x 180 cm"
     ],
     [
      "Paino / määrä",
@@ -25891,7 +25891,7 @@
     ],
     [
      "Mitat",
-     "75x150 cm"
+     "75x150 cm, 47x63 cm"
     ]
    ],
    "hidden": false
@@ -25931,7 +25931,7 @@
     ],
     [
      "Mitat",
-     "75x150 cm"
+     "75x150 cm, 47x63 cm"
     ]
    ],
    "hidden": false
@@ -25972,7 +25972,7 @@
     ],
     [
      "Mitat",
-     "75x150 cm"
+     "75x150 cm, 47x63 cm"
     ]
    ],
    "hidden": false
@@ -26015,7 +26015,7 @@
     ],
     [
      "Mitat",
-     "48x70 cm"
+     "48x70 cm, 95x180 cm"
     ]
    ],
    "hidden": false
@@ -26058,7 +26058,7 @@
     ],
     [
      "Mitat",
-     "48x70 cm"
+     "48x70 cm, 95x180 cm"
     ]
    ],
    "hidden": false
@@ -26105,7 +26105,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -26151,7 +26151,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -26198,7 +26198,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -26244,7 +26244,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -26291,7 +26291,7 @@
     ],
     [
      "Koko",
-     "30x30cm"
+     "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
    "hidden": false
@@ -26338,7 +26338,7 @@
     ],
     [
      "Koko",
-     "30x30cm"
+     "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
    "hidden": false
@@ -26385,7 +26385,7 @@
     ],
     [
      "Koko",
-     "30x30cm"
+     "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
    "hidden": false
@@ -26432,7 +26432,7 @@
     ],
     [
      "Koko",
-     "30x30cm"
+     "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
    "hidden": false
@@ -26479,7 +26479,7 @@
     ],
     [
      "Koko",
-     "30x30cm"
+     "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
    "hidden": false
@@ -26606,7 +26606,7 @@
     ],
     [
      "Mitat",
-     "46 x 100 cm"
+     "46 x 100 cm, 100 x 146 cm"
     ],
     [
      "Paino / määrä",
@@ -26651,7 +26651,7 @@
     ],
     [
      "Mitat",
-     "46 x 100 cm"
+     "46 x 100 cm, 100 x 146 cm"
     ],
     [
      "Paino / määrä",
@@ -26695,7 +26695,7 @@
     ],
     [
      "Mitat",
-     "46 x 100 cm"
+     "46 x 100 cm, 100 x 146 cm"
     ],
     [
      "Paino / määrä",
@@ -26903,7 +26903,7 @@
     ],
     [
      "Koko",
-     "50x100cm"
+     "50x100cm, 70x200cm"
     ]
    ],
    "hidden": false
@@ -26946,7 +26946,7 @@
     ],
     [
      "Mitat",
-     "50 x 70 cm"
+     "50 x 70 cm, 70 x 140 cm, 100 x 180 cm"
     ]
    ],
    "hidden": false
@@ -26989,7 +26989,7 @@
     ],
     [
      "Mitat",
-     "50 x 70 cm"
+     "50 x 70 cm, 70 x 140 cm, 100 x 180 cm"
     ]
    ],
    "hidden": false
@@ -27031,7 +27031,7 @@
     ],
     [
      "Mitat",
-     "45 x 85 cm"
+     "45 x 85 cm, 100 x 200 cm"
     ],
     [
      "Neliöpaino",
@@ -27083,7 +27083,7 @@
     ],
     [
      "Koko",
-     "50x100cm"
+     "50x100cm, 70x140cm"
     ]
    ],
    "hidden": false
@@ -27127,7 +27127,7 @@
     ],
     [
      "Koko",
-     "50x100cm"
+     "50x100cm, 70x140cm"
     ]
    ],
    "hidden": false
@@ -27171,7 +27171,7 @@
     ],
     [
      "Koko",
-     "50x100cm"
+     "50x100cm, 70x140cm"
     ]
    ],
    "hidden": false
@@ -27214,7 +27214,7 @@
     ],
     [
      "Mitat",
-     "50 x 70 cm"
+     "50 x 70 cm, 90 x 180 cm"
     ],
     [
      "Paino / määrä",
@@ -27261,7 +27261,7 @@
     ],
     [
      "Mitat",
-     "50 x 70 cm"
+     "50 x 70 cm, 90 x 180 cm"
     ],
     [
      "Paino / määrä",
@@ -27307,7 +27307,7 @@
     ],
     [
      "Mitat",
-     "50 x 70 cm"
+     "50 x 70 cm, 90 x 180 cm"
     ],
     [
      "Paino / määrä",
@@ -27353,7 +27353,7 @@
     ],
     [
      "Mitat",
-     "50 x 70 cm"
+     "50 x 70 cm, 90 x 180 cm"
     ],
     [
      "Paino / määrä",
@@ -27400,7 +27400,7 @@
     ],
     [
      "Mitat",
-     "50 x 70 cm"
+     "50 x 70 cm, 90 x 180 cm"
     ],
     [
      "Paino / määrä",
@@ -27443,11 +27443,11 @@
     ],
     [
      "Väri",
-     "harmaa"
+     "harmaa, mustaksi poltettu pohja"
     ],
     [
      "Mitat",
-     "50 x 70 cm"
+     "50 x 70 cm, 90 x 180 cm"
     ],
     [
      "Paino / määrä",
@@ -27493,7 +27493,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, L"
     ]
    ],
    "hidden": false
@@ -27535,7 +27535,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, L"
     ]
    ],
    "hidden": false
@@ -27577,7 +27577,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -27619,7 +27619,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -27661,7 +27661,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -27703,7 +27703,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -27745,7 +27745,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -27787,7 +27787,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -27824,7 +27824,7 @@
     ],
     [
      "Mitat",
-     "46x60 cm"
+     "46x60 cm, 46x150 cm"
     ]
    ],
    "hidden": false
@@ -27866,7 +27866,7 @@
     ],
     [
      "Mitat",
-     "60x150 cm"
+     "60x150 cm, 60x60cm"
     ]
    ],
    "hidden": false
@@ -27908,7 +27908,7 @@
     ],
     [
      "Mitat",
-     "50x60 cm"
+     "50x60 cm, 60x160 cm"
     ]
    ],
    "hidden": false
@@ -27950,7 +27950,7 @@
     ],
     [
      "Mitat",
-     "50x60 cm"
+     "50x60 cm, 60x160 cm"
     ]
    ],
    "hidden": false
@@ -27992,7 +27992,7 @@
     ],
     [
      "Mitat",
-     "50x60 cm"
+     "50x60 cm, 60x160 cm"
     ]
    ],
    "hidden": false
@@ -28034,7 +28034,7 @@
     ],
     [
      "Mitat",
-     "50x60 cm"
+     "50x60 cm, 60x160 cm"
     ]
    ],
    "hidden": false
@@ -28076,7 +28076,7 @@
     ],
     [
      "Mitat",
-     "50x60 cm"
+     "50x60 cm, 60x160 cm"
     ]
    ],
    "hidden": false
@@ -28114,11 +28114,11 @@
     ],
     [
      "Väri",
-     "harmaa"
+     "harmaa, mustaksi poltettu pohja"
     ],
     [
      "Mitat",
-     "50x60 cm"
+     "50x60 cm, 60x160 cm"
     ]
    ],
    "hidden": false
@@ -28208,7 +28208,7 @@
     ],
     [
      "Väri",
-     "harmaa"
+     "harmaa, mustaksi poltettu pohja"
     ],
     [
      "Syvyys",
@@ -28532,7 +28532,7 @@
     ],
     [
      "Väri",
-     "harmaa"
+     "harmaa, mustaksi poltettu pohja"
     ],
     [
      "Syvyys",
@@ -29743,7 +29743,7 @@
     ],
     [
      "Väri",
-     "harmaa"
+     "harmaa, mustaksi poltettu pohja"
     ],
     [
      "Mitat",
@@ -30243,7 +30243,7 @@
     ],
     [
      "Väri",
-     "harmaa"
+     "harmaa, mustaksi poltettu pohja"
     ],
     [
      "Mitat",
@@ -30332,7 +30332,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -30375,7 +30375,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -30462,7 +30462,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S, M, L"
     ]
    ],
    "hidden": false
@@ -30506,7 +30506,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S, M, L"
     ]
    ],
    "hidden": false
@@ -30552,7 +30552,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S, M, L, XL, XXL"
     ]
    ],
    "hidden": false
@@ -30596,7 +30596,7 @@
     ],
     [
      "Koko",
-     "M"
+     "M, L, XL, XXL"
     ]
    ],
    "hidden": false
@@ -30643,7 +30643,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, M, L, XL"
     ]
    ],
    "hidden": false
@@ -30689,7 +30689,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S, M, L, XL"
     ]
    ],
    "hidden": false
@@ -30736,7 +30736,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, M, L"
     ]
    ],
    "hidden": false
@@ -30783,7 +30783,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S, M, L, XL"
     ]
    ],
    "hidden": false
@@ -30875,7 +30875,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S, M, L, XL, XXL"
     ]
    ],
    "hidden": false
@@ -30919,7 +30919,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S, M, L, XL, XXL"
     ]
    ],
    "hidden": false
@@ -30964,7 +30964,7 @@
     ],
     [
      "Koko",
-     "XS"
+     "XS, S, M, L, XL, XXL"
     ]
    ],
    "hidden": false
@@ -31011,7 +31011,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, M, L"
     ]
    ],
    "hidden": false
@@ -31058,7 +31058,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, M, L"
     ]
    ],
    "hidden": false
@@ -31105,7 +31105,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -31152,7 +31152,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL, XXL"
     ]
    ],
    "hidden": false
@@ -31197,7 +31197,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL"
     ]
    ],
    "hidden": false
@@ -31244,7 +31244,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL, XXL"
     ]
    ],
    "hidden": false
@@ -31283,7 +31283,7 @@
     ],
     [
      "Väri",
-     "harmaa"
+     "harmaa, mustaksi poltettu pohja"
     ],
     [
      "Paino / määrä",
@@ -31291,7 +31291,7 @@
     ],
     [
      "Koko",
-     "S/M"
+     "S/M, L/XL, XXL"
     ]
    ],
    "hidden": false
@@ -31335,7 +31335,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, M, L, XL, XXL"
     ]
    ],
    "hidden": false
@@ -31382,7 +31382,7 @@
     ],
     [
      "Koko",
-     "S"
+     "S, M, L"
     ]
    ],
    "hidden": false
@@ -31431,7 +31431,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Drop Lähde tarjoaa ylellisen kylpykokemuksen ympäri vuoden.",
+   "d": "Drop LÄHDE tarjoaa ylellisen kylpyelämyksen ympäri vuoden, ja siinä on ilmakuplajärjestelmä. Avaa kansi ja nauti! Pisaranmuotoiset Drop Design Pools -porealtaat on suunnitellut suomalainen muotoilija Nikolai Ruola Suomen luonnosta inspiroituneena. Altaat valmistetaan Suomessa, ja niissä on yhdysvaltalaisen Balboan tekniikka.",
    "sku": "VYR-DROPLAHDE",
    "ean": "",
    "img": [
@@ -31459,7 +31459,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta, Harmaa"
     ],
     [
      "Syvyys",
@@ -31486,7 +31486,7 @@
    "f": false,
    "a": true,
    "i": true,
-   "d": "Drop Lähde design-verhoilulla ja portailla modernissa mustassa toteutuksessa.",
+   "d": "Drop LÄHDE design-verhoilulla ja portailla modernina mustana tarjoaa ylellisen kylpyelämyksen ympäri vuoden, ja siinä on ilmakuplajärjestelmä. Avaa kansi ja nauti! Pisaranmuotoiset Drop Design Pools -porealtaat on suunnitellut suomalainen muotoilija Nikolai Ruola. Altaat valmistetaan Suomessa, ja niissä on yhdysvaltalaisen Balboan tekniikka.",
    "sku": "VYR-DROPLAHDE-CERNY-OBKLAD-SCHODY",
    "ean": "",
    "img": [
@@ -31541,7 +31541,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Drop S tarjoaa ylellisen kylpykokemuksen ympäri vuoden.",
+   "d": "Drop S tarjoaa ylellisen kylpyelämyksen ympäri vuoden. Neljässä hierontaistuimessa on kussakin 6 tuuman hierontasuutin, joka antaa juuri sopivan rentouttavan vesivirran. Avaa kansi ja nauti! Pisaranmuotoiset Drop-porealtaat on suunnitellut suomalainen Nikolai Ruola, ja ne valmistetaan Suomessa Balboan tekniikalla.",
    "sku": "VYR-DROPS",
    "ean": "",
    "img": [
@@ -31569,7 +31569,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta, Harmaa"
     ],
     [
      "Syvyys",
@@ -31596,7 +31596,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Pienin Drop-poreallas tarjoaa ylellisen kylpykokemuksen ympäri vuoden.",
+   "d": "Pienin Drop-poreallas, VUOLLE KOMPAKT, tarjoaa ylellisen kylpyelämyksen ympäri vuoden kompakteissa mitoissa. Kolme hierontaistuinta ja yhteensä 24 hierontasuutinta tekevät jokaisesta päivästä luksusta. Avaa kansi ja nauti! Drop-porealtaat on suunnitellut suomalainen Nikolai Ruola, ja ne valmistetaan Suomessa Balboan tekniikalla.",
    "sku": "VYR-DROPVUOLLECOMPACT",
    "ean": "",
    "img": [
@@ -31624,7 +31624,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta, Harmaa"
     ],
     [
      "Syvyys",
@@ -31651,7 +31651,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Myydyin Drop-poreallas tarjoaa ylellisen kylpykokemuksen ympäri vuoden.",
+   "d": "Myydyin Drop-poreallas VUOLLE tarjoaa ylellisen kylpyelämyksen ympäri vuoden. Neljä hierontaistuinta ja yhteensä 32 hierontasuutinta tekevät jokaisesta päivästä luksusta. Avaa kansi ja nauti! Drop-porealtaat on suunnitellut suomalainen Nikolai Ruola, ja ne valmistetaan Suomessa Balboan tekniikalla.",
    "sku": "VYR-DROPVUOLLE",
    "ean": "",
    "img": [
@@ -31679,7 +31679,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta, Harmaa"
     ],
     [
      "Syvyys",
@@ -31706,7 +31706,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Uusin Drop-poreallas tarjoaa ylellisen kylpykokemuksen ympäri vuoden.",
+   "d": "Uusin Drop-poreallas, Drop X, on minimalististen Drop-altaiden huippu: kuusi hierontaistuinta ja yhteensä 46 hierontasuutinta. Allas sopii mihin tahansa ulkotilaan, ja sen voi upottaa terassiin huomaamattomamman ilmeen saamiseksi. Drop-porealtaat on suunnitellut suomalainen Nikolai Ruola, ja ne valmistetaan Suomessa Balboan tekniikalla.",
    "sku": "VYR-DROPX",
    "ean": "",
    "img": [
@@ -31734,7 +31734,7 @@
     ],
     [
      "Väri",
-     "Valkoinen"
+     "Valkoinen, Musta, Harmaa"
     ],
     [
      "Vesimäärä (l)",
@@ -31877,11 +31877,11 @@
     ],
     [
      "Materiaali",
-     "Alumiini"
+     "Alumiini, Ruostumaton teräs"
     ],
     [
      "Väri",
-     "Alumiini"
+     "Alumiini, Ruostumaton teräs"
     ]
    ],
    "hidden": false
@@ -32488,7 +32488,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Et vain kylve – löydät oman rauhallisen paikkasi.",
+   "d": "Enemmän kuin kylpy – oma rauhan paikka, joka huuhtoo pois arjen stressin ja jättää sinut virkeämmäksi ja energisemmäksi. VESI Classic -kylpytynnyri vaakalämmittimelle. Huom: perushinta ei sisällä lämmitintä, vaan voit valita sopivan lämmittimen valikoimastamme erikseen.",
    "sku": "13779",
    "ean": "",
    "img": [
@@ -32508,11 +32508,11 @@
     ],
     [
      "Tilavuus",
-     "1200 L"
+     "1200 L, 1600 L"
     ],
     [
      "Materiaali",
-     "Akrylaatti"
+     "Akrylaatti, Lasikuitu"
     ],
     [
      "Väri",
@@ -32524,7 +32524,7 @@
     ],
     [
      "Halkaisija",
-     "200 cm"
+     "200 cm, 225 cm"
     ],
     [
      "Korkeus",
@@ -32532,7 +32532,7 @@
     ],
     [
      "Veden lämmitysaika",
-     "1,5 h"
+     "1,5 h, 2.5 h"
     ]
    ],
    "hidden": false
@@ -32547,7 +32547,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Et vain kylve – löydät oman rauhallisen paikkasi.",
+   "d": "Enemmän kuin kylpy – oma rauhan paikka, joka huuhtoo pois arjen stressin ja jättää sinut virkeämmäksi ja energisemmäksi. VESI Classic -kylpytynnyri pystylämmittimelle.",
    "sku": "12746",
    "ean": "",
    "img": [
@@ -32567,11 +32567,11 @@
     ],
     [
      "Tilavuus",
-     "1200 L"
+     "1200 L, 1600 L"
     ],
     [
      "Materiaali",
-     "Akrylaatti"
+     "Akrylaatti, Lasikuitu"
     ],
     [
      "Väri",
@@ -32583,7 +32583,7 @@
     ],
     [
      "Halkaisija",
-     "200 cm"
+     "200 cm, 225 cm"
     ],
     [
      "Korkeus",
@@ -32591,7 +32591,7 @@
     ],
     [
      "Veden lämmitysaika",
-     "1,5 h"
+     "1,5 h, 2.5 h"
     ]
    ],
    "hidden": false
@@ -32606,7 +32606,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Et vain kylve – löydät oman rauhallisen paikkasi.",
+   "d": "Enemmän kuin kylpy – oma rauhan paikka, joka huuhtoo pois arjen stressin ja jättää sinut virkeämmäksi ja energisemmäksi. VESI Jacuzzi -kylpytynnyri poreominaisuuksilla. Huom: perushinta ei sisällä lämmitintä, vaan voit valita sopivan lämmittimen valikoimastamme erikseen.",
    "sku": "MW-JCZ-1-1",
    "ean": "",
    "img": [
@@ -32669,7 +32669,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Et vain kylve – löydät oman rauhallisen paikkasi.",
+   "d": "Enemmän kuin kylpy – oma rauhan paikka, joka huuhtoo pois arjen stressin ja jättää sinut virkeämmäksi ja energisemmäksi. VESI OFURO -kylpytynnyri japanilaisen ofuro-kylvyn hengessä.",
    "sku": "MW-OFR-1-1",
    "ean": "",
    "img": [
@@ -32689,7 +32689,7 @@
     ],
     [
      "Materiaali",
-     "Akrylaatti"
+     "Akrylaatti, Lasikuitu"
     ],
     [
      "Väri",
@@ -32732,7 +32732,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Et vain kylve – löydät oman rauhallisen paikkasi.",
+   "d": "Enemmän kuin kylpy – oma rauhan paikka, joka huuhtoo pois arjen stressin ja jättää sinut virkeämmäksi ja energisemmäksi. Kulmikas VESI RUUT -kylpytynnyri vaaka- tai ulkoiselle lämmittimelle.",
    "sku": "MW-HRZ-2-1",
    "ean": "",
    "img": [
@@ -32780,7 +32780,7 @@
     ],
     [
      "Veden lämmitysaika",
-     "1,5 h"
+     "1,5 h, 2.5 h"
     ]
    ],
    "hidden": false
@@ -32795,7 +32795,7 @@
    "f": true,
    "a": true,
    "i": true,
-   "d": "Et vain kylve – löydät oman rauhallisen paikkasi.",
+   "d": "Enemmän kuin kylpy – oma rauhan paikka, joka huuhtoo pois arjen stressin ja jättää sinut virkeämmäksi ja energisemmäksi. Kulmikas VESI RUUT -kylpytynnyri pystylämmittimelle.",
    "sku": "MW-VERT-2-1",
    "ean": "",
    "img": [
@@ -32843,7 +32843,7 @@
     ],
     [
      "Veden lämmitysaika",
-     "1,5 h"
+     "1,5 h, 2.5 h"
     ]
    ],
    "hidden": false
@@ -32873,7 +32873,7 @@
     ],
     [
      "Tilavuus",
-     "1 L"
+     "1 L, 0,2L"
     ]
    ],
    "hidden": false
@@ -32904,7 +32904,7 @@
     ],
     [
      "Paino / määrä",
-     "0,8 kg"
+     "0,8 kg, 1,3 kg, 3,2 Kg"
     ]
    ],
    "hidden": false
@@ -32935,7 +32935,7 @@
     ],
     [
      "Tilavuus",
-     "1,3 kg"
+     "1,3 kg, 3,2 kg"
     ]
    ],
    "hidden": false
@@ -33016,7 +33016,7 @@
     ],
     [
      "Tilavuus",
-     "1 L"
+     "1 L, 3 L"
     ]
    ],
    "hidden": false
