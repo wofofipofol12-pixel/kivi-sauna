@@ -633,11 +633,16 @@
     params: function () { return state.ui.acc ? { acc: state.ui.acc } : {}; },
     render: function (d) {
       var mb = function (m) { return badge(m === 'live' ? 'Live' : 'Test', m === 'live' ? 'ok' : 'test'); };
-      var rows = d.accounts.map(function (a) {
+      var hop = function (a, i) {
+        var nx = d.accounts[(i + 1) % d.accounts.length];
+        if (!d.rotation.on || !a.limit || d.accounts.length < 2 || nx.id === a.id) return '';
+        return '<tr class="hop"><td colspan="5"><span class="hopi">↓</span>after <b>' + money(a.limit) + '</b> ' + { day: 'a day', week: 'a week', month: 'a month' }[d.rotation.period] + ' payments go to <b>“' + esc(nx.label) + '”</b>' + (a.taken >= a.limit ? ' ' + badge('Switched now', 'warn') : ' <span class="hint">· ' + money(a.taken) + ' taken so far</span>') + '</td></tr>';
+      };
+      var rows = d.accounts.map(function (a, i) {
         return '<tr class="click' + (a.id === d.selected ? ' open' : '') + '" data-acc="' + esc(a.id) + '">' + td('<b>' + esc(a.label) + '</b>' + (a.active ? ' ' + badge('Active at checkout', 'ok') : '') + '<div class="hint">Key ····' + esc(a.last4) + (a.source === 'env' ? ' · set in Netlify' : '') + (a.publishable ? '' : ' · no publishable key') + '</div>') +
           td(mb(a.mode)) + td(num(a.orders30), 1) + td(money(a.revenue30), 1) +
           td('<div class="tools">' + (a.active ? '' : '<button class="btn pri" data-sa="activate" data-id="' + esc(a.id) + '">Use at checkout</button>') + '<button class="btn" data-sa="test" data-id="' + esc(a.id) + '">Test</button>' +
-            (a.source === 'panel' ? '<button class="btn" data-sa="rename" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Rename</button><button class="btn danger" data-sa="remove" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Remove</button>' : '') + '</div>') + '</tr>';
+            (a.source === 'panel' ? '<button class="btn" data-sa="rename" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Rename</button><button class="btn danger" data-sa="remove" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Remove</button>' : '') + '</div>') + '</tr>' + hop(a, i);
       });
       var form = d.can_add ? '<form class="form" id="kf" ' + (d.accounts.length && !state.ui.add ? 'hidden' : '') + '><div><label>Account name</label><input class="in" name="label" maxlength="40" autocomplete="off" placeholder="e.g. Stripe 2 · Company Oy"></div>' +
         '<div><label>Secret key</label><input class="in" name="secret" type="password" autocomplete="off" placeholder="sk_live_… or sk_test_…"></div><div><label>Publishable key</label><input class="in" name="publishable" autocomplete="off" placeholder="pk_live_… or pk_test_…"></div>' +
