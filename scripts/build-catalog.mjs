@@ -18,6 +18,24 @@ const catlink = (c, s) => `tuotteet.html?k=${slug(c)}` + (s ? `&amp;s=${slug(s)}
 
 const catalog = JSON.parse(rd('data/catalog.json'));
 const all = catalog.products;
+
+// Bake prices and stock saved in /admin into the static pages (the site also updates them live via /api/stock).
+const DB = process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL;
+if (DB) {
+  try {
+    const { neon } = await import('@neondatabase/serverless');
+    const rows = await neon(DB).query('SELECT sku, stock, price_cents FROM inventory');
+    const inv = new Map(rows.map(r => [r.sku, r]));
+    let n = 0;
+    for (const p of all) {
+      const r = inv.get(p.sku);
+      if (!r) continue;
+      if (r.price_cents != null) { p.p = r.price_cents / 100; n++; }
+      p.a = r.stock > 0;
+    }
+    console.log(`catalog: applied ${inv.size} stock rows and ${n} admin prices from the database`);
+  } catch (e) { console.log('catalog: database not used (' + e.message + ')'); }
+}
 const prods = all.filter(p => !p.hidden);
 const hidden = all.filter(p => p.hidden);
 
@@ -100,7 +118,7 @@ for (const p of prods) {
 }
 
 // ---------- products.json (storefront catalogue) ----------
-wr('products.json', JSON.stringify(prods.map(p => ({ h: p.h, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, a: !!p.a, i: p.i ? 1 : 0 }))));
+wr('products.json', JSON.stringify(prods.map(p => ({ h: p.h, k: p.sku, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, a: !!p.a, i: p.i ? 1 : 0 }))));
 
 // ---------- Google Merchant feed ----------
 const items = prods.map(p => {
@@ -145,12 +163,19 @@ function refresh(html, pre) {
   });
   return html;
 }
-for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
-  const s = rd(f), t = refresh(s, '');
+const LIVE = '<script src="/sk-live.js" defer></script>';
+function inject(html) {
+  if (!html.includes(LIVE)) html = html.replace('</body>', LIVE + '\n</body>');
+  // fields the live layer fills in on the order form (Netlify Forms only keeps fields that exist in the HTML)
+  if (html.includes('name="tilaus"') && !html.includes('name="vid"')) html = html.replace('<input type="hidden" name="form-name" value="tilaus">', '<input type="hidden" name="form-name" value="tilaus"><input type="hidden" name="vid"><input type="hidden" name="source">');
+  return html;
+}
+for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'admin.html')) {
+  const s = rd(f), t = inject(refresh(s, ''));
   if (t !== s) wr(f, t);
 }
 for (const f of fs.readdirSync(tdir)) {
-  const s = rd('tuote/' + f), t = refresh(s, '../');
+  const s = rd('tuote/' + f), t = inject(refresh(s, '../'));
   if (t !== s) wr('tuote/' + f, t);
 }
 

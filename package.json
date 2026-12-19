@@ -1,0 +1,9 @@
+{
+  "name": "saunakeskus",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node scripts/build-catalog.mjs" },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}
