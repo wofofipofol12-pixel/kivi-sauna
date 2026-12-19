@@ -2,7 +2,7 @@
 // newsletter, basket reminders.
 import crypto from 'node:crypto';
 import { q, ready, json, env, SITE, STORE, PRODUCTS, BY_SKU, inventory, getSale, saleLive, priceOf, getSetting, orderNo, BOT, device, isEmail, imageUrl, esc, CUR } from '../lib/core.mjs';
-import { stripeKeys, stripe, automaticTax } from '../lib/stripe.mjs';
+import { stripeKeys, checkoutAccount, stripe, automaticTax } from '../lib/stripe.mjs';
 import { recordStripeSession } from '../lib/orders.mjs';
 import { sendTemplate, templateOn } from '../lib/notify.mjs';
 import { runJobs, maybeKick } from '../lib/jobs.mjs';
@@ -98,8 +98,8 @@ async function track(req, ctx) {
 async function checkout(req, ctx) {
   if (req.method !== 'POST' || tooBig(req)) return json({ error: 'bad request' }, 400);
   const b = await req.json().catch(() => ({}));
-  const keys = await stripeKeys();
-  if (!keys.secret) return json({ error: 'Verkkomaksu ei ole vielä käytössä.' }, 400);
+  const keys = await checkoutAccount();
+  if (!keys?.secret) return json({ error: 'Verkkomaksu ei ole vielä käytössä.' }, 400);
   const [inv, sale, tax] = await Promise.all([inventory(), getSale(), automaticTax()]);
   const lines = [], meta = [];
   for (const it of (Array.isArray(b.items) ? b.items : []).slice(0, 50)) {

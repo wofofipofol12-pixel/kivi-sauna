@@ -1,7 +1,7 @@
 // Background jobs: basket reminders and email retries. Run by the scheduled function every 15 minutes
 // and kicked by normal site traffic at most every 5 minutes.
 import { q, SITE, getSetting, setSetting } from './core.mjs';
-import { stripe } from './stripe.mjs';
+import { findSession } from './stripe.mjs';
 import { sendTemplate, templateOn } from './notify.mjs';
 
 export async function runJobs() {
@@ -15,7 +15,7 @@ export async function runJobs() {
   for (const r of due) {
     let status = 'skipped';
     try {
-      const s = await stripe(`checkout/sessions/${encodeURIComponent(r.session_id)}`);
+      const { session: s } = await findSession(r.session_id);
       const opt = await q(`SELECT 1 FROM email_optouts WHERE email = lower($1)`, [r.email]);
       const recent = await q(`SELECT 1 FROM reminders WHERE lower(email) = lower($1) AND sent_at > now() - interval '7 days' LIMIT 1`, [r.email]);
       if (s.status === 'complete' || s.payment_status === 'paid') status = 'paid';

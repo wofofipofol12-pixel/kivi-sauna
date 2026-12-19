@@ -1,7 +1,7 @@
 // /api/admin — every admin page reads from here (GET ?view=) and every change goes through here (POST {action}).
 import crypto from 'node:crypto';
 import { q, ready, json, env, dbUrl, STORE, SITE, TZ, CUR, PRODUCTS, BY_SKU, DEPTS, inventory, getSetting, setSetting, encrypt, decrypt, getSale, saleLive, salePct, applyPct, priceOf, orderNo, isEmail } from '../lib/core.mjs';
-import { stripe, stripeKeys, modeOf, automaticTax } from '../lib/stripe.mjs';
+import { stripe, stripeKeys, accounts, saveAccount, removeAccount, modeOf, automaticTax, rotation, takenThisPeriod, checkoutAccount, PERIODS } from '../lib/stripe.mjs';
 import { notifyConfig, KINDS, KIND_LABEL, renderEmail, sampleData, sendEmail, sendTemplate, telegram } from '../lib/notify.mjs';
 import { orderAlert } from '../lib/orders.mjs';
 
@@ -179,14 +179,16 @@ const VIEWS = {
   async carts() {
     const carts = await q(`SELECT * FROM carts WHERE ordered_at IS NULL AND value_cents > 0 AND updated_at < now() - interval '1 hour' AND updated_at > now() - interval '30 days' ORDER BY updated_at DESC LIMIT 300`);
     let stripeRows = null, stripeError = null;
-    const keys = await stripeKeys();
-    if (keys.secret) {
+    const accs = await accounts();
+    for (const a of accs) {
       try {
-        const s = await stripe('checkout/sessions', { params: { status: 'expired', limit: 50 }, key: keys.secret });
-        stripeRows = s.data.map(x => ({ id: x.id, created: x.created * 1000, email: x.customer_details?.email || x.customer_email || null, name: x.customer_details?.name || null,
-          skus: x.metadata?.skus || '', amount: x.amount_total, currency: x.currency, livemode: x.livemode }));
-      } catch (e) { stripeError = e.message; }
+        const s = await stripe('checkout/sessions', { params: { status: 'expired', limit: 50 }, key: a.secret });
+        stripeRows = (stripeRows || []).concat(s.data.map(x => ({ id: x.id, created: x.created * 1000, email: x.customer_details?.email || x.customer_email || null, name: x.customer_details?.name || null,
+          skus: x.metadata?.skus || '', amount: x.amount_total, currency: x.currency, livemode: x.livemode, account: a.label })));
+      } catch (e) { stripeError = (stripeError ? stripeError + ' · ' : '') + a.label + ': ' + e.message; }
     }
+    if (stripeRows) stripeRows.sort((a, b) => b.created - a.created);
+    const keys = { secret: accs.length ? 1 : null };
     return { carts, reached: carts.filter(c => c.checkout_at).length, value: carts.reduce((a, c) => a + n(c.value_cents), 0), stripe: stripeRows, stripe_error: stripeError, stripe_connected: !!keys.secret };
   },
 
@@ -296,20 +298,27 @@ const VIEWS = {
       ads_id: STORE.google_ads_id || '', sale: saleInfo(await getSale()) };
   },
 
-  async stripe() {
-    const keys = await stripeKeys();
+  async stripe(range, url) {
+    const accs = await accounts();
     const tax = await automaticTax();
-    const base = { connected: !!keys.secret, mode: modeOf(keys.secret), last4: last4(keys.secret), source: keys.source, publishable: !!keys.publishable,
-      publishable_mode: keys.publishable ? (keys.publishable.startsWith('pk_live') ? 'live' : 'test') : null, env_key: !!env('STRIPE_SECRET_KEY'),
+    const used = await q(`SELECT stripe_account_id AS id, count(*)::int AS n, coalesce(sum(total_cents), 0)::float8 AS cents FROM orders WHERE stripe_account_id IS NOT NULL AND ${REAL} AND created_at > now() - interval '30 days' GROUP BY 1`);
+    const U = new Map(used.map(r => [r.id, r]));
+    const rot = await rotation(), taken = await takenThisPeriod(rot.period), now = await checkoutAccount();
+    const list = accs.map(a => ({ id: a.id, label: a.label, source: a.source, active: a.active, mode: modeOf(a.secret), last4: last4(a.secret), publishable: !!a.publishable,
+      publishable_mode: a.publishable ? (a.publishable.startsWith('pk_live') ? 'live' : 'test') : null, orders30: U.get(a.id)?.n || 0, revenue30: U.get(a.id)?.cents || 0, limit: rot.limits[a.id] || 0, taken: taken.get(a.id) || 0 }));
+    const sel = accs.find(a => a.id === url?.searchParams.get('acc')) || accs.find(a => a.active);
+    const base = { accounts: list, rotation: { on: rot.on, period: rot.period }, taking: now ? { id: now.id, label: now.label, rotated: now.rotated } : null, max: 3, can_add: accs.filter(a => a.source === 'panel').length < 3, selected: sel?.id || null, connected: !!sel,
+      mode: sel ? modeOf(sel.secret) : null, last4: sel ? last4(sel.secret) : null, source: sel?.source || null, env_key: !!env('STRIPE_SECRET_KEY'),
       webhook_url: `${SITE}/api/stripe-webhook`, tax, domain: new URL(SITE).hostname };
-    if (!keys.secret) return base;
+    if (!sel) return base;
+    const key = sel.secret;
     const safe = async p => { try { return await p; } catch (e) { return { error: e.message }; } };
     const [account, balance, payouts, charges, domains] = await Promise.all([
-      safe(stripe('account', { key: keys.secret })), safe(stripe('balance', { key: keys.secret })), safe(stripe('payouts', { params: { limit: 10 }, key: keys.secret })),
-      safe(stripe('charges', { params: { limit: 12 }, key: keys.secret })), safe(stripe('payment_method_domains', { params: { domain_name: base.domain, limit: 5 }, key: keys.secret }))]);
+      safe(stripe('account', { key })), safe(stripe('balance', { key })), safe(stripe('payouts', { params: { limit: 10 }, key })),
+      safe(stripe('charges', { params: { limit: 12 }, key })), safe(stripe('payment_method_domains', { params: { domain_name: base.domain, limit: 5 }, key }))]);
     const req = account.requirements || {};
     return { ...base,
-      account: account.error ? { error: account.error } : { id: account.id, charges_enabled: account.charges_enabled, payouts_enabled: account.payouts_enabled, country: account.country,
+      account: account.error ? { error: account.error } : { id: account.id, name: account.settings?.dashboard?.display_name || account.business_profile?.name || null, charges_enabled: account.charges_enabled, payouts_enabled: account.payouts_enabled, country: account.country,
         currency: account.default_currency, due: [...(req.currently_due || []), ...(req.past_due || [])], disabled_reason: req.disabled_reason || null },
       balance: balance.error ? { error: balance.error } : { available: balance.available || [], pending: balance.pending || [] },
       payouts: payouts.error ? { error: payouts.error } : payouts.data.map(p => ({ id: p.id, amount: p.amount, currency: p.currency, status: p.status, arrival: p.arrival_date * 1000 })),
@@ -497,25 +506,56 @@ const ACTIONS = {
     return { ok: true };
   },
 
-  async stripe_save({ secret, publishable }) {
+  async stripe_save({ id, label, secret, publishable }) {
     secret = String(secret || '').trim(); publishable = String(publishable || '').trim();
     if (!/^(sk|rk)_(test|live)_\w+$/.test(secret)) throw Object.assign(new Error('The secret key starts with sk_live_ or sk_test_.'), { status: 400 });
     if (publishable && !/^pk_(test|live)_\w+$/.test(publishable)) throw Object.assign(new Error('The publishable key starts with pk_live_ or pk_test_.'), { status: 400 });
     if (publishable && modeOf(secret) !== (publishable.startsWith('pk_live') ? 'live' : 'test')) throw Object.assign(new Error('Both keys must be from the same mode (live or test).'), { status: 400 });
+    if ((await accounts()).some(a => a.secret === secret && a.id !== id)) throw Object.assign(new Error('This key is already saved.'), { status: 400 });
     await stripe('checkout/sessions', { params: { limit: 1 }, key: secret });
-    await setSetting('stripe', { secret: encrypt(secret), publishable, saved_at: new Date().toISOString() });
-    return { ok: true, mode: modeOf(secret) };
+    const rec = await saveAccount({ id: id || null, label, secret, publishable });
+    return { ok: true, id: rec.id, mode: modeOf(secret) };
   },
-  async stripe_test() {
-    const k = await stripeKeys();
-    if (!k.secret) throw Object.assign(new Error('Stripe is not connected.'), { status: 400 });
+  async stripe_rename({ id, label }) {
+    const saved = (await getSetting('stripe_accounts')) || [];
+    const a = saved.find(x => x.id === id);
+    label = String(label || '').trim().slice(0, 40);
+    if (!a || !label) throw Object.assign(new Error('Enter a name.'), { status: 400 });
+    a.label = label; await setSetting('stripe_accounts', saved);
+    return { ok: true };
+  },
+  async stripe_activate({ id }) {
+    if (!(await accounts()).some(a => a.id === id)) throw Object.assign(new Error('Account not found.'), { status: 404 });
+    await setSetting('stripe_active', { id });
+    return { ok: true };
+  },
+  async stripe_test({ id }) {
+    const k = (await accounts()).find(a => id ? a.id === id : a.active);
+    if (!k) throw Object.assign(new Error('Stripe is not connected.'), { status: 400 });
     await stripe('checkout/sessions', { params: { limit: 1 }, key: k.secret });
     return { ok: true, mode: modeOf(k.secret) };
   },
-  async stripe_remove() { await setSetting('stripe', null); return { ok: true }; },
+  async stripe_remove({ id }) {
+    if (!id || id === 'env') throw Object.assign(new Error('This key is set in Netlify. Remove STRIPE_SECRET_KEY there.'), { status: 400 });
+    await removeAccount(id); return { ok: true };
+  },
+  async stripe_rotation_save({ on, period, limits }) {
+    if (!PERIODS[period]) throw Object.assign(new Error('Choose day, week or month.'), { status: 400 });
+    const ids = new Set((await accounts()).map(a => a.id)), clean = {};
+    for (const [id, eur] of Object.entries(limits || {})) {
+      if (!ids.has(id) || eur === '' || eur === null) continue;
+      const c = Math.round(Number(String(eur).replace(',', '.')) * 100);
+      if (!Number.isFinite(c) || c < 0 || c > 1e10) throw Object.assign(new Error('Enter amounts in euros, for example 2000.'), { status: 400 });
+      if (c > 0) clean[id] = c;
+    }
+    if (on && !Object.keys(clean).length) throw Object.assign(new Error('Enter an amount for at least one account.'), { status: 400 });
+    await setSetting('stripe_rotation', { on: !!on, period, limits: clean });
+    return { ok: true };
+  },
   async stripe_tax({ on }) { await setSetting('stripe_tax', { on: !!on }); return { ok: true }; },
-  async stripe_domain_register() {
-    const r = await stripe('payment_method_domains', { method: 'POST', params: { domain_name: new URL(SITE).hostname } });
+  async stripe_domain_register({ id }) {
+    const k = (await accounts()).find(a => id ? a.id === id : a.active);
+    const r = await stripe('payment_method_domains', { method: 'POST', params: { domain_name: new URL(SITE).hostname }, key: k?.secret });
     return { ok: true, id: r.id };
   },
 

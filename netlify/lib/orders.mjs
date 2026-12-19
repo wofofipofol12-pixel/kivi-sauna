@@ -1,13 +1,13 @@
 // Recording orders (Stripe checkout or the order form) and everything that follows a new order.
 import { q, BY_SKU, SITE, getSetting, getSale, saleLive, orderNo, money, taxIncluded, CUR } from './core.mjs';
-import { stripe } from './stripe.mjs';
+import { findSession } from './stripe.mjs';
 import { sendTemplate, telegram } from './notify.mjs';
 
 export async function recordOrder(o) {
-  const rows = await q(`INSERT INTO orders (session_id, status, email, name, phone, shipping, items, subtotal_cents, tax_cents, total_cents, currency, payment_intent, livemode, source, shipping_cents, gift, paid)
-    VALUES ($1, 'paid', $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12, $13, $14, $15::jsonb, $16) ON CONFLICT (session_id) DO NOTHING RETURNING *`,
+  const rows = await q(`INSERT INTO orders (session_id, status, email, name, phone, shipping, items, subtotal_cents, tax_cents, total_cents, currency, payment_intent, livemode, source, shipping_cents, gift, paid, stripe_account, stripe_account_id)
+    VALUES ($1, 'paid', $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12, $13, $14, $15::jsonb, $16, $17, $18) ON CONFLICT (session_id) DO NOTHING RETURNING *`,
     [o.session_id, o.email, o.name, o.phone, JSON.stringify(o.shipping || null), JSON.stringify(o.items), o.subtotal_cents, o.tax_cents, o.total_cents, o.currency || CUR,
-     o.payment_intent || null, o.livemode !== false, o.source || null, o.shipping_cents || 0, JSON.stringify(o.gift || null), o.paid !== false]);
+     o.payment_intent || null, o.livemode !== false, o.source || null, o.shipping_cents || 0, JSON.stringify(o.gift || null), o.paid !== false, o.stripe_account || null, o.stripe_account_id || null]);
   if (!rows.length) return { created: false, order: (await q(`SELECT * FROM orders WHERE session_id = $1`, [o.session_id]))[0] };
   const order = rows[0];
   await afterOrder(order, o.vid);
@@ -52,7 +52,7 @@ export function orderAlert(o) {
 
 // ---------- Stripe Checkout session -> order ----------
 export async function recordStripeSession(id) {
-  const s = await stripe(`checkout/sessions/${encodeURIComponent(id)}`, { params: { 'expand[0]': 'line_items.data.price.product' } });
+  const { session: s, account } = await findSession(id, { 'expand[0]': 'line_items.data.price.product' });
   if (s.payment_status !== 'paid' && s.payment_status !== 'no_payment_required') return { created: false, pending: true, session: s };
   const cd = s.customer_details || {};
   const ship = s.shipping_details || s.collected_information?.shipping_details || (cd.address ? { name: cd.name, address: cd.address } : null);
@@ -64,7 +64,7 @@ export async function recordStripeSession(id) {
   return recordOrder({ session_id: s.id, email: cd.email || s.customer_email, name: cd.name || ship?.name, phone: cd.phone, shipping: ship, items,
     subtotal_cents: s.amount_subtotal - (shipLine?.amount_total || 0), tax_cents: tax, total_cents: s.amount_total, currency: (s.currency || CUR).toUpperCase(),
     payment_intent: typeof s.payment_intent === 'string' ? s.payment_intent : s.payment_intent?.id, livemode: !!s.livemode, source: md.source || null,
-    shipping_cents: shipLine?.amount_total || s.shipping_cost?.amount_total || 0, gift: md.gift_msg || md.gift_from ? { msg: md.gift_msg || '', from: md.gift_from || '' } : null, vid: md.vid });
+    shipping_cents: shipLine?.amount_total || s.shipping_cost?.amount_total || 0, gift: md.gift_msg || md.gift_from ? { msg: md.gift_msg || '', from: md.gift_from || '' } : null, vid: md.vid, stripe_account: account.label, stripe_account_id: account.id });
 }
 
 // ---------- Netlify order form ("tilaus") -> order ----------
