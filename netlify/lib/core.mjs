@@ -21,21 +21,15 @@ export const imageUrl = p => p.img[0] ? `${SITE}/${p.img[0]}` : '';
 
 // ---------- database ----------
 let _sql;
-export const dbUrl = () => env('DATABASE_URL') || env('NETLIFY_DATABASE_URL') || env('NETLIFY_DB_URL');
+// Netlify Database sets NETLIFY_DB_URL (and gives each deploy preview its own branch); DATABASE_URL overrides it.
+export const dbUrl = () => env('DATABASE_URL') || env('NETLIFY_DB_URL') || env('NETLIFY_DATABASE_URL');
 export async function q(text, params = []) {
   if (!_sql) {
     const url = dbUrl();
     if (!url) throw httpError(503, 'Database is not connected (DATABASE_URL missing).');
-    if (env('PG_LOCAL')) {
-      const mod = 'pg'; // local testing only; not bundled
-      const { default: pg } = await import(mod);
-      const pool = new pg.Pool({ connectionString: url });
-      _sql = async (t, p) => (await pool.query(t, p)).rows;
-    } else {
-      const { neon } = await import('@neondatabase/serverless');
-      const sql = neon(url);
-      _sql = (t, p) => sql.query(t, p);
-    }
+    const { getDatabase } = await import('@netlify/database');
+    const db = env('DATABASE_URL') || env('PG_LOCAL') ? getDatabase({ connectionString: url }) : getDatabase();
+    _sql = async (t, p) => (await db.pool.query(t, p)).rows;
   }
   return _sql(text, params);
 }

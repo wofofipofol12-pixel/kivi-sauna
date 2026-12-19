@@ -20,11 +20,13 @@ const catalog = JSON.parse(rd('data/catalog.json'));
 const all = catalog.products;
 
 // Bake prices and stock saved in /admin into the static pages (the site also updates them live via /api/stock).
-const DB = process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL || process.env.NETLIFY_DB_URL;
+const DB = process.env.DATABASE_URL || process.env.NETLIFY_DB_URL || process.env.NETLIFY_DATABASE_URL;
 if (DB) {
   try {
-    const { neon } = await import('@neondatabase/serverless');
-    const rows = await neon(DB).query('SELECT sku, stock, price_cents FROM inventory');
+    const { getDatabase } = await import('@netlify/database');
+    const db = getDatabase({ connectionString: DB });
+    const rows = (await db.pool.query('SELECT sku, stock, price_cents FROM inventory')).rows;
+    await db.pool.end();
     const inv = new Map(rows.map(r => [r.sku, r]));
     let n = 0;
     for (const p of all) {

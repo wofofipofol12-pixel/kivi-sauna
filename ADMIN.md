@@ -3,7 +3,7 @@
 Netlify site + Netlify Functions + Neon Postgres. Stripe, Resend and Telegram are connected from inside the panel.
 
 ## Setup (once, in Netlify)
-1. **Database**: Netlify › Extensions › Neon (Netlify DB) › create a database for this site. It sets `NETLIFY_DATABASE_URL` (or set `DATABASE_URL` yourself). Tables create themselves.
+1. **Database**: Netlify › Manage › Database › Create a database (Netlify Database). It provides `NETLIFY_DB_URL` through `@netlify/database`, with its own branch per deploy preview. `DATABASE_URL` overrides it. Tables create themselves.
 2. **Password**: Site configuration › Environment variables › `ADMIN_PASSWORD` (at least 8 characters). It also encrypts the keys saved in the panel, so changing it means re-entering those keys.
 3. Optional env vars: `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY` (win over keys saved in the panel), `STRIPE_AUTOMATIC_TAX=true`, `SITE_URL`.
 4. In Stripe › Webhooks add `https://saunakeskus.com/api/stripe-webhook` with `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
