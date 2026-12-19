@@ -1,0 +1,163 @@
+// Regenerates every product-driven file from data/catalog.json.
+// Runs on Netlify before each deploy (see netlify.toml), so edits made in /admin go live automatically.
+// Outputs: tuote/<handle>.html, products.json, feed.xml, sitemap.xml, product cards + category counts in static pages,
+// and redirects for hidden products. Header/footer come from tuotteet.html so the storefront design stays in one place.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const SITE = 'https://saunakeskus.com';
+const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const wr = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
+
+const E = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+const X = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const slug = s => s.toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/å/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const fmt = p => Number(p).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ' ').replace('.', ',').replace(/ /g, '\u00a0') + '\u00a0€';
+const catlink = (c, s) => `tuotteet.html?k=${slug(c)}` + (s ? `&amp;s=${slug(s)}` : '');
+
+const catalog = JSON.parse(rd('data/catalog.json'));
+const all = catalog.products;
+const prods = all.filter(p => !p.hidden);
+const hidden = all.filter(p => p.hidden);
+
+// ---------- template pieces from tuotteet.html ----------
+const base = rd('tuotteet.html');
+const HEAD = base.slice(0, base.indexOf('</head>'));
+const HEADER = base.slice(base.indexOf('<div class="topbar">'), base.indexOf('</aside></div>') + '</aside></div>'.length) + '\n';
+const FOOT = base.slice(base.indexOf('<footer class="foot">'), base.indexOf('</footer>') + '</footer>'.length) + '\n<script src="site.js"></script>\n';
+const ORDER = JSON.parse(base.match(/window\.ORDER=(\[.*?\]);/)[1]);
+
+const depth1 = s => s.replace(/(href|src|action|data-src)="(?!https?:|mailto:|#|\/|data:|\.\.\/)([^"]*)"/g, '$1="../$2"');
+
+function card(p, cls = 'pcard', pre = '') {
+  let tag = p.a ? '' : '<span class="tag no">Tilapäisesti loppu</span>';
+  if (p.i) tag += '<span class="tag ins">Sis. asennus · 10 v takuu</span>';
+  const from = p.f ? '<small>alkaen </small>' : '';
+  const im = p.img[0] || 'favicon.svg';
+  return `<a class="${cls}" href="${pre}tuote/${p.h}.html"><div class="ph"><img loading="lazy" src="${pre}${im}" alt="${E(p.n)}" width="400" height="400">${tag}</div><p class="pb">${E(p.b)}</p><h3>${E(p.n)}</h3><p class="pp">${from}${fmt(p.p)}</p></a>`;
+}
+
+const ICON_TOOL = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
+const ICON_SHIELD = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.6 3.4 8.4 8 9 4.6-.6 8-4.4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>';
+const SERVICE = `<div class="svc"><div class="sv"><span class="si">${ICON_TOOL}</span><div><b>Asennus sisältyy hintaan</b><p>Ammattitaitoinen asentajamme tulee paikan päälle ja asentaa kaiken valmiiksi käyttöön. Sähkötyöt tekee valtuutettu sähköasentaja.</p></div></div>
+<div class="sv"><span class="si">${ICON_SHIELD}</span><div><b>10 vuoden takuu</b><p>Saunakeskuksen oma 10 vuoden takuu rakenteille ja laitteille. <a href="takuu.html">Lue takuuehdot</a></p></div></div></div>`;
+
+function page(title, descr, body, active, extraHead) {
+  let head = HEAD.replace(/<title>.*?<\/title>/, `<title>${E(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${E(descr)}">`)
+    .replace(/<link rel="canonical"[^>]*>\n?/, '').replace(/<script type="application\/ld\+json">.*?<\/script>\n?/s, '');
+  let header = HEADER.replace(/ class="on"/g, '');
+  if (active) header = header.replace(`<a href="${catlink(active)}">`, `<a href="${catlink(active)}" class="on">`);
+  const out = `${head}${extraHead}</head>\n<body data-root="">\n${header}${body}${FOOT}</body></html>\n`;
+  return depth1(out).replace('<body data-root="">', '<body data-root="../">');
+}
+
+// ---------- product pages ----------
+const tdir = path.join(ROOT, 'tuote');
+fs.mkdirSync(tdir, { recursive: true });
+for (const f of fs.readdirSync(tdir)) fs.unlinkSync(path.join(tdir, f));
+
+for (const p of prods) {
+  const url = `${SITE}/tuote/${p.h}.html`;
+  const imgs = p.img.length ? p.img : ['favicon.svg'];
+  const thumbs = imgs.length > 1 ? imgs.map((im, k) => `<button class="th${k === 0 ? ' on' : ''}" data-src="${im}" aria-label="Kuva ${k + 1}"><img src="${im}" alt="" loading="lazy" width="84" height="84"></button>`).join('') : '';
+  const spec = (p.b ? `<tr><th>Merkki</th><td>${E(p.b)}</td></tr>` : '') + p.spec.map(([k, v]) => `<tr><th>${E(k)}</th><td>${E(v)}</td></tr>`).join('') +
+    `<tr><th>Tuotekoodi</th><td>${E(p.sku)}</td></tr>` + (p.ean ? `<tr><th>EAN</th><td>${E(p.ean)}</td></tr>` : '');
+  const avail = p.a ? '<span class="av ok">● Varastossa – lähetetään 1–2 arkipäivässä</span>' : '<span class="av no">● Tilapäisesti loppu – voit silti tilata, ilmoitamme toimitusajan</span>';
+  const pre = p.f ? '<span class="from">alkaen</span> ' : '';
+  const note = p.f ? '<p class="pnote">Hinta on edullisimman mallin hinta. Lopullinen hinta riippuu valitusta koosta, tehosta tai varustelusta – vahvistamme sen ennen maksua.</p>' : '';
+  let rel = prods.filter(x => x.c === p.c && x.s === p.s && x.h !== p.h).slice(0, 4);
+  if (rel.length < 4) rel = rel.concat(prods.filter(x => x.c === p.c && x.h !== p.h && !rel.includes(x)).slice(0, 4 - rel.length));
+  const ld = { '@context': 'https://schema.org/', '@type': 'Product', name: p.n, description: p.d, image: imgs.map(im => `${SITE}/${im}`), sku: p.sku,
+    brand: { '@type': 'Brand', name: p.b || 'Saunakeskus' },
+    offers: { '@type': 'Offer', url, priceCurrency: 'EUR', price: Number(p.p).toFixed(2), availability: p.a ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'EUR' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'FI' } },
+      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'FI', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 14 } } };
+  if (p.ean) ld.gtin13 = p.ean;
+  const sub = p.s ? ` / <a href="${catlink(p.c, p.s)}">${E(p.s)}</a>` : '';
+  const body = `<main class="in pd">
+ <nav class="crumbs"><a href="index.html">Etusivu</a> / <a href="${catlink(p.c)}">${E(p.c)}</a>${sub}</nav>
+ <div class="pd2">
+  <div class="gal"><div class="main"><img id="pimg" src="${imgs[0]}" alt="${E(p.n)}" width="1000" height="1000"></div><div class="thumbs">${thumbs}</div></div>
+  <div class="info">
+   <p class="bn">${E(p.b)}</p><h1>${E(p.n)}</h1>
+   <p class="price">${pre}${fmt(p.p)}</p><p class="vat">sis. ALV 25,5 % · Toimitus Manner-Suomeen 0,00 €</p>${note}
+   <p class="lead">${E(p.d)}</p>${avail}
+   <div class="buyrow"><div class="qty"><button type="button" data-d="-1" aria-label="Vähemmän">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Määrä"><button type="button" data-d="1" aria-label="Enemmän">+</button></div>
+   <button class="btn pri" id="buy" data-h="${E(p.h)}" data-n="${E(p.n)}" data-p="${Number(p.p).toFixed(2)}" data-f="${p.f ? 1 : 0}" data-s="${E(p.sku)}">Lisää ostoskoriin</button></div>
+   <a class="ask" href="ota-yhteytta.html?tuote=${E(p.sku)}">Kysy tuotteesta →</a>${p.i ? SERVICE : ''}
+   <ul class="perks"><li>Käsittely 1–2 arkipäivää, kuljetus 2–5 arkipäivää</li><li>Toimitus Manner-Suomeen 0,00 €</li><li>14 vuorokauden palautusoikeus</li></ul>
+  </div>
+ </div>
+ <div class="pdsec"><div><h2>Tekniset tiedot</h2><table class="spec">${spec}</table></div><div></div></div>
+ <div style="margin-top:70px"><div class="shead"><h2>Samankaltaisia tuotteita</h2><a href="${catlink(p.c, p.s)}">Näytä kaikki</a></div><div class="prow">${rel.map(x => card(x)).join('')}</div></div>
+</main>
+`;
+  const extra = `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
+  wr(`tuote/${p.h}.html`, page(`${p.n} · Saunakeskus`, p.d, body, p.c, extra));
+}
+
+// ---------- products.json (storefront catalogue) ----------
+wr('products.json', JSON.stringify(prods.map(p => ({ h: p.h, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, a: !!p.a, i: p.i ? 1 : 0 }))));
+
+// ---------- Google Merchant feed ----------
+const items = prods.map(p => {
+  const imgs = p.img.length ? p.img : [];
+  const g = [`<g:id>${X(p.gid || (p.sku || p.h).slice(0, 50))}</g:id>`, `<title>${X(p.n.slice(0, 150))}</title>`, `<description>${X(p.d)}</description>`,
+    `<link>${SITE}/tuote/${p.h}.html</link>`, imgs[0] ? `<g:image_link>${SITE}/${imgs[0]}</g:image_link>` : '',
+    ...imgs.slice(1).map(im => `<g:additional_image_link>${SITE}/${im}</g:additional_image_link>`),
+    `<g:availability>${p.a ? 'in_stock' : 'out_of_stock'}</g:availability>`, `<g:price>${Number(p.p).toFixed(2)} EUR</g:price>`,
+    '<g:condition>new</g:condition>', `<g:brand>${X(p.b || 'Saunakeskus')}</g:brand>`,
+    `<g:product_type>${X(p.c + (p.s ? ' > ' + p.s : ''))}</g:product_type>`,
+    '<g:shipping><g:country>FI</g:country><g:price>0.00 EUR</g:price></g:shipping>',
+    p.ean ? `<g:gtin>${X(p.ean)}</g:gtin>` : `<g:mpn>${X(p.sku)}</g:mpn>`];
+  return '<item>' + g.join('') + '</item>';
+});
+wr('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Saunakeskus</title><link>${SITE}</link><description>Saunakeskus – tuotesyöte</description>\n${items.join('\n')}\n</channel></rss>\n`);
+
+// ---------- sitemap ----------
+const pages = ['', 'tuotteet.html', 'meista.html', 'ota-yhteytta.html', 'toimitus-ja-palautusehdot.html', 'maksutavat.html', 'tietosuojaseloste.html', 'kayttoehdot.html', 'takuu.html'];
+const urls = pages.map(x => `${SITE}/${x}`).concat(prods.map(p => `${SITE}/tuote/${p.h}.html`));
+wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(u => `<url><loc>${u}</loc></url>`).join('') + '</urlset>\n');
+
+// ---------- static pages: refresh product cards and category counts ----------
+const byH = new Map(prods.map(p => [p.h, p]));
+const count = (c, s) => prods.filter(p => p.c === c && (!s || p.s === s)).length;
+const cats = {};
+for (const c of ORDER) { cats[slug(c)] = c; }
+const subOf = {};
+for (const p of prods) if (p.s) subOf[slug(p.c) + '|' + slug(p.s)] = p.s;
+function refresh(html, pre) {
+  html = html.replace(/<a class="(pcard[^"]*)" href="((?:\.\.\/)?)tuote\/([^"]+)\.html">.*?<\/a>(?=<a class="pcard|<\/div>)/gs, (m, cls, pr, h) => {
+    const p = byH.get(h);
+    return p ? card(p, cls, pr) : '';
+  });
+  html = html.replace(/href="((?:\.\.\/)?)tuotteet\.html\?k=([a-z0-9-]+)(?:&amp;s=([a-z0-9-]+))?">(.*?)<\/a> <small>\d+<\/small>/g, (m, pr, k, s, inner) => {
+    const c = cats[k]; if (!c) return m;
+    const sub = s ? subOf[k + '|' + s] : '';
+    if (s && !sub) return m;
+    return `href="${pr}tuotteet.html?k=${k}${s ? '&amp;s=' + s : ''}">${inner}</a> <small>${count(c, sub)}</small>`;
+  });
+  html = html.replace(/window\.CATS=(\{.*?\});/s, (m, j) => {
+    try { const o = JSON.parse(j); for (const c of Object.keys(o)) o[c].n = count(c); return `window.CATS=${JSON.stringify(o)};`; } catch { return m; }
+  });
+  return html;
+}
+for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
+  const s = rd(f), t = refresh(s, '');
+  if (t !== s) wr(f, t);
+}
+for (const f of fs.readdirSync(tdir)) {
+  const s = rd('tuote/' + f), t = refresh(s, '../');
+  if (t !== s) wr('tuote/' + f, t);
+}
+
+// ---------- hidden products: send old links to the catalogue ----------
+if (hidden.length) {
+  const red = rd('_redirects');
+  const add = hidden.map(p => `/tuote/${p.h}.html  /tuotteet.html  302`).join('\n');
+  wr('_redirects', add + '\n' + red);
+}
+console.log(`catalog: ${prods.length} products published, ${hidden.length} hidden, ${prods.filter(p => !p.a).length} out of stock`);
