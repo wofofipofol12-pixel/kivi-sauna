@@ -138,7 +138,8 @@ async function checkout(req, ctx) {
   if (tax.on) params['automatic_tax[enabled]'] = 'true';
   const hosted = () => stripe('checkout/sessions', { method: 'POST', key: keys.secret, params: { ...params, success_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${SITE}/ostoskori.html`,
     'shipping_address_collection[allowed_countries][0]': STORE.shipping_country || 'FI', 'phone_number_collection[enabled]': 'true', billing_address_collection: 'auto' } });
-  let s = null, clientSecret = null;
+  let s = null, clientSecret = null, why = null;
+  if (b.mode === 'elements' && !embedded) why = !keys.publishable ? `no publishable key on ${keys.label}` : 'address or email missing';
   if (embedded) {
     // Payment form on our own page: only payment methods used in Finland, address already known.
     const ep = { ...params, ui_mode: 'elements', return_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`,
@@ -147,13 +148,14 @@ async function checkout(req, ctx) {
       'payment_intent_data[shipping][address][city]': ship.city, 'payment_intent_data[shipping][address][country]': 'FI' };
     let methods = await payMethods(keys.id);
     for (let attempt = 0; attempt < 6 && !s; attempt++) {
-      const mp = { ...ep }; methods.forEach((m, i) => { mp[`payment_method_types[${i}]`] = m; });
+      const mp = { ...ep }; methods.forEach((m, i) => { mp[`allowed_payment_method_types[${i}]`] = m; });
       try { s = await stripe('checkout/sessions', { method: 'POST', params: mp, key: keys.secret, version: API_LATEST }); }
       catch (e) {
         const msg = `${e.stripeError?.message || e.message} ${e.stripeError?.param || ''}`;
         const bad = methods.find(m => m !== 'card' && msg.includes(m));
         if (bad) { methods = methods.filter(m => m !== bad); unsupportedPM.add(`${keys.id}:${bad}`); continue; }
         console.error('embedded checkout failed, using hosted', msg);
+        why = msg.slice(0, 300);
         break;
       }
     }
@@ -168,7 +170,7 @@ async function checkout(req, ctx) {
   }
   if (b.vid) await q(`UPDATE carts SET checkout_at = now() WHERE vid = $1`, [String(b.vid)]);
   await checkoutAlert(String(b.vid || s.id), lines.map(l => ({ name: l.p.name, qty: l.qty })), total, device(req.headers.get('user-agent') || ''), ctx?.geo?.country?.code, `Stripe · ${keys.label}`, email);
-  return json(clientSecret ? { clientSecret, pk: keys.publishable, session: s.id, total } : { url: s.url });
+  return json(clientSecret ? { clientSecret, pk: keys.publishable, session: s.id, total } : { url: s.url, ...(why ? { fallback: why } : {}) });
 }
 
 // one alert per visitor per day when they reach checkout

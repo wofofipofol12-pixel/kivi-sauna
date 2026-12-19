@@ -54,7 +54,7 @@ function form(obj, prefix = '', out = []) {
   }
   return out.join('&');
 }
-export const API_LATEST = '2026-12-16.endive';
+export const API_LATEST = '2026-09-30.endive';
 export async function stripe(path, { method = 'GET', params, key, version } = {}) {
   const secret = key || (await stripeKeys()).secret;
   if (!secret) throw httpError(400, 'Stripe is not connected.');
