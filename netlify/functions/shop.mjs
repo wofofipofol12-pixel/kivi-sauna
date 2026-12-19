@@ -60,7 +60,7 @@ async function stock() {
   const live = saleLive(sale);
   return json({ stock: stockMap, prices, low: low == null ? 5 : Number(low), auto_restock: !!(restock && restock.on),
     sale: live ? { name: sale.name, pct: sale.pct, cats: sale.cats || {}, strike: !!sale.strike, start: sale.start, end: sale.end } : null,
-    pay: !!keys.secret, remind, ads: STORE.google_ads_id || '' }, 200,
+    pay: !!keys.secret, remind, ads: STORE.google_ads_id ? STORE.google_ads_id + (STORE.google_ads_label ? '/' + STORE.google_ads_label : '') : '', ads_id: STORE.google_ads_id || '' }, 200,
     { 'cache-control': 'public, max-age=0, must-revalidate', 'netlify-cdn-cache-control': 'public, s-maxage=20, stale-while-revalidate=40' });
 }
 
