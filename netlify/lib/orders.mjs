@@ -1,7 +1,7 @@
 // Recording orders (Stripe checkout or the order form) and everything that follows a new order.
 import { q, BY_SKU, SITE, getSetting, getSale, saleLive, orderNo, money, taxIncluded, CUR } from './core.mjs';
 import { findSession } from './stripe.mjs';
-import { sendTemplate, telegram } from './notify.mjs';
+import { sendTemplate, telegram, tgEsc, adminLink } from './notify.mjs';
 
 export async function recordOrder(o) {
   const rows = await q(`INSERT INTO orders (session_id, status, email, name, phone, shipping, items, subtotal_cents, tax_cents, total_cents, currency, payment_intent, livemode, source, shipping_cents, gift, paid, stripe_account, stripe_account_id)
@@ -17,6 +17,7 @@ export async function recordOrder(o) {
 async function afterOrder(order, vid) {
   // stock
   const restock = (await getSetting('auto_restock')) || {};
+  const low = (await getSetting('low_stock')) ?? 5;
   const sale = await getSale();
   const lowAlerts = [];
   for (const it of order.items || []) {
@@ -26,27 +27,33 @@ async function afterOrder(order, vid) {
       if (restock.on && saleLive(sale)) {
         const qty = Math.min(1000, Math.max(1, Number(restock.qty) || 2));
         await q(`UPDATE inventory SET stock = $2, updated_at = now() WHERE sku = $1`, [it.sku, qty]);
-        if (restock.tg) lowAlerts.push(`♻ Restocked automatically: ${it.name} (${it.sku}) back to ${qty} after selling out in the sale.`);
-      } else lowAlerts.push(`⚠ Sold out: ${it.name} (${it.sku})\n${SITE}/admin#products`);
-    }
+        if (restock.tg) lowAlerts.push(`♻️ <b>Restocked automatically</b>\n${tgEsc(it.name)} <code>${tgEsc(it.sku)}</code>\nBack to ${qty} after selling out in the sale.`);
+      } else lowAlerts.push(`🚫 <b>Sold out</b>\n${tgEsc(it.name)} <code>${tgEsc(it.sku)}</code>`);
+    } else if (r.length && r[0].stock <= low && r[0].stock + it.qty > low) lowAlerts.push(`📉 <b>Low stock: ${r[0].stock} left</b>\n${tgEsc(it.name)} <code>${tgEsc(it.sku)}</code>`);
   }
   // cart + reminder
   if (vid) await q(`UPDATE carts SET ordered_at = now() WHERE vid = $1`, [vid]);
   if (order.session_id) await q(`UPDATE reminders SET status = 'paid' WHERE session_id = $1`, [order.session_id]);
   // email + alert
   if (order.email) await sendTemplate('order', order.email, { order }, String(order.id)).catch(() => {});
-  await telegram(orderAlert(order), 'order', String(order.id)).catch(() => {});
-  for (const t of lowAlerts) await telegram(t, 'stock').catch(() => {});
+  await telegram(orderAlert(order), 'order', String(order.id), { link: adminLink('orders', 'Open order in admin') }).catch(() => {});
+  for (const t of lowAlerts) await telegram(t, 'stock', null, { link: adminLink('products', 'Open products') }).catch(() => {});
 }
 
 export function orderAlert(o) {
   const a = o.shipping?.address || {};
-  const lines = [`🛒 New order ${orderNo(o.id)} — ${money(o.total_cents)}${o.livemode ? '' : ' (TEST)'}${o.paid ? '' : ' (UNPAID – order form)'}`];
-  if (o.shipping_cents > 0) lines.push(`⚡ EXPRESS delivery ${money(o.shipping_cents)}`);
-  if (o.gift) lines.push(`🎁 GIFT: no prices in the parcel${o.gift.msg ? `\nMessage: ${o.gift.msg}` : ''}${o.gift.from ? `\nFrom: ${o.gift.from}` : ''}`);
-  lines.push('', ...(o.items || []).map(i => `${i.qty} × ${i.name} (${i.sku || '-'}) ${money(i.total_cents)}`), '');
-  lines.push([o.shipping?.name || o.name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.country].filter(Boolean).join(', '));
-  lines.push([o.email, o.phone].filter(Boolean).join(' · '), `${SITE}/admin#orders`);
+  const nItems = (o.items || []).reduce((n, i) => n + (i.qty || 0), 0);
+  const lines = [`🛒 <b>New order ${orderNo(o.id)} · ${money(o.total_cents)}</b>${o.livemode ? '' : ' 🧪 TEST'}`,
+    o.paid ? `✅ Paid online${o.stripe_account ? ` · ${tgEsc(o.stripe_account)}` : ''}` : '🧾 Order form · NOT PAID yet: send a payment link or invoice'];
+  if (o.shipping_cents > 0) lines.push(`⚡ <b>EXPRESS delivery</b> ${money(o.shipping_cents)}`);
+  if (o.gift) lines.push(`🎁 <b>GIFT</b>: no prices in the parcel${o.gift.msg ? `\nMessage: ${tgEsc(o.gift.msg)}` : ''}${o.gift.from ? `\nFrom: ${tgEsc(o.gift.from)}` : ''}`);
+  lines.push('', `<b>${nItems} item${nItems === 1 ? '' : 's'}</b>`, ...(o.items || []).map(i => `• ${i.qty} × ${tgEsc(i.name)} — ${money(i.total_cents)}`), '');
+  lines.push(`👤 ${tgEsc(o.shipping?.name || o.name || '-')}`);
+  const addr = [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.country].filter(Boolean).join(', ');
+  if (addr) lines.push(`📍 ${tgEsc(addr)}`);
+  if (o.email) lines.push(`📧 ${tgEsc(o.email)}`);
+  if (o.phone) lines.push(`📞 ${tgEsc(o.phone)}`);
+  if (o.source) lines.push(`🔎 Source: ${tgEsc(o.source)}`);
   return lines.join('\n');
 }
 

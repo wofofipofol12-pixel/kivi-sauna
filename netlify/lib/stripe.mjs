@@ -1,6 +1,7 @@
 // Stripe over plain REST (no SDK). Several Stripe accounts can be saved; one is active for new checkouts.
 import crypto from 'node:crypto';
-import { env, q, TZ, getSetting, setSetting, decrypt, encrypt, httpError } from './core.mjs';
+import { env, q, TZ, getSetting, setSetting, decrypt, encrypt, httpError, money } from './core.mjs';
+import { telegram, tgEsc, adminLink } from './notify.mjs';
 
 export const modeOf = key => !key ? null : key.startsWith('sk_live') || key.startsWith('rk_live') ? 'live' : 'test';
 const MAX_ACCOUNTS = 3;
@@ -107,5 +108,15 @@ export async function checkoutAccount() {
   const ordered = [...ids.slice(start), ...ids.slice(0, start)].map(id => list.find(a => a.id === id));
   const room = a => !(rot.limits[a.id] > 0) || (taken.get(a.id) || 0) < rot.limits[a.id];
   const pick = ordered.find(room) || active;
+  const last = await getSetting('stripe_taking');
+  if (last?.id !== pick.id) {
+    await setSetting('stripe_taking', { id: pick.id, at: new Date().toISOString() });
+    if (last) {
+      const prev = list.find(a => a.id === last.id);
+      const per = { day: 'today', week: 'this week', month: 'this month' }[rot.period];
+      const why = prev && rot.limits[prev.id] ? `\n${tgEsc(prev.label)} took ${money(taken.get(prev.id) || 0)} ${per} (max ${money(rot.limits[prev.id])}).` : '';
+      await telegram(`💳 <b>Payments now go to “${tgEsc(pick.label)}”</b>${why}`, 'stripe', null, { link: adminLink('stripe', 'Open Stripe page') }).catch(() => {});
+    }
+  }
   return { ...pick, rotated: pick.id !== active.id };
 }

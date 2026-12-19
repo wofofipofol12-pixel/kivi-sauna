@@ -1,8 +1,8 @@
 // /api/admin — every admin page reads from here (GET ?view=) and every change goes through here (POST {action}).
 import crypto from 'node:crypto';
-import { q, ready, json, env, dbUrl, STORE, SITE, TZ, CUR, PRODUCTS, BY_SKU, DEPTS, inventory, getSetting, setSetting, encrypt, decrypt, getSale, saleLive, salePct, applyPct, priceOf, orderNo, isEmail } from '../lib/core.mjs';
+import { q, ready, json, env, dbUrl, STORE, SITE, TZ, CUR, PRODUCTS, BY_SKU, DEPTS, inventory, getSetting, setSetting, encrypt, decrypt, getSale, saleLive, salePct, applyPct, priceOf, orderNo, isEmail, money } from '../lib/core.mjs';
 import { stripe, stripeKeys, accounts, saveAccount, removeAccount, modeOf, automaticTax, rotation, takenThisPeriod, checkoutAccount, PERIODS } from '../lib/stripe.mjs';
-import { notifyConfig, KINDS, KIND_LABEL, renderEmail, sampleData, sendEmail, sendTemplate, telegram } from '../lib/notify.mjs';
+import { notifyConfig, KINDS, KIND_LABEL, renderEmail, sampleData, sendEmail, sendTemplate, telegram, tgCall, tgEsc, tgOn, TG_ALERTS, adminLink } from '../lib/notify.mjs';
 import { orderAlert } from '../lib/orders.mjs';
 
 export const config = { path: '/api/admin' };
@@ -241,7 +241,9 @@ const VIEWS = {
       }
     }
     const log = await q(`SELECT id, ts, channel, kind, ref, recipient, subject, ok, error FROM email_log ORDER BY ts DESC LIMIT 60`);
-    return { resend, telegram: cfg.telegram ? { connected: true, chat_id: cfg.telegram.chat_id, token_last4: cfg.telegram.token_last4 } : null,
+    const T = cfg.telegram;
+    return { resend, telegram: T ? { connected: true, chat_id: T.chat_id, chat_title: T.chat_title || null, bot: T.bot || null, token_last4: T.token_last4, quiet: !!T.quiet, thread_id: T.thread_id || '' } : null,
+      tg_alerts: TG_ALERTS.map(([kind, label]) => ({ kind, label, on: tgOn(cfg, kind) })),
       templates: KINDS.map(k => ({ kind: k, label: KIND_LABEL[k], on: !!cfg.templates[k] })), log };
   },
   async email_view(range, url) {
@@ -427,6 +429,7 @@ const ACTIONS = {
     const r = (await q(`UPDATE orders SET status = 'shipped', tracking_carrier = $2, tracking_number = $3, shipped_at = now() WHERE id = $1 RETURNING *`, [o.id, carrier, tracking]))[0];
     let email = null;
     if (r.email) email = await sendTemplate('shipped', r.email, { order: r }, `${r.id}:${tracking}`);
+    await telegram(`🚚 <b>${orderNo(r.id)} shipped</b> · ${tgEsc(r.name || r.email || '')}\n${tgEsc(carrier)} <code>${tgEsc(tracking)}</code>`, 'status', `ship:${r.id}:${tracking}`).catch(() => {});
     return { ok: true, email };
   },
   async order_status({ id, status }) {
@@ -435,6 +438,7 @@ const ACTIONS = {
     const r = (await q(`UPDATE orders SET status = $2 WHERE id = $1 RETURNING *`, [o.id, status]))[0];
     let email = null;
     if (status !== o.status && ['refunded', 'cancelled'].includes(status) && r.email) email = await sendTemplate(status, r.email, { order: r }, String(r.id));
+    if (status !== o.status) await telegram(`${{ refunded: '↩️', cancelled: '❌', delivered: '📦', shipped: '🚚', paid: '💶' }[status] || '•'} <b>${orderNo(r.id)} is now ${status}</b> · ${tgEsc(r.name || r.email || '')} · ${money(r.total_cents)}`, 'status', null).catch(() => {});
     return { ok: true, email };
   },
   async order_note({ id, note }) {
@@ -466,16 +470,57 @@ const ACTIONS = {
     return { ok: true, domain_status: st.status };
   },
   async resend_remove() { const cfg = await notifyConfig(); delete cfg.resend; await setSetting('notify', cfg); return { ok: true }; },
-  async telegram_save({ token, chat_id }) {
+  async telegram_detect({ token }) {
+    const cfg = await notifyConfig();
+    const t = String(token || '').trim() || (cfg.telegram ? decrypt(cfg.telegram.token) : '');
+    if (!/^\d+:[\w-]{20,}$/.test(t)) throw Object.assign(new Error('Paste the bot token from @BotFather first (it looks like 123456789:AA…).'), { status: 400 });
+    const me = await tgCall(t, 'getMe');
+    if (!me.ok) throw Object.assign(new Error('Telegram does not accept this token. Copy it again from @BotFather.'), { status: 400 });
+    const up = await tgCall(t, 'getUpdates', { limit: 100, allowed_updates: ['message', 'my_chat_member', 'channel_post'] });
+    if (!up.ok) throw Object.assign(new Error('Telegram: ' + (up.error || 'could not read updates')), { status: 400 });
+    const chats = new Map();
+    for (const u of up.result || []) {
+      const c = (u.message || u.my_chat_member || u.channel_post || {}).chat;
+      if (c) chats.set(String(c.id), { id: String(c.id), title: c.title || [c.first_name, c.last_name].filter(Boolean).join(' ') || c.username || String(c.id), type: c.type,
+        left: u.my_chat_member ? ['left', 'kicked'].includes(u.my_chat_member.new_chat_member?.status) : chats.get(String(c.id))?.left || false });
+    }
+    const list = [...chats.values()].filter(c => !c.left).sort((a, b) => (a.type === 'private') - (b.type === 'private'));
+    return { ok: true, bot: me.result.username, chats: list };
+  },
+  async telegram_save({ token, chat_id, chat_title, quiet, thread_id }) {
     const cfg = await notifyConfig();
     const t = String(token || '').trim() || (cfg.telegram ? decrypt(cfg.telegram.token) : '');
     if (!/^\d+:[\w-]{20,}$/.test(t)) throw Object.assign(new Error('That does not look like a Telegram bot token.'), { status: 400 });
-    if (!/^-?\d{3,20}$|^@\w{4,}$/.test(String(chat_id || '').trim())) throw Object.assign(new Error('Enter the chat id (a number like -1001234567890).'), { status: 400 });
-    await setSetting('notify', { ...cfg, telegram: { token: encrypt(t), token_last4: last4(t), chat_id: String(chat_id).trim() } });
+    chat_id = String(chat_id || cfg.telegram?.chat_id || '').trim();
+    if (!/^-?\d{3,20}$|^@\w{4,}$/.test(chat_id)) throw Object.assign(new Error('Choose your group (click "Find my group") or enter the chat id, a number like -1001234567890.'), { status: 400 });
+    thread_id = String(thread_id ?? cfg.telegram?.thread_id ?? '').trim();
+    if (thread_id && !/^\d{1,12}$/.test(thread_id)) throw Object.assign(new Error('Topic id is a number. Leave it empty if the group has no topics.'), { status: 400 });
+    const me = await tgCall(t, 'getMe');
+    if (!me.ok) throw Object.assign(new Error('Telegram does not accept this token.'), { status: 400 });
+    const ch = await tgCall(t, 'getChat', { chat_id });
+    if (!ch.ok) throw Object.assign(new Error('The bot cannot see this chat. Add the bot to the group first, then try again.'), { status: 400 });
+    await setSetting('notify', { ...cfg, telegram: { ...(cfg.telegram || {}), token: encrypt(t), token_last4: last4(t), bot: me.result.username, chat_id,
+      chat_title: ch.result.title || chat_title || null, quiet: quiet === undefined ? !!cfg.telegram?.quiet : !!quiet, thread_id } });
+    await telegram(`✅ <b>${tgEsc(STORE.name)} alerts are connected</b>\nThis chat will get new orders, messages and more. Choose which alerts in the admin panel.`, 'test', 'connected', { link: adminLink('notify', 'Choose alerts') });
+    return { ok: true, title: ch.result.title || chat_id };
+  },
+  async telegram_alerts({ kind, on, quiet }) {
+    const cfg = await notifyConfig();
+    if (!cfg.telegram) throw Object.assign(new Error('Connect Telegram first.'), { status: 400 });
+    const T = { ...cfg.telegram, alerts: { ...(cfg.telegram.alerts || {}) } };
+    if (kind) { if (!TG_ALERTS.some(a => a[0] === kind)) throw Object.assign(new Error('Unknown alert.'), { status: 400 }); T.alerts[kind] = !!on; }
+    if (quiet !== undefined) T.quiet = !!quiet;
+    await setSetting('notify', { ...cfg, telegram: T });
     return { ok: true };
   },
-  async telegram_test() {
-    const r = await telegram(`🔔 Test alert from the ${STORE.name} admin panel.`, 'test', 'test');
+  async telegram_test({ kind }) {
+    const samples = {
+      order: () => orderAlert({ id: 0, total_cents: 128990, livemode: false, paid: true, stripe_account: 'Stripe 1', shipping_cents: 0, source: 'google_ads',
+        items: [{ qty: 1, name: 'Harvia Cilindro PC70E sähkökiuas', total_cents: 119000 }, { qty: 2, name: 'Saunakiulu ja kauha', total_cents: 9990 }],
+        name: 'Matti Meikäläinen', email: 'matti@example.fi', phone: '+358 40 123 4567', shipping: { name: 'Matti Meikäläinen', address: { line1: 'Mannerheimintie 1', postal_code: '00100', city: 'Helsinki', country: 'FI' } } }),
+    };
+    const text = (samples[kind] ? '🧪 <i>Sample alert</i>\n\n' + samples[kind]() : `🔔 <b>Test alert</b> from the ${tgEsc(STORE.name)} admin panel.\nIf you see this, alerts work.`);
+    const r = await telegram(text, 'test', 'test', { link: adminLink(kind === 'order' ? 'orders' : 'notify') });
     if (!r.ok) throw Object.assign(new Error(r.error || 'Telegram is not connected.'), { status: 400 });
     return { ok: true };
   },
@@ -499,7 +544,7 @@ const ACTIONS = {
     const r = await q(`SELECT * FROM email_log WHERE id = $1`, [n(id)]);
     if (!r.length) throw Object.assign(new Error('Not found.'), { status: 404 });
     const e = r[0];
-    if (e.channel === 'telegram') { const t = await telegram(e.html, e.kind, e.ref); if (!t.ok) throw Object.assign(new Error(t.error), { status: 400 }); return { ok: true }; }
+    if (e.channel === 'telegram') { const t = await telegram(e.html, e.kind, e.ref, { force: true }); if (!t.ok) throw Object.assign(new Error(t.error), { status: 400 }); return { ok: true }; }
     const s = await sendEmail({ kind: e.kind, ref: e.ref === 'test' ? null : e.ref, to: e.recipient, subject: e.subject.replace(/^\[Test\] /, ''), html: e.html, test: e.ref === 'test' });
     if (s.skipped === 'duplicate') return { ok: true, note: 'Already delivered once.' };
     if (!s.ok) throw Object.assign(new Error(s.error || 'Not sent.'), { status: 400 });
