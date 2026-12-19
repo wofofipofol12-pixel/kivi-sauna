@@ -120,7 +120,7 @@ async function checkout(req, ctx) {
   const metadata = { vid: String(b.vid || '').slice(0, 40), source: String(b.source || '').slice(0, 80), skus: meta.join(',').slice(0, 490), notes: String(b.notes || '').slice(0, 450),
     gift_msg: String(b.gift?.msg || '').slice(0, 450) || undefined, gift_from: String(b.gift?.from || '').slice(0, 100) || undefined };
   if (ship) Object.assign(metadata, { ship_name: ship.name, ship_phone: ship.phone, ship_line1: ship.line1, ship_postal: ship.postal, ship_city: ship.city });
-  const params = { mode: 'payment', locale: 'fi', customer_email: email, metadata };
+  const params = { mode: 'payment', locale: 'fi', customer_email: email, metadata, 'adaptive_pricing[enabled]': 'false' }; // always charge in EUR (no local-currency conversion for visitors abroad)
   lines.forEach((l, i) => {
     params[`line_items[${i}][quantity]`] = l.qty;
     params[`line_items[${i}][price_data][currency]`] = CUR.toLowerCase();
