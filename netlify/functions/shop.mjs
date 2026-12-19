@@ -1,10 +1,10 @@
 // Public shop endpoints: live stock/prices/sale, first-party analytics, Stripe checkout, order confirmation,
 // newsletter, basket reminders.
 import crypto from 'node:crypto';
-import { q, ready, json, env, SITE, STORE, PRODUCTS, BY_SKU, inventory, getSale, saleLive, priceOf, getSetting, orderNo, BOT, device, isEmail, imageUrl, esc, CUR } from '../lib/core.mjs';
+import { q, ready, json, env, SITE, STORE, PRODUCTS, BY_SKU, inventory, getSale, saleLive, priceOf, getSetting, orderNo, BOT, device, isEmail, imageUrl, esc, CUR, money } from '../lib/core.mjs';
 import { stripeKeys, checkoutAccount, stripe, automaticTax } from '../lib/stripe.mjs';
 import { recordStripeSession } from '../lib/orders.mjs';
-import { sendTemplate, templateOn } from '../lib/notify.mjs';
+import { sendTemplate, templateOn, telegram, tgEsc, adminLink } from '../lib/notify.mjs';
 import { runJobs, maybeKick } from '../lib/jobs.mjs';
 
 export const config = { path: ['/api/stock', '/api/track', '/api/checkout', '/api/order', '/api/subscribe', '/api/unsubscribe', '/api/stop-reminders', '/api/cart-restore', '/api/remind'] };
@@ -83,6 +83,7 @@ async function track(req, ctx) {
       created_at = CASE WHEN carts.value_cents = 0 THEN now() ELSE carts.created_at END`,
       [b.vid, JSON.stringify(items), value, dev, country, type === 'co']);
     if (value === 0) await q(`DELETE FROM carts WHERE vid = $1 AND ordered_at IS NULL`, [b.vid]);
+    if (type === 'co' && value > 0) await checkoutAlert(b.vid, items, value, dev, country, 'Order form (no online payment)');
   }
   if (type !== 'cart') {
     let ref = cut(b.ref, 300);
@@ -141,7 +142,16 @@ async function checkout(req, ctx) {
        JSON.stringify(lines.map(l => ({ sku: l.p.sku, handle: l.p.handle, name: l.p.name, qty: l.qty, price_cents: l.pay, total_cents: l.pay * l.qty, from: l.p.from }))), total]);
   }
   if (b.vid) await q(`UPDATE carts SET checkout_at = now() WHERE vid = $1`, [String(b.vid)]);
+  await checkoutAlert(String(b.vid || s.id), lines.map(l => ({ name: l.p.name, qty: l.qty })), total, device(req.headers.get('user-agent') || ''), ctx?.geo?.country?.code, `Stripe · ${keys.label}`, email);
   return json({ url: s.url });
+}
+
+// one alert per visitor per day when they reach checkout
+async function checkoutAlert(vid, items, value, dev, country, how, email) {
+  const day = new Date().toISOString().slice(0, 10);
+  const list = items.slice(0, 8).map(i => `• ${i.qty} × ${tgEsc(i.name)}`).join('\n') + (items.length > 8 ? `\n… +${items.length - 8} more` : '');
+  await telegram(`🔥 <b>Customer at checkout · ${money(value)}</b>\n${tgEsc(how)} · ${tgEsc(dev || '')}${country ? ' · ' + tgEsc(country) : ''}${email ? '\n📧 ' + tgEsc(email) : ''}\n\n${list}`,
+    'checkout', `co:${vid}:${day}`, { link: adminLink('live', 'Watch live') }).catch(() => {});
 }
 
 async function confirm(url) {
@@ -162,6 +172,10 @@ async function subscribe(req) {
   if (!isEmail(email)) return json({ error: 'Tarkista sähköpostiosoite.' }, 400);
   const r = await q(`INSERT INTO subscribers (email, source) VALUES ($1, $2) ON CONFLICT (email) DO UPDATE SET unsubscribed_at = NULL, source = COALESCE(subscribers.source, EXCLUDED.source)
     RETURNING (xmax = 0) AS inserted`, [email, String(b.source || 'footer').slice(0, 60)]);
-  if (r[0]?.inserted) await sendTemplate('welcome', email, { unsub: `${SITE}/api/unsubscribe?e=${encodeURIComponent(email)}&t=${unsubToken(email)}` }, email).catch(() => {});
+  if (r[0]?.inserted) {
+    await sendTemplate('welcome', email, { unsub: `${SITE}/api/unsubscribe?e=${encodeURIComponent(email)}&t=${unsubToken(email)}` }, email).catch(() => {});
+    const [c] = await q(`SELECT count(*)::int AS n FROM subscribers WHERE unsubscribed_at IS NULL`);
+    await telegram(`📬 <b>New newsletter signup</b>\n${tgEsc(email)}\n${c.n} subscribers in total`, 'subscriber', email, { link: adminLink('newsletter', 'Open newsletter') }).catch(() => {});
+  }
   return json({ ok: true });
 }

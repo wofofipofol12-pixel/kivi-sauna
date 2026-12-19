@@ -2,7 +2,7 @@
 // "tilaus" (order form) -> orders, "yhteydenotto" (contact) -> messages.
 import { ready, q, isEmail, SITE } from '../lib/core.mjs';
 import { recordFormOrder } from '../lib/orders.mjs';
-import { sendTemplate, telegram } from '../lib/notify.mjs';
+import { sendTemplate, telegram, tgEsc, adminLink } from '../lib/notify.mjs';
 
 export const handler = async event => {
   try {
@@ -17,7 +17,8 @@ export const handler = async event => {
         [d.nimi || '', d.sahkoposti || '', d.puhelin || '', d.tilausnumero || '', d.viesti || '', String(payload.id)]);
       if (r.length) {
         if (isEmail(d.sahkoposti)) await sendTemplate('contact', d.sahkoposti, { name: d.nimi, message: d.viesti }, 'msg' + r[0].id).catch(() => {});
-        await telegram(`✉ New message from ${d.nimi || '-'} <${d.sahkoposti || '-'}>${d.tilausnumero ? ` · order ${d.tilausnumero}` : ''}\n\n${String(d.viesti || '').slice(0, 1500)}\n\n${SITE}/admin#messages`, 'message', 'msg' + r[0].id).catch(() => {});
+        await telegram(`✉️ <b>New message</b> from ${tgEsc(d.nimi || '-')}\n📧 ${tgEsc(d.sahkoposti || '-')}${d.puhelin ? `\n📞 ${tgEsc(d.puhelin)}` : ''}${d.tilausnumero ? `\n🧾 Order ${tgEsc(d.tilausnumero)}` : ''}\n\n<blockquote>${tgEsc(String(d.viesti || '').slice(0, 1500))}</blockquote>`,
+          'message', 'msg' + r[0].id, { link: adminLink('messages', 'Answer in admin') }).catch(() => {});
       }
     }
     return { statusCode: 200, body: 'ok' };

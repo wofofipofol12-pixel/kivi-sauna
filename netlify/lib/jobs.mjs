@@ -1,8 +1,8 @@
 // Background jobs: basket reminders and email retries. Run by the scheduled function every 15 minutes
 // and kicked by normal site traffic at most every 5 minutes.
-import { q, SITE, getSetting, setSetting } from './core.mjs';
+import { q, SITE, TZ, getSetting, setSetting, money } from './core.mjs';
 import { findSession } from './stripe.mjs';
-import { sendTemplate, templateOn } from './notify.mjs';
+import { sendTemplate, templateOn, telegram, tgEsc, adminLink, notifyConfig, tgOn } from './notify.mjs';
 
 export async function runJobs() {
   const out = { reminders: 0, retried: 0 };
@@ -48,7 +48,48 @@ export async function runJobs() {
     await sendTemplate('shipped', o.email, { order: o }, `${o.id}:${o.tracking_number}`).catch(() => {});
     out.retried++;
   }
+  await ownerAlerts().catch(() => {});
   return out;
+}
+
+// Telegram: unfinished checkouts and the daily summary
+async function ownerAlerts() {
+  const cfg = await notifyConfig();
+  if (!cfg.telegram) return;
+  if (tgOn(cfg, 'abandoned')) {
+    const carts = await q(`SELECT * FROM carts WHERE checkout_at IS NOT NULL AND ordered_at IS NULL AND value_cents > 0
+      AND checkout_at < now() - interval '1 hour' AND checkout_at > now() - interval '6 hours' ORDER BY checkout_at LIMIT 10`);
+    for (const c of carts) {
+      const em = (await q(`SELECT email FROM reminders WHERE vid = $1 ORDER BY created_at DESC LIMIT 1`, [c.vid]))[0]?.email;
+      const items = (c.items || []).slice(0, 8).map(i => `• ${i.qty} × ${tgEsc(i.name)}`).join('\n');
+      await telegram(`⏳ <b>Checkout not finished · ${money(c.value_cents)}</b>\nReached checkout ${Math.round((Date.now() - new Date(c.checkout_at)) / 60000)} min ago · ${tgEsc(c.device || '')}${c.country ? ' · ' + tgEsc(c.country) : ''}${em ? '\n📧 ' + tgEsc(em) : ''}\n\n${items}`,
+        'abandoned', `ab:${c.vid}:${new Date(c.checkout_at).toISOString().slice(0, 13)}`, { link: adminLink('carts', 'Open abandoned carts') });
+    }
+  }
+  if (tgOn(cfg, 'daily')) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(p => [p.type, p.value]));
+    const today = `${parts.year}-${parts.month}-${parts.day}`;
+    if (Number(parts.hour) >= 21 && (await getSetting('tg_daily'))?.day !== today) {
+      await setSetting('tg_daily', { day: today });
+      const day = `(now() AT TIME ZONE '${TZ}')::date`;
+      const [k] = await q(`SELECT
+        (SELECT count(*) FROM orders WHERE (created_at AT TIME ZONE $1)::date = ${day} AND status NOT IN ('cancelled','refunded') AND livemode)::int AS orders,
+        (SELECT coalesce(sum(total_cents), 0) FROM orders WHERE (created_at AT TIME ZONE $1)::date = ${day} AND status NOT IN ('cancelled','refunded') AND livemode)::float8 AS revenue,
+        (SELECT count(*) FROM orders WHERE status = 'paid')::int AS to_ship,
+        (SELECT count(DISTINCT vid) FROM events WHERE type = 'pv' AND (ts AT TIME ZONE $1)::date = ${day})::int AS visitors,
+        (SELECT count(*) FROM messages WHERE (created_at AT TIME ZONE $1)::date = ${day})::int AS messages,
+        (SELECT count(*) FROM subscribers WHERE (created_at AT TIME ZONE $1)::date = ${day})::int AS signups,
+        (SELECT count(*) FROM carts WHERE checkout_at IS NOT NULL AND ordered_at IS NULL AND (checkout_at AT TIME ZONE $1)::date = ${day})::int AS unfinished`, [TZ]);
+      const top = await q(`SELECT i->>'name' AS name, sum((i->>'qty')::int)::int AS n FROM orders, jsonb_array_elements(items) i
+        WHERE (created_at AT TIME ZONE $1)::date = ${day} AND status NOT IN ('cancelled','refunded') AND livemode GROUP BY 1 ORDER BY 2 DESC LIMIT 3`, [TZ]);
+      const conv = k.visitors ? (Math.round(k.orders / k.visitors * 1000) / 10) + ' %' : '—';
+      await telegram([`📊 <b>Today at Saunakeskus</b> · ${today.split('-').reverse().join('.')}`, '',
+        `💶 Revenue: <b>${money(k.revenue)}</b>`, `🛒 Orders: <b>${k.orders}</b>`, `👀 Visitors: <b>${k.visitors}</b> · conversion ${conv}`,
+        `⏳ Unfinished checkouts: ${k.unfinished}`, `✉️ Messages: ${k.messages}`, `📬 Newsletter signups: ${k.signups}`, `🚚 Orders waiting to ship: <b>${k.to_ship}</b>`,
+        ...(top.length ? ['', '<b>Best sellers today</b>', ...top.map(t => `• ${t.n} × ${tgEsc(t.name)}`)] : [])].join('\n'),
+        'daily', today, { link: adminLink('dashboard', 'Open dashboard') });
+    }
+  }
 }
 
 let lastKick = 0;

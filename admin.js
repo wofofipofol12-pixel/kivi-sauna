@@ -547,8 +547,56 @@
     }
   };
 
+  /* Telegram: connect with auto-detected group, choose alerts */
+  function tgPanel(d) {
+    var t = d.telegram, edit = !t || state.ui.tgEdit;
+    var steps = '<ol class="steps">' +
+      '<li><b>Create the bot.</b> In Telegram open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>, send <span class="mono">/newbot</span>, give it a name (for example "Saunakeskus alerts") and copy the token it sends you.</li>' +
+      '<li><b>Paste the token below</b> and click <b>Find my group</b>.</li>' +
+      '<li><b>Add the bot to your group:</b> group › Add members › search the bot\'s name. Then send <span class="mono">/start</span> in the group.</li>' +
+      '<li>Click <b>Find my group</b> again, pick the group and click <b>Connect</b>. A welcome message arrives in the group.</li></ol>';
+    var form = '<form class="form" id="tf"><div><label>Bot token</label><div class="copy"><input class="in" name="token" type="password" autocomplete="off" placeholder="' + (t ? 'Saved — leave empty to keep it' : '123456789:AA…') + '"><button class="btn" type="button" id="tfind">Find my group</button></div></div>' +
+      '<div id="tchats">' + (state.ui.tgChats ? tgChats(state.ui.tgChats) : '') + '</div>' +
+      '<details class="more"><summary>Enter the chat id by hand / group with topics</summary><div class="two" style="margin-top:10px"><div><label>Chat id</label><input class="in" name="chat_id" value="' + esc(t ? t.chat_id : '') + '" placeholder="-1001234567890"></div>' +
+      '<div><label>Topic id (optional)</label><input class="in" name="thread_id" value="' + esc(t ? t.thread_id : '') + '" placeholder="only for groups with topics"></div></div></details>' +
+      '<div class="tools"><button class="btn pri" id="tsave">Connect</button>' + (t ? '<button class="btn" type="button" id="tcancel">Cancel</button>' : '') + '</div></form>';
+    var right = t ? badge('Connected', 'ok') : badge('Not connected');
+    if (edit) return panel('Telegram · alerts for you', 'Get every new order, message and more in your Telegram group, in real time.', right, steps + form);
+    var head = '<div class="tghead"><div class="tgav">✈</div><div><b>' + esc(t.chat_title || t.chat_id) + '</b><div class="hint">Bot ' + (t.bot ? '@' + esc(t.bot) : '····' + esc(t.token_last4)) + ' · chat ' + esc(t.chat_id) + (t.thread_id ? ' · topic ' + esc(t.thread_id) : '') + '</div></div>' +
+      '<div class="tools"><button class="btn" id="ttest">Send test</button><button class="btn" id="tsample">Sample order alert</button><button class="btn" id="tedit">Change group</button><button class="btn danger" id="trm">Remove</button></div></div>';
+    var al = '<div class="tgal">' + d.tg_alerts.map(function (a) { return '<label class="switch"><input type="checkbox" data-ta="' + a.kind + '"' + (a.on ? ' checked' : '') + '><i></i>' + esc(a.label) + '</label>'; }).join('') + '</div>' +
+      '<label class="switch" style="margin-top:14px"><input type="checkbox" id="tquiet"' + (t.quiet ? ' checked' : '') + '><i></i>Silent at night (22:00–08:00): alerts still arrive, without sound</label>';
+    return panel('Telegram · alerts for you', 'Alerts go to this chat in real time. Switch each kind on or off.', right, head + '<h3 style="margin:18px 0 10px">Alerts</h3>' + al);
+  }
+  function tgChats(r) {
+    if (!r.chats.length) return '<p class="note">The bot <b>@' + esc(r.bot) + '</b> works, but it is not in a group yet. Add <b>@' + esc(r.bot) + '</b> to your group, send <span class="mono">/start</span> there, then click <b>Find my group</b> again.</p>';
+    return '<div class="tgpick"><label>Choose where alerts go (bot @' + esc(r.bot) + ')</label>' + r.chats.map(function (c, i) {
+      return '<label class="tgchat"><input type="radio" name="pick" value="' + esc(c.id) + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + esc(c.title) + '</b><small>' + esc(c.type === 'private' ? 'private chat with you' : c.type) + ' · ' + esc(c.id) + '</small></span></label>';
+    }).join('') + '</div>';
+  }
+  function tgBind(d) {
+    var tf = $('#tf');
+    if (tf) {
+      $('#tfind').addEventListener('click', function () {
+        var b = $('#tfind'); b.disabled = true;
+        post('telegram_detect', { token: tf.token.value }).then(function (r) { state.ui.tgChats = r; $('#tchats').innerHTML = tgChats(r); b.disabled = false; }).catch(function (e) { fail(e); b.disabled = false; });
+      });
+      tf.addEventListener('submit', function (e) {
+        e.preventDefault(); var fd = new FormData(tf), pick = fd.get('pick');
+        act($('#tsave'), 'telegram_save', { token: fd.get('token'), chat_id: pick || fd.get('chat_id'), thread_id: fd.get('thread_id') }, function (r) { state.ui.tgEdit = false; state.ui.tgChats = null; return 'Connected to ' + r.title + '. Check the group for the welcome message.'; });
+      });
+      var tc = $('#tcancel'); if (tc) tc.addEventListener('click', function () { state.ui.tgEdit = false; load(true); });
+    }
+    var tt = $('#ttest'); if (tt) tt.addEventListener('click', function () { act(tt, 'telegram_test', {}, 'Test alert sent.'); });
+    var ts = $('#tsample'); if (ts) ts.addEventListener('click', function () { act(ts, 'telegram_test', { kind: 'order' }, 'Sample order alert sent.'); });
+    var te = $('#tedit'); if (te) te.addEventListener('click', function () { state.ui.tgEdit = true; load(true); });
+    var tr = $('#trm'); if (tr) tr.addEventListener('click', function () { if (confirm('Stop Telegram alerts and remove the bot token?')) act(tr, 'telegram_remove', {}, 'Telegram removed.'); });
+    $$('[data-ta]').forEach(function (i) { i.addEventListener('change', function () { act(i, 'telegram_alerts', { kind: i.getAttribute('data-ta'), on: i.checked }, 'Saved.'); }); });
+    var tq = $('#tquiet'); if (tq) tq.addEventListener('change', function () { act(tq, 'telegram_alerts', { quiet: tq.checked }, 'Saved.'); });
+  }
+
   PAGES.notify = {
-    title: 'Email & alerts', sub: 'Customer emails are sent with Resend. New orders and messages are posted to your Telegram group.',
+    title: 'Email & alerts', sub: 'Customer emails are sent with Resend. Alerts for you (orders, messages, checkouts, stock…) go to your Telegram group.',
     render: function (d) {
       var r = d.resend, t = d.telegram;
       var rs = r ? (r.domain_status === 'verified' ? badge('Connected', 'ok') : badge('Domain ' + (r.domain_status || 'not verified'), 'warn')) : badge('Not connected');
@@ -557,10 +605,8 @@
         '<div class="two"><div><label>From name</label><input class="in" name="from_name" value="' + esc(r ? r.from_name : STORE.name) + '"></div><div><label>From email</label><input class="in" name="from_email" type="email" required value="' + esc(r ? r.from_email : '') + '" placeholder="tilaukset@saunakeskus.com"></div></div>' +
         (r && r.domain_status !== 'verified' ? '<p class="note" style="margin:0">The domain ' + esc(r.domain || '') + ' is not verified in Resend yet. This page checks again every time it opens.</p>' : '') +
         '<div class="tools"><button class="btn pri" id="rsave">Save</button>' + (r ? '<button class="btn danger" type="button" id="rrm">Remove</button>' : '') + '</div></form>') +
-        panel('Telegram · alerts for you', t ? 'Bot ····' + esc(t.token_last4) + ' · chat ' + esc(t.chat_id) : 'Create a bot with @BotFather, add it to your group, then enter its token and the group chat id.', t ? badge('Connected', 'ok') : badge('Not connected'),
-          '<form class="form" id="tf"><div><label>Bot token</label><input class="in" name="token" type="password" autocomplete="off" placeholder="' + (t ? 'Saved — leave empty to keep it' : '123456:ABC…') + '"></div>' +
-          '<div><label>Chat id</label><input class="in" name="chat_id" value="' + esc(t ? t.chat_id : '') + '" placeholder="-1001234567890"></div>' +
-          '<div class="tools"><button class="btn pri" id="tsave">Save</button>' + (t ? '<button class="btn" type="button" id="ttest">Test</button><button class="btn danger" type="button" id="trm">Remove</button>' : '') + '</div></form>') + '</div>';
+        '</div>';
+      h += tgPanel(d);
       h += panel('Email templates — designed in your store\'s colors', 'Customer emails are in Finnish. "Send test" works even when a template is OFF.', '', d.templates.map(function (x) {
         return '<div class="tpl"><label class="switch"><input type="checkbox" data-tg="' + x.kind + '"' + (x.on ? ' checked' : '') + '><i></i>' + esc(x.label) + '</label><div class="tools"><button class="btn sm" data-pv="' + x.kind + '">Preview</button><button class="btn sm" data-ts="' + x.kind + '">Send test</button></div></div>';
       }).join(''));
@@ -570,12 +616,10 @@
       }), { empty: 'Nothing sent yet.' }), true);
       return h;
     },
-    bind: function () {
+    bind: function (d) {
       var rf = $('#rf'); rf.addEventListener('submit', function (e) { e.preventDefault(); var fd = new FormData(rf); act($('#rsave'), 'resend_save', { key: fd.get('key'), from_name: fd.get('from_name'), from_email: fd.get('from_email') }, function (r) { return 'Saved. Domain status: ' + r.domain_status + '.'; }); });
       var rr = $('#rrm'); if (rr) rr.addEventListener('click', function () { act(rr, 'resend_remove', {}, 'Resend removed.'); });
-      var tf = $('#tf'); tf.addEventListener('submit', function (e) { e.preventDefault(); var fd = new FormData(tf); act($('#tsave'), 'telegram_save', { token: fd.get('token'), chat_id: fd.get('chat_id') }, 'Telegram saved.'); });
-      var tt = $('#ttest'); if (tt) tt.addEventListener('click', function () { act(tt, 'telegram_test', {}, 'Test alert sent.'); });
-      var tr = $('#trm'); if (tr) tr.addEventListener('click', function () { act(tr, 'telegram_remove', {}, 'Telegram removed.'); });
+      tgBind(d);
       $$('[data-tg]').forEach(function (i) { i.addEventListener('change', function () { act(i, 'template_toggle', { kind: i.getAttribute('data-tg'), on: i.checked }); }); });
       $$('[data-pv]').forEach(function (b) { b.addEventListener('click', function () { api('template_preview', { kind: b.getAttribute('data-pv') }).then(function (r) { showHtml(r.subject, r.html); }).catch(fail); }); });
       $$('[data-ts]').forEach(function (b) {
