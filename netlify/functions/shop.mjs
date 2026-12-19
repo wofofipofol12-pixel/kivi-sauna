@@ -2,7 +2,7 @@
 // newsletter, basket reminders.
 import crypto from 'node:crypto';
 import { q, ready, json, env, SITE, STORE, PRODUCTS, BY_SKU, inventory, getSale, saleLive, priceOf, getSetting, orderNo, BOT, device, isEmail, imageUrl, esc, CUR, money } from '../lib/core.mjs';
-import { stripeKeys, checkoutAccount, stripe, automaticTax } from '../lib/stripe.mjs';
+import { stripeKeys, checkoutAccount, stripe, automaticTax, API_LATEST, payMethodsSetting } from '../lib/stripe.mjs';
 import { recordStripeSession } from '../lib/orders.mjs';
 import { sendTemplate, templateOn, telegram, tgEsc, adminLink } from '../lib/notify.mjs';
 import { runJobs, maybeKick } from '../lib/jobs.mjs';
@@ -60,7 +60,7 @@ async function stock() {
   const live = saleLive(sale);
   return json({ stock: stockMap, prices, low: low == null ? 5 : Number(low), auto_restock: !!(restock && restock.on),
     sale: live ? { name: sale.name, pct: sale.pct, cats: sale.cats || {}, strike: !!sale.strike, start: sale.start, end: sale.end } : null,
-    pay: !!keys.secret, remind, ads: STORE.google_ads_id ? STORE.google_ads_id + (STORE.google_ads_label ? '/' + STORE.google_ads_label : '') : '', ads_id: STORE.google_ads_id || '' }, 200,
+    pay: !!keys.secret, embedded: !!(keys.secret && keys.publishable), methods: keys.secret && keys.publishable ? await payMethods(keys.id) : [], remind, ads: STORE.google_ads_id ? STORE.google_ads_id + (STORE.google_ads_label ? '/' + STORE.google_ads_label : '') : '', ads_id: STORE.google_ads_id || '' }, 200,
     { 'cache-control': 'public, max-age=0, must-revalidate', 'netlify-cdn-cache-control': 'public, s-maxage=20, stale-while-revalidate=40' });
 }
 
@@ -112,13 +112,15 @@ async function checkout(req, ctx) {
   }
   if (!lines.length) return json({ error: 'Ostoskori on tyhjä.' }, 400);
   const email = isEmail(b.email) ? String(b.email).trim() : undefined;
-  const params = {
-    mode: 'payment', locale: 'fi', success_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${SITE}/ostoskori.html`,
-    customer_email: email, 'shipping_address_collection[allowed_countries][0]': STORE.shipping_country || 'FI', 'phone_number_collection[enabled]': 'true',
-    'billing_address_collection': 'auto',
-    metadata: { vid: String(b.vid || '').slice(0, 40), source: String(b.source || '').slice(0, 80), skus: meta.join(',').slice(0, 490), notes: String(b.notes || '').slice(0, 450),
-      gift_msg: String(b.gift?.msg || '').slice(0, 450) || undefined, gift_from: String(b.gift?.from || '').slice(0, 100) || undefined },
-  };
+  // contact + address typed on our own cart page (embedded checkout)
+  const c = b.contact && typeof b.contact === 'object' ? b.contact : null;
+  const cut = (v, n) => String(v ?? '').trim().slice(0, n);
+  const ship = c ? { name: cut(`${cut(c.etunimi, 60)} ${cut(c.sukunimi, 60)}`, 120), phone: cut(c.puhelin, 30), line1: cut(c.osoite, 120), postal: cut(c.postinumero, 10), city: cut(c.kaupunki, 60) } : null;
+  const embedded = b.mode === 'elements' && !!keys.publishable && !!ship?.name && !!ship.line1 && /^\d{5}$/.test(ship.postal) && !!ship.city && !!email;
+  const metadata = { vid: String(b.vid || '').slice(0, 40), source: String(b.source || '').slice(0, 80), skus: meta.join(',').slice(0, 490), notes: String(b.notes || '').slice(0, 450),
+    gift_msg: String(b.gift?.msg || '').slice(0, 450) || undefined, gift_from: String(b.gift?.from || '').slice(0, 100) || undefined };
+  if (ship) Object.assign(metadata, { ship_name: ship.name, ship_phone: ship.phone, ship_line1: ship.line1, ship_postal: ship.postal, ship_city: ship.city });
+  const params = { mode: 'payment', locale: 'fi', customer_email: email, metadata };
   lines.forEach((l, i) => {
     params[`line_items[${i}][quantity]`] = l.qty;
     params[`line_items[${i}][price_data][currency]`] = CUR.toLowerCase();
@@ -134,7 +136,30 @@ async function checkout(req, ctx) {
       [`line_items[${i}][price_data][product_data][name]`]: 'Toimitus', [`line_items[${i}][price_data][product_data][metadata][sku]`]: '__shipping' });
   }
   if (tax.on) params['automatic_tax[enabled]'] = 'true';
-  const s = await stripe('checkout/sessions', { method: 'POST', params, key: keys.secret });
+  const hosted = () => stripe('checkout/sessions', { method: 'POST', key: keys.secret, params: { ...params, success_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${SITE}/ostoskori.html`,
+    'shipping_address_collection[allowed_countries][0]': STORE.shipping_country || 'FI', 'phone_number_collection[enabled]': 'true', billing_address_collection: 'auto' } });
+  let s = null, clientSecret = null;
+  if (embedded) {
+    // Payment form on our own page: only payment methods used in Finland, address already known.
+    const ep = { ...params, ui_mode: 'elements', return_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`,
+      'payment_intent_data[shipping][name]': ship.name, 'payment_intent_data[shipping][phone]': ship.phone || undefined,
+      'payment_intent_data[shipping][address][line1]': ship.line1, 'payment_intent_data[shipping][address][postal_code]': ship.postal,
+      'payment_intent_data[shipping][address][city]': ship.city, 'payment_intent_data[shipping][address][country]': 'FI' };
+    let methods = await payMethods(keys.id);
+    for (let attempt = 0; attempt < 6 && !s; attempt++) {
+      const mp = { ...ep }; methods.forEach((m, i) => { mp[`payment_method_types[${i}]`] = m; });
+      try { s = await stripe('checkout/sessions', { method: 'POST', params: mp, key: keys.secret, version: API_LATEST }); }
+      catch (e) {
+        const msg = `${e.stripeError?.message || e.message} ${e.stripeError?.param || ''}`;
+        const bad = methods.find(m => m !== 'card' && msg.includes(m));
+        if (bad) { methods = methods.filter(m => m !== bad); unsupportedPM.add(`${keys.id}:${bad}`); continue; }
+        console.error('embedded checkout failed, using hosted', msg);
+        break;
+      }
+    }
+    clientSecret = s?.client_secret || null;
+  }
+  if (!s) s = await hosted();
   const total = lines.reduce((a, l) => a + l.pay * l.qty, 0);
   if (b.remind && email && await templateOn('reminder')) {
     await q(`INSERT INTO reminders (session_id, token, email, vid, items, total_cents, due_at) VALUES ($1, $2, $3, $4, $5::jsonb, $6, now() + interval '60 minutes') ON CONFLICT DO NOTHING`,
@@ -143,10 +168,16 @@ async function checkout(req, ctx) {
   }
   if (b.vid) await q(`UPDATE carts SET checkout_at = now() WHERE vid = $1`, [String(b.vid)]);
   await checkoutAlert(String(b.vid || s.id), lines.map(l => ({ name: l.p.name, qty: l.qty })), total, device(req.headers.get('user-agent') || ''), ctx?.geo?.country?.code, `Stripe · ${keys.label}`, email);
-  return json({ url: s.url });
+  return json(clientSecret ? { clientSecret, pk: keys.publishable, session: s.id, total } : { url: s.url });
 }
 
 // one alert per visitor per day when they reach checkout
+// payment methods shown at checkout (admin › Stripe), minus those the account has not switched on
+const unsupportedPM = new Set();
+async function payMethods(accId) {
+  return (await payMethodsSetting()).filter(m => m === 'card' || !unsupportedPM.has(`${accId}:${m}`));
+}
+
 async function checkoutAlert(vid, items, value, dev, country, how, email) {
   const day = new Date().toISOString().slice(0, 10);
   const list = items.slice(0, 8).map(i => `• ${i.qty} × ${tgEsc(i.name)}`).join('\n') + (items.length > 8 ? `\n… +${items.length - 8} more` : '');

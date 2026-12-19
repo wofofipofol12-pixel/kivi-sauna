@@ -104,34 +104,142 @@
     checkoutPage(S);
   }).catch(function () {});
 
-  /* ---------- cart page: Stripe payment + reminder; plain order form otherwise ---------- */
+  /* ---------- cart page: pay on our own page (Stripe Payment Element), hosted Stripe page as fallback, plain order form otherwise ---------- */
+  var CO_CSS = '.co-steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 6px;counter-reset:s;font-size:13.5px;font-weight:600;color:var(--muted,#6a6f6c)}' +
+    '.co-steps li{display:flex;align-items:center;gap:8px;flex:1;padding:10px 0;border-top:3px solid var(--line,#e6e4df)}' +
+    '.co-steps li i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--sand,#f4f1ec);font-size:12px}' +
+    '.co-steps li.on{color:var(--ink,#17191a);border-color:var(--green,#2e4a3c)}.co-steps li.on i{background:var(--green,#2e4a3c);color:#fff}' +
+    '.co-steps li.done{color:var(--green,#2e4a3c);border-color:var(--green,#2e4a3c)}.co-steps li.done i{background:#dfe8e2;color:var(--green,#2e4a3c)}' +
+    '.co-pay{display:grid;gap:18px;margin-top:20px}.co-pay[hidden]{display:none}' +
+    '.co-card{border:1.5px solid var(--line,#e6e4df);border-radius:14px;padding:18px 20px;background:#fff}' +
+    '.co-card h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.co-card h3 button{border:0;background:none;color:var(--green,#2e4a3c);font:600 13.5px Manrope,sans-serif;text-decoration:underline;cursor:pointer;padding:0}' +
+    '.co-card p{margin:0;color:var(--muted,#6a6f6c);font-size:14.5px;line-height:1.5}' +
+    '.co-methods{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}.co-methods span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--sand,#f4f1ec);color:var(--ink,#17191a)}' +
+    '#co-element{min-height:120px}.co-load{display:flex;align-items:center;gap:10px;color:var(--muted,#6a6f6c);font-size:14px;padding:30px 0}' +
+    '.co-load:before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line,#e6e4df);border-top-color:var(--green,#2e4a3c);animation:cospin .8s linear infinite}@keyframes cospin{to{transform:rotate(1turn)}}' +
+    '.co-err{background:#fdf0ea;color:#9a3f1c;border-radius:10px;padding:12px 14px;font-size:14px}.co-err[hidden]{display:none}' +
+    '.co-paybtn{width:100%;min-height:56px;font-size:16.5px}.co-paybtn[disabled]{opacity:.55;cursor:default}' +
+    '.co-trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;color:var(--muted,#6a6f6c);font-size:13px}.co-trust span{display:flex;align-items:center;gap:6px}' +
+    '.co-trust svg{color:var(--green,#2e4a3c)}.sum.co-lock .ci .q button{display:none}';
+  var LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  var TICK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var METHOD_NAMES = { card: 'Kortti', mobilepay: 'MobilePay', klarna: 'Klarna', pay_by_bank: 'Verkkopankki', paypal: 'PayPal', apple_pay: 'Apple Pay', google_pay: 'Google Pay' };
+  function loadScript(src) {
+    return new Promise(function (ok, no) {
+      var e = D.querySelector('script[src="' + src + '"]'); if (e && window.Stripe) return ok();
+      var s = D.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { no(new Error('Maksupalvelu ei latautunut. Tarkista verkkoyhteys.')); }; D.head.appendChild(s);
+    });
+  }
   function checkoutPage(S) {
     var f = D.querySelector('form[name="tilaus"]'); if (!f) return;
     var hv = f.querySelector('input[name="vid"]'), hs = f.querySelector('input[name="source"]');
     if (hv) hv.value = vid; if (hs) hs.value = source();
     var btn = f.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
-    if (S.pay) {
-      var mp = f.querySelector('select[name="maksutapa"]'); if (mp) mp.closest('label').style.display = 'none';
-      if (btn) btn.textContent = 'Siirry maksamaan';
-      if (S.remind) {
-        var l = D.createElement('label'); l.className = 'chk';
-        l.innerHTML = '<input type="checkbox" name="muistutus"> <span>Lähetä minulle muistutus sähköpostiin, jos tilaus jää kesken</span>';
-        if (btn) btn.parentNode.insertBefore(l, btn); else f.appendChild(l);
-      }
-      f.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!f.reportValidity()) return;
-        var fd = new FormData(f), items = cart().map(function (x) { return { sku: x.s, qty: x.q }; });
-        if (!items.length) return;
-        if (btn) { btn.disabled = true; btn.textContent = 'Siirrytään maksuun…'; }
-        send(cartBody('co'));
-        fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: items, email: fd.get('sahkoposti'), vid: vid, source: source(),
-          remind: !!fd.get('muistutus'), notes: fd.get('lisatiedot') || '' }) })
-          .then(function (r) { return r.json(); }).then(function (j) { if (j.url) location.href = j.url; else throw new Error(j.error || 'Virhe'); })
-          .catch(function (err) { if (btn) { btn.disabled = false; btn.textContent = 'Siirry maksamaan'; } alert(err.message); });
-      });
-    } else {
+    var intro = D.querySelector('.ptitle p');
+    if (!S.pay) {
+      if (intro) intro.textContent = 'Tarkista tuotteet ja täytä toimitustiedot. Vahvistamme tilauksen ja maksutavan sähköpostitse arkisin 24 tunnin kuluessa – mitään ei veloiteta ennen vahvistusta.';
       f.addEventListener('submit', function () { send(cartBody('co')); });
+      return;
+    }
+    if (intro) intro.textContent = 'Tarkista tuotteet, anna toimitustiedot ja maksa turvallisesti. Toimitus Manner-Suomeen 0,00 € – tilausvahvistus tulee heti sähköpostiisi.';
+    var st = D.createElement('style'); st.textContent = CO_CSS; D.head.appendChild(st);
+    var mp = f.querySelector('select[name="maksutapa"]'); if (mp) { mp.closest('label').style.display = 'none'; mp.disabled = true; }
+    var notes = f.querySelector('textarea[name="lisatiedot"]'); if (notes) notes.placeholder = 'Esim. toimitusohjeet tai toivottu asennusaika';
+    var label = S.embedded ? 'Jatka maksamaan' : 'Siirry maksamaan';
+    if (btn) { btn.textContent = label; btn.classList.add('co-paybtn'); }
+    if (S.methods && S.methods.length && btn) {
+      var ms = D.createElement('div'); ms.className = 'co-methods';
+      ms.innerHTML = S.methods.map(function (m) { return METHOD_NAMES[m] ? '<span>' + METHOD_NAMES[m] + '</span>' : ''; }).join('') + (S.methods.indexOf('card') >= 0 ? '<span>Apple Pay</span><span>Google Pay</span>' : '');
+      btn.parentNode.insertBefore(ms, btn);
+    }
+    if (S.remind) {
+      var l = D.createElement('label'); l.className = 'chk';
+      l.innerHTML = '<input type="checkbox" name="muistutus"> <span>Lähetä minulle muistutus sähköpostiin, jos tilaus jää kesken</span>';
+      if (btn) btn.parentNode.insertBefore(l, btn); else f.appendChild(l);
+    }
+    // steps bar
+    var steps = D.createElement('ol'); steps.className = 'co-steps';
+    steps.innerHTML = '<li class="on"><i>1</i>Toimitustiedot</li><li><i>2</i>Maksu</li><li><i>3</i>Vahvistus</li>';
+    f.parentNode.insertBefore(steps, f);
+    function step(n) { Array.prototype.forEach.call(steps.children, function (li, i) { li.className = i + 1 < n ? 'done' : i + 1 === n ? 'on' : ''; if (i + 1 < n) li.querySelector('i').innerHTML = TICK; else li.querySelector('i').textContent = i + 1; }); }
+    // payment step (filled when the shopper continues)
+    var pay = D.createElement('div'); pay.className = 'co-pay'; pay.hidden = true;
+    pay.innerHTML = '<div class="co-card"><h3>Toimitusosoite <button type="button" data-edit>Muokkaa</button></h3><p data-addr></p></div>' +
+      '<div class="co-card"><h3 style="margin-bottom:12px">Maksutapa</h3><div id="co-element"><div class="co-load">Ladataan maksutapoja…</div></div></div>' +
+      '<div class="co-err" role="alert" hidden></div>' +
+      '<button type="button" class="btn pri co-paybtn" data-pay disabled>Maksa</button>' +
+      '<div class="co-trust"><span>' + LOCK + 'Suojattu SSL-yhteys</span><span>' + TICK + 'Maksut käsittelee Stripe</span><span>' + TICK + '14 päivän palautusoikeus</span></div>' +
+      '<p class="small-note" style="text-align:center;margin:0">Painamalla Maksa hyväksyt tilauksen ja <a href="toimitus-ja-palautusehdot.html">toimitusehdot</a>. Korttitietosi eivät tallennu Saunakeskukselle.</p>';
+    f.parentNode.insertBefore(pay, f.nextSibling);
+    var errBox = pay.querySelector('.co-err'), payBtn = pay.querySelector('[data-pay]'), sum = D.querySelector('aside.sum');
+    function showErr(m) { errBox.textContent = m; errBox.hidden = !m; }
+    function back() { pay.hidden = true; f.style.display = ''; step(1); if (sum) sum.classList.remove('co-lock'); if (btn) { btn.disabled = false; btn.textContent = label; } scrollTo({ top: 0, behavior: 'smooth' }); }
+    pay.querySelector('[data-edit]').addEventListener('click', back);
+    var busy = false;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy || !f.reportValidity()) return;
+      var fd = new FormData(f), items = cart().map(function (x) { return { sku: x.s, qty: x.q }; });
+      if (!items.length) return;
+      busy = true; if (btn) { btn.disabled = true; btn.textContent = 'Hetki…'; }
+      send(cartBody('co'));
+      var contact = {}; ['etunimi', 'sukunimi', 'puhelin', 'osoite', 'postinumero', 'kaupunki'].forEach(function (k) { contact[k] = String(fd.get(k) || '').trim(); });
+      fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: S.embedded ? 'elements' : 'hosted', items: items, email: fd.get('sahkoposti'), contact: contact,
+        vid: vid, source: source(), remind: !!fd.get('muistutus'), notes: fd.get('lisatiedot') || '' }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.url) { location.href = j.url; return; }
+          if (!j.clientSecret) throw new Error(j.error || 'Maksun aloitus epäonnistui. Yritä uudelleen.');
+          f.style.display = 'none'; pay.hidden = false; step(2); if (sum) sum.classList.add('co-lock'); showErr('');
+          pay.querySelector('[data-addr]').innerHTML = esc(contact.etunimi + ' ' + contact.sukunimi) + '<br>' + esc(contact.osoite) + '<br>' + esc(contact.postinumero + ' ' + contact.kaupunki) + '<br>' + esc(fd.get('sahkoposti')) + ' · ' + esc(contact.puhelin);
+          scrollTo({ top: 0, behavior: 'smooth' });
+          return mountPayment(j);
+        })
+        .catch(function (err) { back(); alert(err.message); })
+        .then(function () { busy = false; });
+    });
+    var cur = null;
+    function mountPayment(j) {
+      var host = pay.querySelector('#co-element'); host.innerHTML = '<div class="co-load">Ladataan maksutapoja…</div>';
+      payBtn.disabled = true; payBtn.textContent = 'Maksa ' + fmt(j.total);
+      var token = cur = {};
+      return loadScript('https://js.stripe.com/endive/stripe.js').then(function () {
+        if (token !== cur) return;
+        var stripe = Stripe(j.pk, { locale: 'fi' });
+        var opts = { clientSecret: j.clientSecret, elementsOptions: { fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap' }], appearance: {
+          theme: 'stripe', labels: 'above',
+          variables: { colorPrimary: '#2e4a3c', colorText: '#17191a', colorTextSecondary: '#6a6f6c', colorDanger: '#b4471f', colorBackground: '#ffffff',
+            fontFamily: 'Manrope, system-ui, sans-serif', fontSizeBase: '15px', borderRadius: '10px', spacingUnit: '4px', focusBoxShadow: 'none', focusOutline: '2px solid #2e4a3c' },
+          rules: { '.Input': { border: '1.5px solid #e6e4df', boxShadow: 'none', padding: '13px 14px' }, '.Input:focus': { borderColor: '#2e4a3c' },
+            '.Tab': { border: '1.5px solid #e6e4df', boxShadow: 'none' }, '.Tab--selected': { borderColor: '#2e4a3c', boxShadow: '0 0 0 1px #2e4a3c' },
+            '.AccordionItem': { border: '1.5px solid #e6e4df', boxShadow: 'none' }, '.Label': { fontWeight: '600' } } } } };
+        var init = stripe.initCheckoutElementsSdk || stripe.initCheckout;
+        return Promise.resolve(init.call(stripe, opts)).then(function (checkout) {
+          if (token !== cur) return;
+          host.innerHTML = '';
+          var pe = checkout.createPaymentElement({ layout: { type: 'accordion', defaultCollapsed: false, radios: true, spacedAccordionItems: true } });
+          pe.mount(host);
+          var actionsP = checkout.loadActions ? checkout.loadActions().then(function (r) { if (r.type !== 'success') throw new Error((r.error && r.error.message) || 'Maksu ei ole käytettävissä.'); return r.actions; }) : Promise.resolve(checkout);
+          // Stripe requires the page to show the session's own total (total.total.amount) before confirm
+          var payLabel = 'Maksa ' + fmt(j.total);
+          function showTotal(s) { var t = s && s.total && s.total.total; if (t && t.amount) { payLabel = 'Maksa ' + t.amount; if (!busyPay) payBtn.textContent = payLabel; } }
+          var busyPay = false;
+          actionsP.then(function (a) { if (a.getSession) showTotal(a.getSession()); }).catch(function (e) { showErr(e.message); });
+          if (checkout.on) checkout.on('change', function (s) { showTotal(s); if (s && s.canConfirm !== undefined && !busyPay) payBtn.disabled = !s.canConfirm; });
+          pe.on && pe.on('ready', function () { payBtn.disabled = false; });
+          payBtn.onclick = function () {
+            busyPay = true; payBtn.disabled = true; showErr(''); payBtn.textContent = 'Käsitellään maksua…';
+            actionsP.then(function (a) { return a.confirm(); }).then(function (res) {
+              if (res && res.type === 'error') throw new Error(res.error && res.error.message || 'Maksu epäonnistui.');
+              step(3);
+            }).catch(function (e) { busyPay = false; showErr(e.message || 'Maksu epäonnistui. Kokeile toista maksutapaa.'); payBtn.disabled = false; payBtn.textContent = payLabel; });
+          };
+        });
+      }).catch(function (e) {
+        showErr((e && e.message ? e.message + ' ' : '') + 'Voit maksaa myös Stripen maksusivulla.');
+        payBtn.disabled = false; payBtn.textContent = 'Siirry Stripen maksusivulle';
+        payBtn.onclick = function () { S.embedded = false; back(); f.requestSubmit ? f.requestSubmit() : f.submit(); };
+      });
     }
   }
 
@@ -180,7 +288,7 @@
   function cookieBanner() {
     if (D.getElementById('sk-cookie')) return;
     var b = D.createElement('div'); b.id = 'sk-cookie'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Evästeet');
-    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1d2620;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:18px 20px;font:14px/1.55 Manrope,Helvetica,Arial,sans-serif';
+    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:380px;background:#fff;color:#1d2620;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 18px;font:13.5px/1.5 Manrope,Helvetica,Arial,sans-serif';
     b.innerHTML = '<b style="font-size:16px">Evästeet</b><p style="margin:6px 0 14px">Käytämme välttämättömien evästeiden lisäksi Google Ads -evästeitä mainonnan tehokkuuden mittaamiseen. Voit hyväksyä ne tai jatkaa vain välttämättömillä. <a href="/tietosuojaseloste.html" style="color:#2e4a3c">Lue lisää</a></p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button data-c="no" style="padding:10px 16px;border-radius:8px;border:1px solid #cfd5d0;background:#fff;color:#1d2620;font-weight:600;cursor:pointer">Vain välttämättömät</button>' +
       '<button data-c="yes" style="padding:10px 18px;border-radius:8px;border:0;background:#2e4a3c;color:#fff;font-weight:700;cursor:pointer">Hyväksy kaikki</button></div>';

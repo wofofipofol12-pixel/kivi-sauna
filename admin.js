@@ -686,7 +686,7 @@
         return '<tr class="click' + (a.id === d.selected ? ' open' : '') + '" data-acc="' + esc(a.id) + '">' + td('<b>' + esc(a.label) + '</b>' + (a.active ? ' ' + badge('Active at checkout', 'ok') : '') + '<div class="hint">Key ····' + esc(a.last4) + (a.source === 'env' ? ' · set in Netlify' : '') + (a.publishable ? '' : ' · no publishable key') + '</div>') +
           td(mb(a.mode)) + td(num(a.orders30), 1) + td(money(a.revenue30), 1) +
           td('<div class="tools">' + (a.active ? '' : '<button class="btn pri" data-sa="activate" data-id="' + esc(a.id) + '">Use at checkout</button>') + '<button class="btn" data-sa="test" data-id="' + esc(a.id) + '">Test</button>' +
-            (a.source === 'panel' ? '<button class="btn" data-sa="rename" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Rename</button><button class="btn danger" data-sa="remove" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Remove</button>' : '') + '</div>') + '</tr>' + hop(a, i);
+            (a.source === 'panel' && !a.publishable ? '<button class="btn" data-sa="pk" data-id="' + esc(a.id) + '">Add publishable key</button>' : '') + (a.source === 'panel' ? '<button class="btn" data-sa="rename" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Rename</button><button class="btn danger" data-sa="remove" data-id="' + esc(a.id) + '" data-l="' + esc(a.label) + '">Remove</button>' : '') + '</div>') + '</tr>' + hop(a, i);
       });
       var form = d.can_add ? '<form class="form" id="kf" ' + (d.accounts.length && !state.ui.add ? 'hidden' : '') + '><div><label>Account name</label><input class="in" name="label" maxlength="40" autocomplete="off" placeholder="e.g. Stripe 2 · Company Oy"></div>' +
         '<div><label>Secret key</label><input class="in" name="secret" type="password" autocomplete="off" placeholder="sk_live_… or sk_test_…"></div><div><label>Publishable key</label><input class="in" name="publishable" autocomplete="off" placeholder="pk_live_… or pk_test_…"></div>' +
@@ -727,6 +727,14 @@
           (w.error ? '<p class="note note--bad">' + esc(w.error) + '</p>' : w.registered ? '<div class="kv"><div>Apple Pay</div><div>' + esc(w.apple_pay || '—') + '</div><div>Google Pay</div><div>' + esc(w.google_pay || '—') + '</div></div>' : '<button class="btn" id="wreg">Register ' + esc(d.domain) + '</button>') +
           '<p class="hint" style="margin-top:10px">Each Stripe account registers the domain once.</p>');
       }
+      var act0 = d.accounts.filter(function (a) { return a.active; })[0], PM = d.pay_methods_all || {}, on = d.pay_methods || [];
+      h += panel('Checkout on saunakeskus.com', 'Customers pay on your own cart page (Stripe Payment Element, styled like the store). Only methods used in Finland.',
+        act0 && act0.publishable ? badge('On your site', 'ok') : badge('Stripe page', 'warn'),
+        (act0 && !act0.publishable ? '<p class="note" style="margin-top:0">The active account has no publishable key, so customers are sent to the Stripe payment page. Click <b>Add publishable key</b> on the account to pay on your own page.</p>' : '') +
+        '<form class="form" id="pmf">' + Object.keys(PM).map(function (m) {
+          return '<label class="switch"><input type="checkbox" name="pm" value="' + esc(m) + '"' + (on.indexOf(m) >= 0 ? ' checked' : '') + (m === 'card' ? ' disabled' : '') + '><i></i>' + esc(PM[m]) + '</label>';
+        }).join('') + '<div class="tools"><button class="btn pri" id="pmsave">Save payment methods</button></div>' +
+        '<p class="hint">Turn the same methods on in each Stripe account › Settings › Payment methods. A method the account has not turned on is skipped automatically, card always works.</p></form>');
       h += panel('Webhook (recommended)', 'In each Stripe account › Developers › Webhooks, add this endpoint', '', '<div class="copy"><input class="in" readonly value="' + esc(d.webhook_url) + '"><button class="btn" data-copy="' + esc(d.webhook_url) + '">Copy</button></div>' +
         '<p class="hint" style="margin-top:10px">Events: <span class="mono">checkout.session.completed</span> and <span class="mono">checkout.session.async_payment_succeeded</span>. The webhook (and the order confirmation page as a backup) records each order once, lowers stock, marks the cart ordered and sends the confirmation email and Telegram alert.</p>');
       h += panel('Calculate VAT with Stripe Tax', d.tax.source === 'env' ? 'Set by STRIPE_AUTOMATIC_TAX=true in Netlify' : 'Prices already include 25.5 % ALV. Turn this on only if Stripe Tax is set up in the active Stripe account.', d.tax.on ? badge('On', 'ok') : badge('Off'),
@@ -742,6 +750,7 @@
           var id = b.getAttribute('data-id'), t = b.getAttribute('data-sa');
           if (t === 'activate') act(b, 'stripe_activate', { id: id }, 'New checkouts now use this account.');
           if (t === 'test') act(b, 'stripe_test', { id: id }, function (r) { return 'Stripe works (' + r.mode + ' mode).'; });
+          if (t === 'pk') { var k = prompt('Publishable key (pk_live_… or pk_test_…) from Stripe › Developers › API keys'); if (k) act(b, 'stripe_publishable', { id: id, publishable: k }, 'Publishable key saved. Payments now happen on your own checkout page.'); }
           if (t === 'rename') { var l = prompt('Account name', b.getAttribute('data-l')); if (l) act(b, 'stripe_rename', { id: id, label: l }, 'Renamed.'); }
           if (t === 'remove' && confirm('Remove ' + b.getAttribute('data-l') + ' from the panel? Its orders stay. You can add it again later.')) { if (state.ui.acc === id) state.ui.acc = null; act(b, 'stripe_remove', { id: id }, 'Stripe account removed.'); }
         });
@@ -751,6 +760,7 @@
         d.accounts.forEach(function (a) { lim[a.id] = fd.get('lim_' + a.id); });
         act($('#rsave'), 'stripe_rotation_save', { on: !!fd.get('on'), period: fd.get('period'), limits: lim }, 'Rule saved.');
       });
+      var pf = $('#pmf'); if (pf) pf.addEventListener('submit', function (e) { e.preventDefault(); act($('#pmsave'), 'stripe_pay_methods', { methods: $$('#pmf input[name=pm]:checked').map(function (x) { return x.value; }) }, 'Payment methods saved.'); });
       var wr = $('#wreg'); if (wr) wr.addEventListener('click', function () { act(wr, 'stripe_domain_register', { id: d.selected }, 'Domain registered.'); });
       var tx = $('#taxon'); if (tx) tx.addEventListener('change', function () { act(tx, 'stripe_tax', { on: tx.checked }, 'Saved.'); });
       $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { toast('Copied.', true); }); }); });
