@@ -1,0 +1,6 @@
+# Old Shopify (saunakeskus.com) paths -> new site, so Google Merchant Center links keep working after the domain moves
+/pages/:slug      /:slug.html      301
+/policies/*       /toimitus-ja-palautusehdot.html  301
+/collections/*    /tuotteet.html   301
+/cart             /ostoskori.html  301
+/products/*       /tuotteet.html   302
