@@ -30,6 +30,7 @@ if (DB) {
     const inv = new Map(rows.map(r => [r.sku, r]));
     let n = 0;
     for (const p of all) {
+      if (Array.isArray(p.v)) for (const v of p.v) { const rv = inv.get(v.sku); if (rv && rv.price_cents != null) v.p = rv.price_cents / 100; }
       const r = inv.get(p.sku);
       if (!r) continue;
       if (r.price_cents != null) { p.p = r.price_cents / 100; n++; }
@@ -74,6 +75,16 @@ const SERVICE = `<section class="svp" aria-label="Asennus ja takuu">
 <p class="svf">${ICON_SHIELD}<span>Takuun antaa Saunakeskus, Vantaa. Takuu ei rajoita kuluttajansuojalain mukaisia oikeuksiasi.</span><a href="takuu.html">Lue asennus- ja takuuehdot →</a></p>
 </section>`;
 
+// size / power picker: each option has its own SKU and price (sk-live.js switches price, stock and the cart line)
+const VCSS = '<style>.vsel{margin:18px 0 4px}.vsel .vl{font-size:14px;font-weight:600;margin:0 0 8px}.vsel .vl b{font-weight:800}.vopts{display:flex;flex-wrap:wrap;gap:8px}' +
+  '.vopts button{font:600 14px Manrope,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line,#e6e4df);background:#fff;color:var(--ink,#17191a);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25;min-width:84px}' +
+  '.vopts button small{font-weight:500;color:var(--muted,#6a6f6c);font-size:12px}.vopts button:hover{border-color:var(--ink,#17191a)}' +
+  '.vopts button.on{border-color:var(--green,#2e4a3c);box-shadow:0 0 0 1px var(--green,#2e4a3c);background:#f3f7f4}</style>';
+function vsel(p, V) {
+  return `<div class="vsel" data-o="${E(p.vo || 'Malli')}"><p class="vl">${E(p.vo || 'Malli')}: <b>${E(V[0].o)}</b></p><div class="vopts" role="radiogroup" aria-label="${E(p.vo || 'Malli')}">` +
+    V.map((v, k) => `<button type="button" role="radio" aria-checked="${k === 0}" class="${k === 0 ? 'on' : ''}" data-s="${E(v.sku)}" data-p="${Number(v.p).toFixed(2)}" data-o="${E(v.o)}">${E(v.o)}<small>${fmt(v.p)}</small></button>`).join('') + '</div></div>';
+}
+
 function page(title, descr, body, active, extraHead) {
   let head = HEAD.replace(/<title>.*?<\/title>/, `<title>${E(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${E(descr)}">`)
@@ -94,12 +105,13 @@ for (const p of prods) {
   const imgs = p.img.length ? p.img : ['favicon.svg'];
   const thumbs = imgs.length > 1 ? imgs.map((im, k) => `<button class="th${k === 0 ? ' on' : ''}" data-src="${im}" aria-label="Kuva ${k + 1}"><img src="${im}" alt="" loading="lazy" width="84" height="84"></button>`).join('') : '';
   const spec = (p.b ? `<tr><th>Merkki</th><td>${E(p.b)}</td></tr>` : '') + p.spec.map(([k, v]) => `<tr><th>${E(k)}</th><td>${E(v)}</td></tr>`).join('') +
-    `<tr><th>Tuotekoodi</th><td>${E(p.sku)}</td></tr>` + (p.ean ? `<tr><th>EAN</th><td>${E(p.ean)}</td></tr>` : '');
+    `<tr><th>Tuotekoodi</th><td class="sku">${E(p.v && p.v.length ? p.v[0].sku : p.sku)}</td></tr>` + (p.ean ? `<tr><th>EAN</th><td>${E(p.ean)}</td></tr>` : '');
   const avail = p.i
     ? (p.a ? '<span class="av ok" data-ins="1">● Saatavilla – toimitus- ja asennusaika sovitaan kanssasi</span>' : '<span class="av no" data-ins="1">● Tilaustuote – toimitus- ja asennusaika sovitaan kanssasi</span>')
     : (p.a ? '<span class="av ok">● Varastossa – lähetetään 1–2 arkipäivässä</span>' : '<span class="av no">● Tilapäisesti loppu – voit silti tilata, ilmoitamme toimitusajan</span>');
-  const pre = p.f ? '<span class="from">alkaen</span> ' : '';
-  const note = p.f ? '<p class="pnote">Hinta on edullisimman mallin hinta. Lopullinen hinta riippuu valitusta koosta, tehosta tai varustelusta – vahvistamme sen ennen maksua.</p>' : '';
+  const V = Array.isArray(p.v) && p.v.length ? p.v : null;
+  const pre = p.f && !V ? '<span class="from">alkaen</span> ' : '';
+  const note = p.f && !V ? '<p class="pnote">Hinta on edullisimman mallin hinta. Lopullinen hinta riippuu valitusta koosta, tehosta tai varustelusta – vahvistamme sen ennen maksua.</p>' : '';
   let rel = prods.filter(x => x.c === p.c && x.s === p.s && x.h !== p.h).slice(0, 4);
   if (rel.length < 4) rel = rel.concat(prods.filter(x => x.c === p.c && x.h !== p.h && !rel.includes(x)).slice(0, 4 - rel.length));
   const ld = { '@context': 'https://schema.org/', '@type': 'Product', name: p.n, description: p.d, image: imgs.map(im => `${SITE}/${im}`), sku: p.sku,
@@ -116,10 +128,10 @@ for (const p of prods) {
   <div class="gal"><div class="main"><img id="pimg" src="${imgs[0]}" alt="${E(p.n)}" width="1000" height="1000"></div><div class="thumbs">${thumbs}</div></div>
   <div class="info">
    <p class="bn">${E(p.b)}</p><h1>${E(p.n)}</h1>
-   <p class="price">${pre}${fmt(p.p)}</p><p class="vat">sis. ALV 25,5 % · Toimitus Manner-Suomeen 0,00 €</p>${note}
+   <p class="price">${pre}${fmt(p.p)}</p><p class="vat">sis. ALV 25,5 % · Toimitus Manner-Suomeen 0,00 €</p>${note}${V ? vsel(p, V) : ''}
    <p class="lead">${E(p.d)}</p>${avail}
    <div class="buyrow"><div class="qty"><button type="button" data-d="-1" aria-label="Vähemmän">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Määrä"><button type="button" data-d="1" aria-label="Enemmän">+</button></div>
-   <button class="btn pri" id="buy" data-h="${E(p.h)}" data-n="${E(p.n)}" data-p="${Number(p.p).toFixed(2)}" data-f="${p.f ? 1 : 0}" data-s="${E(p.sku)}">Lisää ostoskoriin</button></div>
+   <button class="btn pri" id="buy" data-h="${E(p.h)}" data-n="${E(V ? `${p.n} – ${V[0].o}` : p.n)}" data-p="${Number(V ? V[0].p : p.p).toFixed(2)}" data-f="${p.f && !V ? 1 : 0}" data-s="${E(V ? V[0].sku : p.sku)}"${V ? ` data-base="${E(p.n)}"` : ''}>Lisää ostoskoriin</button></div>
    <a class="ask" href="ota-yhteytta.html?tuote=${E(p.sku)}">Kysy tuotteesta →</a>${p.i ? SERVICE : ''}
    <ul class="perks">${p.i ? '<li>Toimitus- ja asennusaika sovitaan kanssasi tilauksen vahvistuksen jälkeen</li><li>Toimitus rahtina kotiovelle ja asennus paikan päällä</li>' : '<li>Käsittely 1–2 arkipäivää, kuljetus 2–5 arkipäivää</li>'}<li>Toimitus Manner-Suomeen 0,00 €</li><li>14 vuorokauden palautusoikeus</li></ul>
   </div>
@@ -128,12 +140,12 @@ for (const p of prods) {
  <div style="margin-top:70px"><div class="shead"><h2>Samankaltaisia tuotteita</h2><a href="${catlink(p.c, p.s)}">Näytä kaikki</a></div><div class="prow">${rel.map(x => card(x)).join('')}</div></div>
 </main>
 `;
-  const extra = `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
+  const extra = (V ? VCSS + '\n' : '') + `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
   wr(`tuote/${p.h}.html`, page(`${p.n} · Saunakeskus`, p.d, body, p.c, extra));
 }
 
 // ---------- products.json (storefront catalogue) ----------
-wr('products.json', JSON.stringify(prods.map(p => ({ h: p.h, k: p.sku, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, a: !!p.a, i: p.i ? 1 : 0 }))));
+wr('products.json', JSON.stringify(prods.map(p => ({ h: p.h, k: p.sku, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, ...(p.v ? { v: p.v.map(v => [v.sku, Number(v.p)]) } : {}), a: !!p.a, i: p.i ? 1 : 0 }))));
 
 // ---------- Google Merchant feed ----------
 // Google product taxonomy ids (https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt)
@@ -143,10 +155,10 @@ const GPC_SUB = { 'Ulkosaunat': 3992, 'Sisäsaunat': 3992, 'DROP-ympärivuotiset
   'Saunatuoksut': 543687, 'Kylpypyyhkeet ja pyyhkeet': 576 };
 const GPC_CAT = { 'Saunat': 543687, 'Kiukaat': 543687, 'Saunatarvikkeet': 543687, 'Porealtaat ja kylpytynnyrit': 2982 };
 const gpc = p => GPC_SUB[p.s] || GPC_CAT[p.c] || 0;
-const items = prods.map(p => {
+const items = prods.flatMap(p => (Array.isArray(p.v) && p.v.length ? p.v.map((v, k) => ({ ...p, sku: v.sku, n: `${p.n} – ${v.o}`, p: v.p, gid: k ? '' : p.gid, ean: k ? '' : p.ean, grp: p.sku, q: k ? `?v=${encodeURIComponent(v.sku)}` : '' })) : [p])).map(p => {
   const imgs = p.img.length ? p.img : [];
   const g = [`<g:id>${X(p.gid || (p.sku || p.h).slice(0, 50))}</g:id>`, `<title>${X(p.n.slice(0, 150))}</title>`, `<description>${X(p.d)}</description>`,
-    `<link>${SITE}/tuote/${p.h}.html</link>`, imgs[0] ? `<g:image_link>${SITE}/${imgs[0]}</g:image_link>` : '',
+    `<link>${SITE}/tuote/${p.h}.html${p.q || ''}</link>`, p.grp ? `<g:item_group_id>${X(p.grp.slice(0, 50))}</g:item_group_id>` : '', imgs[0] ? `<g:image_link>${SITE}/${imgs[0]}</g:image_link>` : '',
     ...imgs.slice(1).map(im => `<g:additional_image_link>${SITE}/${im}</g:additional_image_link>`),
     `<g:availability>${p.a ? 'in_stock' : 'out_of_stock'}</g:availability>`, `<g:price>${Number(p.p).toFixed(2)} EUR</g:price>`,
     '<g:condition>new</g:condition>', `<g:brand>${X(p.b || 'Saunakeskus')}</g:brand>`,

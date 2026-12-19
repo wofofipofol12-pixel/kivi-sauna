@@ -7499,7 +7499,20 @@
      "6-13"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-M3-WKM3-16-5",
+     "o": "16,5 kW",
+     "p": 676.9
+    },
+    {
+     "sku": "HA-M3-WKM3-16-5LS",
+     "o": "16,5 kW (sivuluukku)",
+     "p": 1010
+    }
+   ]
   },
   {
    "h": "kompaktni-saunova-kamna-na-drevo-s-moznosti-prikladani-z-jine-mistnosti-harvia-austria-m3-16-5-kw-pro-sudove-sauny",
@@ -7550,7 +7563,20 @@
      "6-13"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-M3-WKM3-16-5-SUDSAU",
+     "o": "16,5 kW",
+     "p": 676.9
+    },
+    {
+     "sku": "HA-M3-WKM3-16-5LS-SUDSAU",
+     "o": "16,5 kW (sivuluukku)",
+     "p": 1010
+    }
+   ]
   },
   {
    "h": "saunova-kamna-na-drevo-huum-hive-flow-9-8-kw-elegantni-s-moznosti-prikladani-z-jine-mistnosti",
@@ -7679,7 +7705,25 @@
      "Lattialle"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-HIVE-WOOD-13",
+     "o": "13 kW",
+     "p": 1520
+    },
+    {
+     "sku": "HUUM-HIVE-WOOD-17",
+     "o": "17 kW",
+     "p": 1750
+    },
+    {
+     "sku": "HUUM-HIVE-WOOD-17LS",
+     "o": "17 kW (sivuluukku)",
+     "p": 1900
+    }
+   ]
   },
   {
    "h": "dvouplastovy-komin-z-nerezove-oceli-harvia-austria-whp1000-ve-stribrne-cerne-barve",
@@ -8801,7 +8845,25 @@
      "410x290x650"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-100E4-5-HME450400BX",
+     "o": "4,5 kW",
+     "p": 376.9
+    },
+    {
+     "sku": "HA-100E6-HME600400BX",
+     "o": "6 kW",
+     "p": 394.9
+    },
+    {
+     "sku": "HA-100E9-HME900400BX",
+     "o": "9 kW",
+     "p": 435.9
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-harvia-austria-virta-wall-4-5-6-7-5-9kw-moderniho-vzhledu",
@@ -8967,7 +9029,25 @@
      "270x270x975"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-CLIFF-6",
+     "o": "6 kW",
+     "p": 1100
+    },
+    {
+     "sku": "HUUM-CLIFF-9",
+     "o": "9 kW",
+     "p": 1190
+    },
+    {
+     "sku": "HUUM-CLIFF-10-5",
+     "o": "10,5 kW",
+     "p": 1260
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-huum-core-black-6-9-10-5kw-elegantni-montaz-na-podlahu",
@@ -9022,7 +9102,25 @@
      "400x400x830"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-CORE-6-BLACK",
+     "o": "6 kW",
+     "p": 1260
+    },
+    {
+     "sku": "HUUM-CORE-9-BLACK",
+     "o": "9 kW",
+     "p": 1480
+    },
+    {
+     "sku": "HUUM-CORE-10-5-BLACK",
+     "o": "10,5 kW",
+     "p": 1740
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-huum-core-6-9-10-5kw-elegantni-s-moznosti-volby-plaste-montaz-na-podlahu",
@@ -9074,7 +9172,25 @@
      "400x400x830"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-CORE-6",
+     "o": "6 kW",
+     "p": 1120
+    },
+    {
+     "sku": "HUUM-CORE-9",
+     "o": "9 kW",
+     "p": 1370
+    },
+    {
+     "sku": "HUUM-CORE-10-5",
+     "o": "10,5 kW",
+     "p": 1630
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-huum-drop-4-5-6-7-9-elegantni-montaz-na-stenu",
@@ -9125,7 +9241,30 @@
      "390x335x590"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-DROP-4-5",
+     "o": "4,5 kW",
+     "p": 619.9
+    },
+    {
+     "sku": "HUUM-DROP-6",
+     "o": "6 kW",
+     "p": 706.9
+    },
+    {
+     "sku": "HUUM-DROP-7",
+     "o": "7 kW",
+     "p": 746.9
+    },
+    {
+     "sku": "HUUM-DROP-9",
+     "o": "9 kW",
+     "p": 796.9
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-huum-hive-mini-6-9-11kw-elegantni-montaz-na-podlahu",
@@ -9180,7 +9319,25 @@
      "750xØ460"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-HIVE-MINI-6",
+     "o": "6 kW",
+     "p": 1100
+    },
+    {
+     "sku": "HUUM-HIVE-MINI-9",
+     "o": "9 kW",
+     "p": 1190
+    },
+    {
+     "sku": "HUUM-HIVE-MINI-10-5",
+     "o": "11 kW",
+     "p": 1250
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-huum-hive-12-15-18kw-elegantni-montaz-na-podlahu",
@@ -10058,7 +10215,25 @@
      "410x290x650"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-100-4-5-HM450400BX",
+     "o": "4,5 kW",
+     "p": 457.9
+    },
+    {
+     "sku": "HA-100-6-HM600400BX",
+     "o": "6 kW",
+     "p": 472.9
+    },
+    {
+     "sku": "HA-100-9-HM900400BX",
+     "o": "9 kW",
+     "p": 508.9
+    }
+   ]
   },
   {
    "h": "saunove-elektricke-topidlo-harvia-austria-concept-r-9kw-a-10-5kw-moderniho-vzhledu",
@@ -18948,7 +19123,30 @@
      "1200x1900x1200"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Malli",
+   "v": [
+    {
+     "sku": "CAR-SHOKKI-B",
+     "o": "B",
+     "p": 3000
+    },
+    {
+     "sku": "CAR-SHOKKI-BF",
+     "o": "BF",
+     "p": 4570
+    },
+    {
+     "sku": "CAR-SHOKKI-BFL",
+     "o": "BFL",
+     "p": 5130
+    },
+    {
+     "sku": "CAR-SHOKKI-BFLE",
+     "o": "BFLE",
+     "p": 9140
+    }
+   ]
   },
   {
    "h": "budfitter-lehka-a-odolna-ochlazovaci-kad-s-minimalistym-designem",
@@ -19081,7 +19279,45 @@
      "100 x 72 cm, 110 x 77 cm, 122 x 72 cm, 130 x 79 cm, 149 x 90 cm, 161 x 79 cm, 168 x 106 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "BLU-OCHLAKOUPKAD-KAM-K500-03",
+     "o": "100 × 72 cm",
+     "p": 2340
+    },
+    {
+     "sku": "BLU-OCHLAKOUPKAD-KAM-K510-03",
+     "o": "110 × 77 cm",
+     "p": 2390
+    },
+    {
+     "sku": "BLU-OCHLAKOUPKAD-KAM-TB-K-122x72",
+     "o": "122 × 72 cm",
+     "p": 2690
+    },
+    {
+     "sku": "BLU-OCHLAKOUPKAD-KAM-TB-K-130x79",
+     "o": "130 × 79 cm",
+     "p": 3350
+    },
+    {
+     "sku": "BLU-OCHLAKOUPKAD-KAM-TB-K-149x90",
+     "o": "149 × 90 cm",
+     "p": 3960
+    },
+    {
+     "sku": "BLU-OCHLAKOUPKAD-KAM-TB-K-161x79",
+     "o": "161 × 79 cm",
+     "p": 4570
+    },
+    {
+     "sku": "BLU-OCHLAKOUPKAD-KAM-TB-K-168x106",
+     "o": "168 × 106 cm",
+     "p": 5080
+    }
+   ]
   },
   {
    "h": "drevena-ochlazovaci-kad-z-thermowood-s-vlozkou-ze-sklolaminatu-cold-tub-talvi",
@@ -21613,7 +21849,20 @@
      "220 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Pituus",
+   "v": [
+    {
+     "sku": "AUR-NORA-207",
+     "o": "207 cm",
+     "p": 7920
+    },
+    {
+     "sku": "AURO-NORA-247",
+     "o": "247 cm",
+     "p": 8230
+    }
+   ]
   },
   {
    "h": "hranata-sudova-sauna-z-thermowood-cube-125",
@@ -23570,7 +23819,25 @@
      "Ulkotiloihin"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Pituus",
+   "v": [
+    {
+     "sku": "VMS-SB-RT-229-223",
+     "o": "227 cm",
+     "p": 5790
+    },
+    {
+     "sku": "VMS-SB-RT-229-260",
+     "o": "264 cm",
+     "p": 6400
+    },
+    {
+     "sku": "VMS-SB-RT-229-300",
+     "o": "301 cm",
+     "p": 6910
+    }
+   ]
   },
   {
    "h": "sudova-sauna-s-terasou-z-thermowoodu-luma-comfy-black-edition",
@@ -23621,7 +23888,25 @@
      "Ulkotiloihin"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Pituus",
+   "v": [
+    {
+     "sku": "VMS-SB-RT-229-223-IGN",
+     "o": "227 cm",
+     "p": 7310
+    },
+    {
+     "sku": "VMS-SB-RT-229-260-IGN",
+     "o": "264 cm",
+     "p": 7920
+    },
+    {
+     "sku": "VMS-SB-RT-229-300-IGN",
+     "o": "301 cm",
+     "p": 8430
+    }
+   ]
   },
   {
    "h": "sudova-sauna-z-thermowood-s-terasou-luma-comfy-vcetne-montaze",
@@ -23786,7 +24071,20 @@
      "Ulkotiloihin"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Pituus",
+   "v": [
+    {
+     "sku": "VMS-SB-R-229-223",
+     "o": "227 cm",
+     "p": 5890
+    },
+    {
+     "sku": "VMS-SB-R-229-300",
+     "o": "301 cm",
+     "p": 6400
+    }
+   ]
   },
   {
    "h": "sudova-sauna-z-thermowoodu-halo-comfy-black-edition",
@@ -23837,7 +24135,20 @@
      "Ulkotiloihin"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Pituus",
+   "v": [
+    {
+     "sku": "VMS-SB-R-229-223-IGN",
+     "o": "227 cm",
+     "p": 7420
+    },
+    {
+     "sku": "VMS-SB-R-229-300-IGN",
+     "o": "301 cm",
+     "p": 7920
+    }
+   ]
   },
   {
    "h": "sudova-sauna-z-thermowoodu-halo-cosy",
@@ -23888,7 +24199,25 @@
      "Ulkotiloihin"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Pituus",
+   "v": [
+    {
+     "sku": "VMS-SB-R-190-149",
+     "o": "153 cm",
+     "p": 4880
+    },
+    {
+     "sku": "VMS-SB-R-190-180",
+     "o": "187 cm",
+     "p": 5130
+    },
+    {
+     "sku": "VMS-SB-R-190-223",
+     "o": "227 cm",
+     "p": 5380
+    }
+   ]
   },
   {
    "h": "bezchlorova-desinfekce-lacaform-chemosan-univerzalni-do-wellness-a-fitness-provozu-obsah-baleni-1-10-l",
@@ -32535,7 +32864,20 @@
      "1,5 h, 2.5 h"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Halkaisija",
+   "v": [
+    {
+     "sku": "13779",
+     "o": "200 cm",
+     "p": 4010
+    },
+    {
+     "sku": "13780",
+     "o": "225 cm",
+     "p": 4510
+    }
+   ]
   },
   {
    "h": "koupaci-sud-vesi-classic-vertikalni-topidlo",
@@ -32594,7 +32936,20 @@
      "1,5 h, 2.5 h"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Halkaisija",
+   "v": [
+    {
+     "sku": "12746",
+     "o": "200 cm",
+     "p": 3990
+    },
+    {
+     "sku": "12747",
+     "o": "225 cm",
+     "p": 4510
+    }
+   ]
   },
   {
    "h": "koupaci-sud-vesi-jacuzzi",

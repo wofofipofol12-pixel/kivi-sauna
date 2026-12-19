@@ -64,24 +64,7 @@
   fetch('/api/stock').then(function (r) { return r.ok ? r.json() : null; }).then(function (S) {
     if (!S) return; window.SK_LIVE = S; initAds(S);
     // product page
-    if (buy) {
-      var sku = buy.getAttribute('data-s'), crumbs = D.querySelectorAll('.crumbs a'), dept = crumbs[1] ? crumbs[1].textContent : '';
-      var cat = Math.round(parseFloat(buy.getAttribute('data-p')) * 100), from = buy.getAttribute('data-f') === '1';
-      var pr = priceFor(S, sku, cat, dept), pe = D.querySelector('.info .price');
-      if (pe && (pr.pay !== cat || pr.pct)) { var h = priceHtml(S, pr, from); if (h) pe.innerHTML = h; else pe.innerHTML = (from ? '<span class="from">alkaen</span> ' : '') + fmt(pr.pay); }
-      buy.setAttribute('data-p', (pr.pay / 100).toFixed(2));
-      var st = S.stock[sku], av = D.querySelector('.info .av');
-      if (av && st !== undefined && av.getAttribute('data-ins')) {
-        av.className = st > 0 ? 'av ok' : 'av no';
-        av.textContent = st > 0 ? '● Saatavilla – toimitus- ja asennusaika sovitaan kanssasi' : '● Tilaustuote – toimitus- ja asennusaika sovitaan kanssasi';
-      } else if (av && st !== undefined) {
-        if (st <= 0) { av.className = 'av no'; av.textContent = '● Tilapäisesti loppu – voit silti tilata, ilmoitamme toimitusajan'; }
-        else if (!S.auto_restock && S.low > 0 && st <= S.low) { av.className = 'av ok'; av.textContent = '● Vain ' + st + ' jäljellä varastossa'; }
-        else { av.className = 'av ok'; av.textContent = '● Varastossa – lähetetään 1–2 arkipäivässä'; }
-      }
-      var ld = D.querySelector('script[type="application/ld+json"]');
-      if (ld) try { var j = JSON.parse(ld.textContent); j.offers.price = (pr.pay / 100).toFixed(2); if (st !== undefined) j.offers.availability = st > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'; ld.textContent = JSON.stringify(j); } catch (e) {}
-    }
+    if (buy) productPrice(S);
     // product cards (static and the catalogue grid)
     var dirty = Object.keys(S.prices || {}).length || S.sale || true;
     if (dirty && D.querySelector('.pcard, #grid')) loadCatalog().then(function (C) {
@@ -101,11 +84,51 @@
     var c = cart();
     if (c.length && window.SK) loadCatalog().then(function (C) {
       var changed = false;
-      c.forEach(function (x) { var p = C[x.h]; if (!p) return; var pr = priceFor(S, x.s, Math.round(p.p * 100), p.c), v = +(pr.pay / 100).toFixed(2); if (v !== x.p) { x.p = v; changed = true; } });
+      c.forEach(function (x) { var p = C[x.h]; if (!p) return; var base = p.p; if (p.v) { var vv = p.v.filter(function (v) { return v[0] === x.s; })[0]; if (!vv) return; base = vv[1]; } var pr = priceFor(S, x.s, Math.round(base * 100), p.c), v = +(pr.pay / 100).toFixed(2); if (v !== x.p) { x.p = v; changed = true; } });
       if (changed) window.SK.put(c);
     });
     checkoutPage(S);
   }).catch(function () {});
+
+
+  /* ---------- product page: live price / stock for the chosen variant ---------- */
+  function productPrice(S) {
+    var sku = buy.getAttribute('data-s'), crumbs = D.querySelectorAll('.crumbs a'), dept = crumbs[1] ? crumbs[1].textContent : '';
+    if (!buy.getAttribute('data-c')) buy.setAttribute('data-c', buy.getAttribute('data-p'));
+    var cat = Math.round(parseFloat(buy.getAttribute('data-c')) * 100), from = buy.getAttribute('data-f') === '1';
+    var pr = S ? priceFor(S, sku, cat, dept) : { reg: cat, pay: cat, pct: 0 }, pe = D.querySelector('.info .price');
+    if (pe) pe.innerHTML = (S && priceHtml(S, pr, from)) || ((from ? '<span class="from">alkaen</span> ' : '') + fmt(pr.pay));
+    buy.setAttribute('data-p', (pr.pay / 100).toFixed(2));
+    if (!S) return;
+    var st = S.stock[sku], av = D.querySelector('.info .av');
+    if (av && st !== undefined && av.getAttribute('data-ins')) {
+      av.className = st > 0 ? 'av ok' : 'av no';
+      av.textContent = st > 0 ? '● Saatavilla – toimitus- ja asennusaika sovitaan kanssasi' : '● Tilaustuote – toimitus- ja asennusaika sovitaan kanssasi';
+    } else if (av && st !== undefined) {
+      if (st <= 0) { av.className = 'av no'; av.textContent = '● Tilapäisesti loppu – voit silti tilata, ilmoitamme toimitusajan'; }
+      else if (!S.auto_restock && S.low > 0 && st <= S.low) { av.className = 'av ok'; av.textContent = '● Vain ' + st + ' jäljellä varastossa'; }
+      else { av.className = 'av ok'; av.textContent = '● Varastossa – lähetetään 1–2 arkipäivässä'; }
+    }
+    var ld = D.querySelector('script[type="application/ld+json"]');
+    if (ld) try { var j = JSON.parse(ld.textContent); j.sku = sku; j.offers.price = (pr.pay / 100).toFixed(2); if (st !== undefined) j.offers.availability = st > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'; ld.textContent = JSON.stringify(j); } catch (e) {}
+  }
+  /* size / power picker */
+  (function () {
+    var box = D.querySelector('.vsel'); if (!box || !buy) return;
+    var btns = box.querySelectorAll('.vopts button'), lab = box.querySelector('.vl b'), base = buy.getAttribute('data-base') || buy.getAttribute('data-n');
+    function pick(b, push) {
+      Array.prototype.forEach.call(btns, function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
+      if (lab) lab.textContent = b.getAttribute('data-o');
+      buy.setAttribute('data-s', b.getAttribute('data-s')); buy.setAttribute('data-c', b.getAttribute('data-p')); buy.setAttribute('data-p', b.getAttribute('data-p'));
+      buy.setAttribute('data-n', base + ' – ' + b.getAttribute('data-o'));
+      var sk = D.querySelector('.spec td.sku, [data-sku-cell]'); if (sk) sk.textContent = b.getAttribute('data-s');
+      productPrice(window.SK_LIVE || null);
+      if (push) try { var u = new URL(location.href); if (b === btns[0]) u.searchParams.delete('v'); else u.searchParams.set('v', b.getAttribute('data-s')); history.replaceState(null, '', u); } catch (e) {}
+    }
+    Array.prototype.forEach.call(btns, function (b) { b.addEventListener('click', function () { pick(b, true); }); });
+    var want = new URLSearchParams(location.search).get('v');
+    if (want) Array.prototype.forEach.call(btns, function (b) { if (b.getAttribute('data-s') === want) pick(b, false); });
+  })();
 
   /* ---------- cart page: pay on our own page (Stripe Payment Element), hosted Stripe page as fallback, plain order form otherwise ---------- */
   var CO_CSS = '.co-steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 6px;counter-reset:s;font-size:13.5px;font-weight:600;color:var(--muted,#6a6f6c)}' +

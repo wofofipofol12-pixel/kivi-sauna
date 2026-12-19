@@ -10,11 +10,15 @@ export const TZ = STORE.tz;
 export const CUR = STORE.currency;
 
 // ---------- catalogue ----------
-export const PRODUCTS = CATALOG_FILE.products.filter(p => !p.hidden).map(p => ({
-  sku: p.sku, handle: p.h, name: p.n, brand: p.b, dept: p.c, sub: p.s, price_cents: Math.round(p.p * 100), from: !!p.f,
-  available: !!p.a, img: p.img || [], desc: p.d, ean: p.ean || '', gid: p.gid || '', install: !!p.i }));
+// A product with sizes / power options (field v) becomes one entry per variant: own SKU, price, stock and name.
+export const PRODUCTS = CATALOG_FILE.products.filter(p => !p.hidden).flatMap(p => {
+  const base = { handle: p.h, brand: p.b, dept: p.c, sub: p.s, available: !!p.a, img: p.img || [], desc: p.d, install: !!p.i };
+  if (!Array.isArray(p.v) || !p.v.length) return [{ ...base, sku: p.sku, name: p.n, price_cents: Math.round(p.p * 100), from: !!p.f, ean: p.ean || '', gid: p.gid || '' }];
+  return p.v.map((v, i) => ({ ...base, sku: v.sku, name: `${p.n} – ${v.o}`, variant: v.o, option: p.vo || '', group: p.sku, price_cents: Math.round(v.p * 100), from: false,
+    ean: i === 0 ? p.ean || '' : '', gid: i === 0 ? p.gid || '' : '' }));
+});
 export const BY_SKU = new Map(PRODUCTS.map(p => [p.sku, p]));
-export const BY_HANDLE = new Map(PRODUCTS.map(p => [p.handle, p]));
+export const BY_HANDLE = new Map([...PRODUCTS].reverse().map(p => [p.handle, p]));
 export const DEPTS = [...new Set(PRODUCTS.map(p => p.dept))];
 export const productUrl = p => `${SITE}/tuote/${p.handle}.html`;
 export const imageUrl = p => p.img[0] ? `${SITE}/${p.img[0]}` : '';
