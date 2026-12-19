@@ -20,7 +20,7 @@ const catalog = JSON.parse(rd('data/catalog.json'));
 const all = catalog.products;
 
 // Bake prices and stock saved in /admin into the static pages (the site also updates them live via /api/stock).
-const DB = process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL;
+const DB = process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL || process.env.NETLIFY_DB_URL;
 if (DB) {
   try {
     const { neon } = await import('@neondatabase/serverless');

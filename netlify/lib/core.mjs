@@ -21,7 +21,7 @@ export const imageUrl = p => p.img[0] ? `${SITE}/${p.img[0]}` : '';
 
 // ---------- database ----------
 let _sql;
-export const dbUrl = () => env('DATABASE_URL') || env('NETLIFY_DATABASE_URL');
+export const dbUrl = () => env('DATABASE_URL') || env('NETLIFY_DATABASE_URL') || env('NETLIFY_DB_URL');
 export async function q(text, params = []) {
   if (!_sql) {
     const url = dbUrl();
