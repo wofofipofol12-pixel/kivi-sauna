@@ -54,16 +54,17 @@ function form(obj, prefix = '', out = []) {
   }
   return out.join('&');
 }
-export async function stripe(path, { method = 'GET', params, key } = {}) {
+export const API_LATEST = '2026-12-16.endive';
+export async function stripe(path, { method = 'GET', params, key, version } = {}) {
   const secret = key || (await stripeKeys()).secret;
   if (!secret) throw httpError(400, 'Stripe is not connected.');
   let url = `https://api.stripe.com/v1/${path}`;
-  const opts = { method, headers: { authorization: `Bearer ${secret}`, 'stripe-version': '2024-06-20' } };
+  const opts = { method, headers: { authorization: `Bearer ${secret}`, 'stripe-version': version || '2024-06-20' } };
   if (params && method === 'GET') url += (url.includes('?') ? '&' : '?') + form(params);
   else if (params) { opts.body = form(params); opts.headers['content-type'] = 'application/x-www-form-urlencoded'; }
   const r = await fetch(url, opts);
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(httpError(r.status === 401 ? 400 : 502, 'Stripe: ' + (data.error?.message || r.status)), { stripeStatus: r.status });
+  if (!r.ok) throw Object.assign(httpError(r.status === 401 ? 400 : 502, 'Stripe: ' + (data.error?.message || r.status)), { stripeStatus: r.status, stripeError: data.error || {} });
   return data;
 }
 // A Checkout session belongs to one account: try the active one first, then the others.
@@ -119,4 +120,12 @@ export async function checkoutAccount() {
     }
   }
   return { ...pick, rotated: pick.id !== active.id };
+}
+
+// Payment methods offered on the site's own checkout (Finland). Card always on; it also shows Apple Pay / Google Pay.
+export const PAY_METHODS = { card: 'Card (Visa, Mastercard) + Apple Pay / Google Pay', mobilepay: 'MobilePay', klarna: 'Klarna (invoice / instalments)', pay_by_bank: 'Pay by bank (Finnish online banks)', paypal: 'PayPal' };
+export const PM_DEFAULT = ['card', 'mobilepay', 'klarna', 'pay_by_bank'];
+export async function payMethodsSetting() {
+  const v = await getSetting('pay_methods');
+  return Array.isArray(v) ? ['card', ...v.filter(m => m !== 'card' && PAY_METHODS[m])] : PM_DEFAULT;
 }

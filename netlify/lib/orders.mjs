@@ -62,13 +62,16 @@ export async function recordStripeSession(id) {
   const { session: s, account } = await findSession(id, { 'expand[0]': 'line_items.data.price.product' });
   if (s.payment_status !== 'paid' && s.payment_status !== 'no_payment_required') return { created: false, pending: true, session: s };
   const cd = s.customer_details || {};
-  const ship = s.shipping_details || s.collected_information?.shipping_details || (cd.address ? { name: cd.name, address: cd.address } : null);
+  const md0 = s.metadata || {};
+  const ship = s.shipping_details || s.collected_information?.shipping_details
+    || (md0.ship_line1 ? { name: md0.ship_name, address: { line1: md0.ship_line1, postal_code: md0.ship_postal, city: md0.ship_city, country: 'FI' } } : null)
+    || (cd.address ? { name: cd.name, address: cd.address } : null);
   const items = (s.line_items?.data || []).map(li => ({ sku: li.price?.product?.metadata?.sku || '', name: li.description || li.price?.product?.name || '', qty: li.quantity, total_cents: li.amount_total }))
     .filter(i => i.sku !== '__shipping');
   const shipLine = (s.line_items?.data || []).find(li => li.price?.product?.metadata?.sku === '__shipping');
   const tax = s.total_details?.amount_tax || taxIncluded(s.amount_total);
   const md = s.metadata || {};
-  return recordOrder({ session_id: s.id, email: cd.email || s.customer_email, name: cd.name || ship?.name, phone: cd.phone, shipping: ship, items,
+  return recordOrder({ session_id: s.id, email: cd.email || s.customer_email, name: md0.ship_name || cd.name || ship?.name, phone: cd.phone || md0.ship_phone || null, shipping: ship, items,
     subtotal_cents: s.amount_subtotal - (shipLine?.amount_total || 0), tax_cents: tax, total_cents: s.amount_total, currency: (s.currency || CUR).toUpperCase(),
     payment_intent: typeof s.payment_intent === 'string' ? s.payment_intent : s.payment_intent?.id, livemode: !!s.livemode, source: md.source || null,
     shipping_cents: shipLine?.amount_total || s.shipping_cost?.amount_total || 0, gift: md.gift_msg || md.gift_from ? { msg: md.gift_msg || '', from: md.gift_from || '' } : null, vid: md.vid, stripe_account: account.label, stripe_account_id: account.id });

@@ -1,7 +1,7 @@
 // /api/admin — every admin page reads from here (GET ?view=) and every change goes through here (POST {action}).
 import crypto from 'node:crypto';
 import { q, ready, json, env, dbUrl, STORE, SITE, TZ, CUR, PRODUCTS, BY_SKU, DEPTS, inventory, getSetting, setSetting, encrypt, decrypt, getSale, saleLive, salePct, applyPct, priceOf, orderNo, isEmail, money } from '../lib/core.mjs';
-import { stripe, stripeKeys, accounts, saveAccount, removeAccount, modeOf, automaticTax, rotation, takenThisPeriod, checkoutAccount, PERIODS } from '../lib/stripe.mjs';
+import { stripe, stripeKeys, accounts, saveAccount, removeAccount, modeOf, automaticTax, rotation, takenThisPeriod, checkoutAccount, PERIODS, PAY_METHODS, payMethodsSetting } from '../lib/stripe.mjs';
 import { notifyConfig, KINDS, KIND_LABEL, renderEmail, sampleData, sendEmail, sendTemplate, telegram, tgCall, tgEsc, tgOn, TG_ALERTS, adminLink } from '../lib/notify.mjs';
 import { orderAlert } from '../lib/orders.mjs';
 
@@ -311,7 +311,7 @@ const VIEWS = {
     const sel = accs.find(a => a.id === url?.searchParams.get('acc')) || accs.find(a => a.active);
     const base = { accounts: list, rotation: { on: rot.on, period: rot.period }, taking: now ? { id: now.id, label: now.label, rotated: now.rotated } : null, max: 3, can_add: accs.filter(a => a.source === 'panel').length < 3, selected: sel?.id || null, connected: !!sel,
       mode: sel ? modeOf(sel.secret) : null, last4: sel ? last4(sel.secret) : null, source: sel?.source || null, env_key: !!env('STRIPE_SECRET_KEY'),
-      webhook_url: `${SITE}/api/stripe-webhook`, tax, domain: new URL(SITE).hostname };
+      webhook_url: `${SITE}/api/stripe-webhook`, tax, pay_methods: await payMethodsSetting(), pay_methods_all: PAY_METHODS, domain: new URL(SITE).hostname };
     if (!sel) return base;
     const key = sel.secret;
     const safe = async p => { try { return await p; } catch (e) { return { error: e.message }; } };
@@ -560,6 +560,21 @@ const ACTIONS = {
     await stripe('checkout/sessions', { params: { limit: 1 }, key: secret });
     const rec = await saveAccount({ id: id || null, label, secret, publishable });
     return { ok: true, id: rec.id, mode: modeOf(secret) };
+  },
+  async stripe_publishable({ id, publishable }) {
+    publishable = String(publishable || '').trim();
+    if (!/^pk_(test|live)_\w+$/.test(publishable)) throw Object.assign(new Error('The publishable key starts with pk_live_ or pk_test_.'), { status: 400 });
+    const saved = (await getSetting('stripe_accounts')) || [];
+    const a = saved.find(x => x.id === id), full = (await accounts()).find(x => x.id === id);
+    if (!a || !full) throw Object.assign(new Error('Account not found.'), { status: 404 });
+    if (modeOf(full.secret) !== (publishable.startsWith('pk_live') ? 'live' : 'test')) throw Object.assign(new Error('Both keys must be from the same mode (live or test).'), { status: 400 });
+    a.publishable = publishable; await setSetting('stripe_accounts', saved);
+    return { ok: true };
+  },
+  async stripe_pay_methods({ methods }) {
+    const list = ['card', ...(Array.isArray(methods) ? methods : []).filter(m => m !== 'card' && PAY_METHODS[m])];
+    await setSetting('pay_methods', [...new Set(list)]);
+    return { ok: true };
   },
   async stripe_rename({ id, label }) {
     const saved = (await getSetting('stripe_accounts')) || [];
