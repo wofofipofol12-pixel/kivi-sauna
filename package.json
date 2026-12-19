@@ -1,0 +1,11 @@
+{
+  "name": "saunakeskus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.6"
+  }
+}

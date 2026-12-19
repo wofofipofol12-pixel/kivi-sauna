@@ -1,0 +1,153 @@
+// Shared server code: config, catalogue, database, settings, encryption, prices and sale.
+import crypto from 'node:crypto';
+import STORE from '../../store.config.json' with { type: 'json' };
+import CATALOG_FILE from '../../data/catalog.json' with { type: 'json' };
+
+export { STORE };
+export const env = k => (globalThis.Netlify?.env?.get?.(k)) ?? process.env[k];
+export const SITE = (env('SITE_URL') || STORE.site).replace(/\/$/, '');
+export const TZ = STORE.tz;
+export const CUR = STORE.currency;
+
+// ---------- catalogue ----------
+export const PRODUCTS = CATALOG_FILE.products.filter(p => !p.hidden).map(p => ({
+  sku: p.sku, handle: p.h, name: p.n, brand: p.b, dept: p.c, sub: p.s, price_cents: Math.round(p.p * 100), from: !!p.f,
+  available: !!p.a, img: p.img || [], desc: p.d, ean: p.ean || '', gid: p.gid || '', install: !!p.i }));
+export const BY_SKU = new Map(PRODUCTS.map(p => [p.sku, p]));
+export const BY_HANDLE = new Map(PRODUCTS.map(p => [p.handle, p]));
+export const DEPTS = [...new Set(PRODUCTS.map(p => p.dept))];
+export const productUrl = p => `${SITE}/tuote/${p.handle}.html`;
+export const imageUrl = p => p.img[0] ? `${SITE}/${p.img[0]}` : '';
+
+// ---------- database ----------
+let _sql;
+// Netlify Database sets NETLIFY_DB_URL (and gives each deploy preview its own branch); DATABASE_URL overrides it.
+export const dbUrl = () => env('DATABASE_URL') || env('NETLIFY_DB_URL') || env('NETLIFY_DATABASE_URL');
+export async function q(text, params = []) {
+  if (!_sql) {
+    const url = dbUrl();
+    if (!url) throw httpError(503, 'Database is not connected (DATABASE_URL missing).');
+    const { getDatabase } = await import('@netlify/database');
+    const db = env('DATABASE_URL') || env('PG_LOCAL') ? getDatabase({ connectionString: url }) : getDatabase();
+    _sql = async (t, p) => (await db.pool.query(t, p)).rows;
+  }
+  return _sql(text, params);
+}
+export function httpError(status, message) { return Object.assign(new Error(message), { status }); }
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS inventory (sku text PRIMARY KEY, stock int NOT NULL DEFAULT 0 CHECK (stock >= 0), price_cents int NULL, updated_at timestamptz NOT NULL DEFAULT now())`,
+  `CREATE TABLE IF NOT EXISTS orders (id bigserial PRIMARY KEY, session_id text UNIQUE, created_at timestamptz NOT NULL DEFAULT now(), status text NOT NULL DEFAULT 'paid',
+    email text, name text, phone text, shipping jsonb, items jsonb NOT NULL DEFAULT '[]', subtotal_cents int NOT NULL DEFAULT 0, tax_cents int NOT NULL DEFAULT 0,
+    total_cents int NOT NULL DEFAULT 0, currency text, payment_intent text, livemode bool NOT NULL DEFAULT true, tracking_carrier text, tracking_number text,
+    shipped_at timestamptz, notes text)`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS source text`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS shipping_cents int NOT NULL DEFAULT 0`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS gift jsonb`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS paid bool NOT NULL DEFAULT true`,
+  `CREATE INDEX IF NOT EXISTS orders_created ON orders (created_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS messages (id bigserial PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), name text, email text, phone text, order_ref text, message text, handled bool NOT NULL DEFAULT false)`,
+  `ALTER TABLE messages ADD COLUMN IF NOT EXISTS ext_id text`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS messages_ext ON messages (ext_id)`,
+  `CREATE TABLE IF NOT EXISTS events (id bigserial PRIMARY KEY, ts timestamptz NOT NULL DEFAULT now(), vid text, type text, path text, handle text, sku text, ref text, device text, country text)`,
+  `CREATE INDEX IF NOT EXISTS events_ts ON events (ts DESC)`,
+  `CREATE INDEX IF NOT EXISTS events_vid ON events (vid, ts DESC)`,
+  `CREATE TABLE IF NOT EXISTS carts (vid text PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), items jsonb NOT NULL DEFAULT '[]',
+    value_cents int NOT NULL DEFAULT 0, checkout_at timestamptz, ordered_at timestamptz, device text, country text)`,
+  `CREATE TABLE IF NOT EXISTS subscribers (id bigserial PRIMARY KEY, email text UNIQUE NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), source text, unsubscribed_at timestamptz)`,
+  `CREATE TABLE IF NOT EXISTS email_log (id bigserial PRIMARY KEY, ts timestamptz NOT NULL DEFAULT now(), channel text, kind text, ref text, recipient text, subject text, ok bool, error text, html text)`,
+  `CREATE INDEX IF NOT EXISTS email_log_ref ON email_log (kind, ref)`,
+  `CREATE TABLE IF NOT EXISTS reminders (session_id text PRIMARY KEY, token text UNIQUE NOT NULL, email text, vid text, items jsonb, total_cents int, created_at timestamptz NOT NULL DEFAULT now(),
+    due_at timestamptz, status text NOT NULL DEFAULT 'pending', claimed_at timestamptz, sent_at timestamptz)`,
+  `CREATE TABLE IF NOT EXISTS email_optouts (email text PRIMARY KEY, ts timestamptz NOT NULL DEFAULT now())`,
+  `CREATE TABLE IF NOT EXISTS settings (key text PRIMARY KEY, value jsonb, updated_at timestamptz NOT NULL DEFAULT now())`,
+  `CREATE TABLE IF NOT EXISTS admin_fails (ts timestamptz NOT NULL DEFAULT now())`,
+];
+let _ready;
+export function ready() {
+  if (!_ready) _ready = (async () => {
+    for (const s of SCHEMA) await q(s);
+    await syncInventory();
+  })().catch(e => { _ready = null; throw e; });
+  return _ready;
+}
+async function syncInventory() {
+  const skus = PRODUCTS.map(p => p.sku);
+  await q(`DELETE FROM inventory WHERE NOT (sku = ANY($1::text[]))`, [skus]);
+  await q(`INSERT INTO inventory (sku, stock) SELECT s, st FROM unnest($1::text[], $2::int[]) AS t(s, st) ON CONFLICT (sku) DO NOTHING`,
+    [skus, PRODUCTS.map(p => p.available ? 50 : 0)]);
+}
+
+// ---------- settings ----------
+export async function getSetting(key, def = null) {
+  const r = await q(`SELECT value FROM settings WHERE key = $1`, [key]);
+  return r.length ? r[0].value : def;
+}
+export async function setSetting(key, value) {
+  if (value === null) return q(`DELETE FROM settings WHERE key = $1`, [key]);
+  await q(`INSERT INTO settings (key, value, updated_at) VALUES ($1, $2::jsonb, now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`, [key, JSON.stringify(value)]);
+  if (key === 'sale') _sale = null;
+}
+
+// ---------- secrets (AES-256-GCM, key from ADMIN_PASSWORD) ----------
+const encKey = () => crypto.scryptSync(env('ADMIN_PASSWORD') || '', STORE.admin_key_salt, 32);
+export function encrypt(text) {
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv('aes-256-gcm', encKey(), iv);
+  const ct = Buffer.concat([c.update(String(text), 'utf8'), c.final()]);
+  return { v: 1, iv: iv.toString('base64'), tag: c.getAuthTag().toString('base64'), ct: ct.toString('base64') };
+}
+export function decrypt(box) {
+  if (!box || box.v !== 1) return null;
+  try {
+    const d = crypto.createDecipheriv('aes-256-gcm', encKey(), Buffer.from(box.iv, 'base64'));
+    d.setAuthTag(Buffer.from(box.tag, 'base64'));
+    return Buffer.concat([d.update(Buffer.from(box.ct, 'base64')), d.final()]).toString('utf8');
+  } catch { return null; }
+}
+
+// ---------- sale ----------
+let _sale, _saleAt = 0;
+export async function getSale() {
+  if (_sale && Date.now() - _saleAt < 15000) return _sale;
+  _sale = (await getSetting('sale')) || { enabled: false };
+  _saleAt = Date.now();
+  return _sale;
+}
+export function saleLive(s, now = new Date()) {
+  return !!(s && s.enabled && s.start && s.end && new Date(s.start) <= now && now <= new Date(s.end));
+}
+export function salePct(s, dept) {
+  if (!saleLive(s)) return 0;
+  const c = s.cats && s.cats[dept];
+  if (c === 0) return 0;
+  return (c !== undefined && c !== null && c !== '') ? Number(c) : Number(s.pct) || 0;
+}
+export const applyPct = (cents, pct) => pct ? Math.round(cents * (100 - pct) / 100) : cents;
+
+// inventory map: sku -> {stock, price_cents|null}
+export async function inventory() {
+  const rows = await q(`SELECT sku, stock, price_cents FROM inventory`);
+  return new Map(rows.map(r => [r.sku, { stock: r.stock, price_cents: r.price_cents }]));
+}
+// regular (pre-sale) price and what the customer pays now
+export function priceOf(p, inv, sale) {
+  const regular = inv?.price_cents ?? p.price_cents;
+  const pct = salePct(sale, p.dept);
+  return { regular, pay: applyPct(regular, pct), pct };
+}
+
+// ---------- helpers ----------
+export const orderNo = id => `${STORE.order_prefix || 'ORD'}${1000 + Number(id)}`;
+export const money = c => new Intl.NumberFormat('fi-FI', { style: 'currency', currency: CUR }).format((c || 0) / 100);
+export const taxIncluded = cents => Math.round(cents - cents / (1 + (STORE.vat_rate || 0) / 100));
+export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
+}
+export const BOT = /bot|crawl|spider|slurp|headless|lighthouse|curl|wget|python|java\/|go-http|axios|node-fetch|facebookexternalhit|whatsapp|telegram|preview|monitor|pingdom|ahrefs|semrush/i;
+export function device(ua = '') {
+  if (/ipad|tablet|kindle|silk/i.test(ua) || (/android/i.test(ua) && !/mobile/i.test(ua))) return 'tablet';
+  return /mobi|iphone|android/i.test(ua) ? 'mobile' : 'desktop';
+}
+export const isEmail = s => /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(String(s || ''));

@@ -1,0 +1,32 @@
+{
+  "name": "Saunakeskus",
+  "currency": "EUR",
+  "tz": "Europe/Helsinki",
+  "locale": "fi-FI",
+  "order_prefix": "SK",
+  "admin_key_salt": "SFh6faWRaWhpBFS36KPmPvPr",
+  "email": "support@saunakeskus.com",
+  "phone": "",
+  "address": "Mittatie 23, 01260 Vantaa, Suomi",
+  "site": "https://saunakeskus.com",
+  "vat_rate": 25.5,
+  "shipping_country": "FI",
+  "shipping_cents": 0,
+  "handling_days": [
+    1,
+    2
+  ],
+  "transit_days": [
+    2,
+    5
+  ],
+  "returns_path": "/toimitus-ja-palautusehdot.html",
+  "google_ads_id": "",
+  "google_ads_label": "",
+  "colors": {
+    "primary": "#2e4a3c",
+    "accent": "#d9663a",
+    "bg": "#f6f4ef",
+    "text": "#1d2620"
+  }
+}
