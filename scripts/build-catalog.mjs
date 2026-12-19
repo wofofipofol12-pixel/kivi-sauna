@@ -60,8 +60,19 @@ function card(p, cls = 'pcard', pre = '') {
 
 const ICON_TOOL = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
 const ICON_SHIELD = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.6 3.4 8.4 8 9 4.6-.6 8-4.4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>';
-const SERVICE = `<div class="svc"><div class="sv"><span class="si">${ICON_TOOL}</span><div><b>Asennus sisältyy hintaan</b><p>Ammattitaitoinen asentajamme tulee paikan päälle ja asentaa kaiken valmiiksi käyttöön. Sähkötyöt tekee valtuutettu sähköasentaja.</p></div></div>
-<div class="sv"><span class="si">${ICON_SHIELD}</span><div><b>10 vuoden takuu</b><p>Saunakeskuksen oma 10 vuoden takuu rakenteille ja laitteille. <a href="takuu.html">Lue takuuehdot</a></p></div></div></div>`;
+const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const SEAL = `<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealpath" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="57" fill="#c8643b"/><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/><g class="ring"><text font-size="10.5" font-weight="700" letter-spacing="2.6" fill="#fff"><textPath href="#sealpath">SAUNAKESKUS · VUODEN TAKUU · SAUNAKESKUS · VUODEN TAKUU ·</textPath></text></g><circle cx="60" cy="60" r="33" fill="#fff"/><text x="60" y="66" text-anchor="middle" font-size="30" font-weight="800" fill="#2e4a3c">10</text><text x="60" y="80" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1.5" fill="#2e4a3c">VUOTTA</text></svg>`;
+const SERVICE = `<section class="svp" aria-label="Asennus ja takuu">
+<div class="svh">${SEAL}<div><span class="svk">Saunakeskus-palvelu</span><h3>Avaimet käteen: asennus + 10 vuoden takuu</h3><p>Me toimitamme, asennamme ja otamme tuotteen käyttöön puolestasi. Sinun ei tarvitse etsiä asentajaa.</p></div></div>
+<ul class="svl">
+<li><span>${CHECK}</span><div><b>Asennus sisältyy hintaan</b>Ammattitaitoinen asentajamme kokoaa ja asentaa kaiken valmiiksi käyttöön kaikkialla Manner-Suomessa.</div></li>
+<li><span>${CHECK}</span><div><b>Valtuutettu sähköasentaja</b>Kiukaiden, ohjauskeskusten ja muiden sähkölaitteiden kytkennät tekee valtuutettu sähköasentaja.</div></li>
+<li><span>${CHECK}</span><div><b>10 vuoden takuu</b>Saunakeskuksen oma takuu rakenteille ja laitteille, myös asennuksessa tehdyille virheille. Korjaamme tai vaihdamme viallisen osan ilman kustannuksia.</div></li>
+<li><span>${CHECK}</span><div><b>Käyttöopastus</b>Asentaja opastaa tuotteen käytössä, ja asiakaspalvelumme vastaa arkisin 24 tunnin kuluessa.</div></li>
+</ul>
+<ol class="svs"><li><i>1</i><b>Tilausvahvistus</b><small>Saat vahvistuksen sähköpostiisi</small></li><li><i>2</i><b>Asennusaika</b><small>Sovimme ajan kanssasi</small></li><li><i>3</i><b>Asennus ja opastus</b><small>Valmis käyttöön</small></li></ol>
+<p class="svf">${ICON_SHIELD}<span>Takuun antaa Saunakeskus, Vantaa. Takuu ei rajoita kuluttajansuojalain mukaisia oikeuksiasi.</span><a href="takuu.html">Lue asennus- ja takuuehdot →</a></p>
+</section>`;
 
 function page(title, descr, body, active, extraHead) {
   let head = HEAD.replace(/<title>.*?<\/title>/, `<title>${E(title)}</title>`)
