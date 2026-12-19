@@ -134,6 +134,13 @@ for (const p of prods) {
 wr('products.json', JSON.stringify(prods.map(p => ({ h: p.h, k: p.sku, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, a: !!p.a, i: p.i ? 1 : 0 }))));
 
 // ---------- Google Merchant feed ----------
+// Google product taxonomy ids (https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt)
+const GPC_SUB = { 'Ulkosaunat': 3992, 'Sisäsaunat': 3992, 'DROP-ympärivuotiset porealtaat': 2982, 'VESI-kylpytynnyrit': 2982,
+  'Porealtaan kemikaalit': 2832, 'Porealtaan lisävarusteet': 2832, 'Porealtaan tarvikkeet': 2832,
+  'Maanpäälliset ja puoliupotettavat altaat': 2810, 'Maanpäälliset minialtaat': 2810, 'Allaskemikaalit ja huolto': 2832,
+  'Saunatuoksut': 543687, 'Kylpypyyhkeet ja pyyhkeet': 576 };
+const GPC_CAT = { 'Saunat': 543687, 'Kiukaat': 543687, 'Saunatarvikkeet': 543687, 'Porealtaat ja kylpytynnyrit': 2982 };
+const gpc = p => GPC_SUB[p.s] || GPC_CAT[p.c] || 0;
 const items = prods.map(p => {
   const imgs = p.img.length ? p.img : [];
   const g = [`<g:id>${X(p.gid || (p.sku || p.h).slice(0, 50))}</g:id>`, `<title>${X(p.n.slice(0, 150))}</title>`, `<description>${X(p.d)}</description>`,
@@ -141,6 +148,7 @@ const items = prods.map(p => {
     ...imgs.slice(1).map(im => `<g:additional_image_link>${SITE}/${im}</g:additional_image_link>`),
     `<g:availability>${p.a ? 'in_stock' : 'out_of_stock'}</g:availability>`, `<g:price>${Number(p.p).toFixed(2)} EUR</g:price>`,
     '<g:condition>new</g:condition>', `<g:brand>${X(p.b || 'Saunakeskus')}</g:brand>`,
+    gpc(p) ? `<g:google_product_category>${gpc(p)}</g:google_product_category>` : '',
     `<g:product_type>${X(p.c + (p.s ? ' > ' + p.s : ''))}</g:product_type>`,
     '<g:shipping><g:country>FI</g:country><g:price>0.00 EUR</g:price></g:shipping>',
     p.ean ? `<g:gtin>${X(p.ean)}</g:gtin>` : `<g:mpn>${X(p.sku)}</g:mpn>`];
