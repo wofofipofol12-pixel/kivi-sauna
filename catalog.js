@@ -7,7 +7,7 @@
   function card(p){
     var a=el('a','pcard');a.href='tuote/'+encodeURIComponent(p.h)+'.html';
     var f=el('div','ph'),im=el('img');im.loading='lazy';im.src='img/p/'+encodeURIComponent(p.h)+'/1.webp';im.alt=p.n;im.width=400;im.height=400;f.appendChild(im);
-    if(!p.a)f.appendChild(el('span','tag no','Tilapäisesti loppu'));
+    if(!p.a)f.appendChild(el('span','tag no','Tilapäisesti loppu'));if(p.i)f.appendChild(el('span','tag ins','Sis. asennus · 10 v takuu'));
     a.appendChild(f);a.appendChild(el('p','pb',p.b));a.appendChild(el('h3',null,p.n));
     var pr=el('p','pp');if(p.f)pr.appendChild(el('small',null,'alkaen '));pr.appendChild(document.createTextNode(SK.fmt(p.p)));a.appendChild(pr);return a}
   function apply(){
