@@ -9,7 +9,7 @@ function get(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){retur
 function put(c){localStorage.setItem(K,JSON.stringify(c));render()}
 function fmt(p){var s=p.toFixed(2).replace('.',',');return s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0€'}
 var root=document.querySelector('[data-root]');var R=root?root.getAttribute('data-root'):'';
-window.SK={get:get,put:put,fmt:fmt,root:R,add:function(it,q){var c=get(),f=c.filter(function(x){return x.h===it.h})[0];if(f)f.q+=q;else{it.q=q;c.push(it)}put(c);toast('Lisätty ostoskoriin');open()}};
+window.SK={get:get,put:put,fmt:fmt,root:R,add:function(it,q){var c=get(),f=c.filter(function(x){return (x.s||x.h)===(it.s||it.h)})[0];if(f)f.q+=q;else{it.q=q;c.push(it)}put(c);toast('Lisätty ostoskoriin');open()}};
 var dr=document.getElementById('drawer');
 function open(){if(dr){dr.classList.add('open');dr.setAttribute('aria-hidden','false')}}
 function close(){if(dr){dr.classList.remove('open');dr.setAttribute('aria-hidden','true')}}
@@ -25,9 +25,9 @@ function line(it){
   var qs=document.createElement('span');qs.textContent=it.q+' kpl';
   var pl=document.createElement('button');pl.type='button';pl.textContent='+';pl.setAttribute('aria-label','Lisää');
   var rm=document.createElement('button');rm.type='button';rm.className='rm';rm.textContent='Poista';
-  mi.addEventListener('click',function(){var c=get();c.forEach(function(x){if(x.h===it.h)x.q=Math.max(1,x.q-1)});put(c)});
-  pl.addEventListener('click',function(){var c=get();c.forEach(function(x){if(x.h===it.h)x.q+=1});put(c)});
-  rm.addEventListener('click',function(){put(get().filter(function(x){return x.h!==it.h}))});
+  mi.addEventListener('click',function(){var c=get();c.forEach(function(x){if((x.s||x.h)===(it.s||it.h))x.q=Math.max(1,x.q-1)});put(c)});
+  pl.addEventListener('click',function(){var c=get();c.forEach(function(x){if((x.s||x.h)===(it.s||it.h))x.q+=1});put(c)});
+  rm.addEventListener('click',function(){put(get().filter(function(x){return (x.s||x.h)!==(it.s||it.h)}))});
   q.appendChild(mi);q.appendChild(qs);q.appendChild(pl);q.appendChild(rm);m.appendChild(q);d.appendChild(m);
   var p=document.createElement('div');p.style.fontWeight='700';p.textContent=(it.f?'alk. ':'')+fmt(it.p*it.q);d.appendChild(p);return d}
 function render(){

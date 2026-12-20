@@ -29,7 +29,7 @@ export default async () => {
     const { regular, pay, pct } = priceOf(p, i, sale);
     const inStock = i ? i.stock > 0 : p.available;
     const g = [`<g:id>${X(p.gid || p.sku.slice(0, 50))}</g:id>`, `<title>${X(p.name.slice(0, 150))}</title>`, `<description>${X(p.desc)}</description>`,
-      `<link>${SITE}/tuote/${p.handle}.html</link>`, p.img[0] ? `<g:image_link>${SITE}/${p.img[0]}</g:image_link>` : '',
+      `<link>${SITE}/tuote/${p.handle}.html${p.group && p.sku !== p.group ? '?v=' + encodeURIComponent(p.sku) : ''}</link>`, p.group ? `<g:item_group_id>${X(p.group.slice(0, 50))}</g:item_group_id>` : '', p.img[0] ? `<g:image_link>${SITE}/${p.img[0]}</g:image_link>` : '',
       ...p.img.slice(1, 11).map(im => `<g:additional_image_link>${SITE}/${im}</g:additional_image_link>`),
       `<g:availability>${inStock ? 'in_stock' : 'out_of_stock'}</g:availability>`, `<g:price>${amt(regular)}</g:price>`];
     if (live && pct) g.push(`<g:sale_price>${amt(pay)}</g:sale_price>`, `<g:sale_price_effective_date>${helsinki(new Date(sale.start))}/${helsinki(new Date(sale.end))}</g:sale_price_effective_date>`);
