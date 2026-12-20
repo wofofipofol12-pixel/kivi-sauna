@@ -219,6 +219,7 @@
           f.style.display = 'none'; pay.hidden = false; step(2); if (sum) sum.classList.add('co-lock'); showErr('');
           pay.querySelector('[data-addr]').innerHTML = esc(contact.etunimi + ' ' + contact.sukunimi) + '<br>' + esc(contact.osoite) + '<br>' + esc(contact.postinumero + ' ' + contact.kaupunki) + '<br>' + esc(fd.get('sahkoposti')) + ' · ' + esc(contact.puhelin);
           scrollTo({ top: 0, behavior: 'smooth' });
+          j.email = String(fd.get('sahkoposti') || ''); j.name = contact.etunimi + ' ' + contact.sukunimi; j.line1 = contact.osoite; j.postal = contact.postinumero; j.city = contact.kaupunki;
           return mountPayment(j);
         })
         .catch(function (err) { back(); alert(err.message); })
@@ -232,18 +233,22 @@
       return loadScript('https://js.stripe.com/endive/stripe.js').then(function () {
         if (token !== cur) return;
         var stripe = Stripe(j.pk, { locale: 'fi' });
-        var opts = { clientSecret: j.clientSecret, elementsOptions: { fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap' }], appearance: {
-          theme: 'stripe', labels: 'above',
-          variables: { colorPrimary: '#2e4a3c', colorText: '#17191a', colorTextSecondary: '#6a6f6c', colorDanger: '#b4471f', colorBackground: '#ffffff',
-            fontFamily: 'Manrope, system-ui, sans-serif', fontSizeBase: '15px', borderRadius: '10px', spacingUnit: '4px', focusBoxShadow: 'none', focusOutline: '2px solid #2e4a3c' },
-          rules: { '.Input': { border: '1.5px solid #e6e4df', boxShadow: 'none', padding: '13px 14px' }, '.Input:focus': { borderColor: '#2e4a3c' },
-            '.Tab': { border: '1.5px solid #e6e4df', boxShadow: 'none' }, '.Tab--selected': { borderColor: '#2e4a3c', boxShadow: '0 0 0 1px #2e4a3c' },
-            '.AccordionItem': { border: '1.5px solid #e6e4df', boxShadow: 'none' }, '.Label': { fontWeight: '600' } } } } };
+        var opts = { clientSecret: j.clientSecret, elementsOptions: { fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap' }], appearance: {
+          theme: 'flat', labels: 'above',
+          variables: { colorPrimary: '#2e4a3c', colorText: '#17191a', colorTextSecondary: '#6a6f6c', colorTextPlaceholder: '#9aa09c', colorDanger: '#b4471f', colorBackground: '#ffffff',
+            fontFamily: 'Manrope, system-ui, sans-serif', fontSizeBase: '15px', fontWeightNormal: '500', borderRadius: '12px', spacingUnit: '4px', gridRowSpacing: '14px', focusBoxShadow: 'none', focusOutline: 'none' },
+          rules: { '.Input': { border: '1.5px solid #e6e4df', boxShadow: 'none', padding: '14px 15px', backgroundColor: '#fff' }, '.Input:focus': { borderColor: '#2e4a3c' }, '.Input--invalid': { borderColor: '#b4471f' },
+            '.Label': { fontWeight: '700', fontSize: '14px', color: '#17191a', marginBottom: '6px' },
+            '.AccordionItem': { border: '1.5px solid #e6e4df', boxShadow: 'none', borderRadius: '14px', padding: '16px 18px', backgroundColor: '#fff' },
+            '.AccordionItem--selected': { borderColor: '#2e4a3c', backgroundColor: '#f6f9f7' }, '.AccordionItemHeader': { fontWeight: '700' },
+            '.RadioIconOuter--checked': { stroke: '#2e4a3c' }, '.RadioIconInner--checked': { fill: '#2e4a3c' } } } } };
         var init = stripe.initCheckoutElementsSdk || stripe.initCheckout;
         return Promise.resolve(init.call(stripe, opts)).then(function (checkout) {
           if (token !== cur) return;
           host.innerHTML = '';
-          var pe = checkout.createPaymentElement({ layout: { type: 'accordion', defaultCollapsed: false, radios: 'always', spacedAccordionItems: true } });
+          var pe = checkout.createPaymentElement({ layout: { type: 'accordion', defaultCollapsed: false, radios: 'always', spacedAccordionItems: true },
+            // name, email, phone and address are already typed on our form: Stripe shows only the payment fields
+            fields: { billingDetails: { name: 'never', email: 'never', phone: 'never', address: 'never' } }, wallets: { link: 'never' } });
           pe.mount(host);
           var actionsP = checkout.loadActions ? checkout.loadActions().then(function (r) { if (r.type !== 'success') throw new Error((r.error && r.error.message) || 'Maksu ei ole käytettävissä.'); return r.actions; }) : Promise.resolve(checkout);
           // Stripe requires the page to show the session's own total (total.total.amount) before confirm
@@ -255,7 +260,7 @@
           pe.on && pe.on('ready', function () { payBtn.disabled = false; });
           payBtn.onclick = function () {
             busyPay = true; payBtn.disabled = true; showErr(''); payBtn.textContent = 'Käsitellään maksua…';
-            actionsP.then(function (a) { return a.confirm(); }).then(function (res) {
+            actionsP.then(function (a) { return a.confirm({ email: j.email, billingAddress: { name: j.name, address: { country: 'FI', line1: j.line1, postal_code: j.postal, city: j.city } } }); }).then(function (res) {
               if (res && res.type === 'error') throw new Error(res.error && res.error.message || 'Maksu epäonnistui.');
               step(3);
             }).catch(function (e) { busyPay = false; showErr(e.message || 'Maksu epäonnistui. Kokeile toista maksutapaa.'); payBtn.disabled = false; payBtn.textContent = payLabel; });
