@@ -136,8 +136,14 @@ async function checkout(req, ctx) {
       [`line_items[${i}][price_data][product_data][name]`]: 'Toimitus', [`line_items[${i}][price_data][product_data][metadata][sku]`]: '__shipping' });
   }
   if (tax.on) params['automatic_tax[enabled]'] = 'true';
-  const hosted = () => stripe('checkout/sessions', { method: 'POST', key: keys.secret, params: { ...params, success_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${SITE}/ostoskori.html`,
-    'shipping_address_collection[allowed_countries][0]': STORE.shipping_country || 'FI', 'phone_number_collection[enabled]': 'true', billing_address_collection: 'auto' } });
+  // Stripe's own page (fallback): same Finnish payment methods only; plain params if the account refuses them
+  const hosted = async () => {
+    const hp = { ...params, success_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${SITE}/ostoskori.html`,
+      'shipping_address_collection[allowed_countries][0]': STORE.shipping_country || 'FI', 'phone_number_collection[enabled]': 'true', billing_address_collection: 'auto' };
+    const fi = { ...hp }; (await payMethods(keys.id)).forEach((m, i) => { fi[`allowed_payment_method_types[${i}]`] = m; });
+    try { return await stripe('checkout/sessions', { method: 'POST', key: keys.secret, params: fi, version: API_LATEST }); }
+    catch (e) { console.error('hosted checkout with Finnish methods failed', e.message); return stripe('checkout/sessions', { method: 'POST', key: keys.secret, params: hp }); }
+  };
   let s = null, clientSecret = null, why = null;
   if (b.mode === 'elements' && !embedded) why = !keys.publishable ? `no publishable key on ${keys.label}` : 'address or email missing';
   if (embedded) {

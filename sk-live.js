@@ -220,7 +220,7 @@
         return Promise.resolve(init.call(stripe, opts)).then(function (checkout) {
           if (token !== cur) return;
           host.innerHTML = '';
-          var pe = checkout.createPaymentElement({ layout: { type: 'accordion', defaultCollapsed: false, radios: true, spacedAccordionItems: true } });
+          var pe = checkout.createPaymentElement({ layout: { type: 'accordion', defaultCollapsed: false, radios: 'always', spacedAccordionItems: true } });
           pe.mount(host);
           var actionsP = checkout.loadActions ? checkout.loadActions().then(function (r) { if (r.type !== 'success') throw new Error((r.error && r.error.message) || 'Maksu ei ole käytettävissä.'); return r.actions; }) : Promise.resolve(checkout);
           // Stripe requires the page to show the session's own total (total.total.amount) before confirm
