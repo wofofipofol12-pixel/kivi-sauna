@@ -136,13 +136,25 @@ async function checkout(req, ctx) {
       [`line_items[${i}][price_data][product_data][name]`]: 'Toimitus', [`line_items[${i}][price_data][product_data][metadata][sku]`]: '__shipping' });
   }
   if (tax.on) params['automatic_tax[enabled]'] = 'true';
-  // Stripe's own page (fallback): same Finnish payment methods only; plain params if the account refuses them
+  // Stripe's own page (fallback): ONLY the Finnish payment methods, never Stripe's account-wide list
+  // (that list adds Bancontact, EPS, MB WAY…). A method the account refuses is dropped; card always stays.
   const hosted = async () => {
     const hp = { ...params, success_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${SITE}/ostoskori.html`,
       'shipping_address_collection[allowed_countries][0]': STORE.shipping_country || 'FI', 'phone_number_collection[enabled]': 'true', billing_address_collection: 'auto' };
-    const fi = { ...hp }; (await payMethods(keys.id)).forEach((m, i) => { fi[`allowed_payment_method_types[${i}]`] = m; });
-    try { return await stripe('checkout/sessions', { method: 'POST', key: keys.secret, params: fi, version: API_LATEST }); }
-    catch (e) { console.error('hosted checkout with Finnish methods failed', e.message); return stripe('checkout/sessions', { method: 'POST', key: keys.secret, params: hp }); }
+    let methods = await payMethods(keys.id), last = null;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const fi = { ...hp }; methods.forEach((m, i) => { fi[`allowed_payment_method_types[${i}]`] = m; });
+      try { return await stripe('checkout/sessions', { method: 'POST', key: keys.secret, params: fi, version: API_LATEST }); }
+      catch (e) {
+        last = e; const msg = `${e.stripeError?.message || e.message} ${e.stripeError?.param || ''}`;
+        console.error('hosted checkout failed', msg);
+        const bad = methods.find(m => m !== 'card' && msg.includes(m));
+        if (bad) { methods = methods.filter(m => m !== bad); unsupportedPM.add(`${keys.id}:${bad}`); continue; }
+        if (methods.length > 1) { methods = ['card']; continue; }
+        break;
+      }
+    }
+    throw last;
   };
   let s = null, clientSecret = null, why = null;
   if (b.mode === 'elements' && !embedded) why = !keys.publishable ? `no publishable key on ${keys.label}` : 'address or email missing';
