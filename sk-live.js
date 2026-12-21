@@ -220,6 +220,7 @@
     '.co-trust svg{color:var(--green,#2e4a3c)}.sum.co-lock .ci .q button{display:none}';
   var LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var TICK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var COUNTRIES = {FI:'Suomi',SE:'Ruotsi',NO:'Norja',DK:'Tanska',EE:'Viro',LV:'Latvia',LT:'Liettua',DE:'Saksa',PL:'Puola',NL:'Alankomaat',BE:'Belgia',LU:'Luxemburg',FR:'Ranska',AT:'Itävalta',CH:'Sveitsi',LI:'Liechtenstein',CZ:'Tšekki',SK:'Slovakia',HU:'Unkari',SI:'Slovenia',HR:'Kroatia',IT:'Italia',ES:'Espanja',PT:'Portugali',IE:'Irlanti',GB:'Iso-Britannia',IS:'Islanti',GR:'Kreikka',CY:'Kypros',MT:'Malta',RO:'Romania',BG:'Bulgaria'};
   var METHOD_NAMES = { card: 'Kortti', mobilepay: 'MobilePay', klarna: 'Klarna', pay_by_bank: 'Verkkopankki', paypal: 'PayPal', apple_pay: 'Apple Pay', google_pay: 'Google Pay' };
   function loadScript(src) {
     return new Promise(function (ok, no) {
@@ -233,6 +234,12 @@
     if (hv) hv.value = vid; if (hs) hs.value = source();
     var btn = f.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
     var intro = D.querySelector('.ptitle p');
+    // delivery country (Finland first; same delivery price everywhere in Europe)
+    var pc = f.querySelector('input[name="postinumero"]');
+    var cs = f.querySelector('select[name="maa"]');
+    if (pc && cs) {
+      cs.addEventListener('change', function () { var fi = cs.value === 'FI'; if (fi) { pc.setAttribute('pattern', '[0-9]{5}'); pc.setAttribute('inputmode', 'numeric'); } else { pc.removeAttribute('pattern'); pc.removeAttribute('inputmode'); } });
+    }
     if (!S.pay) {
       if (intro) intro.textContent = 'Tarkista tuotteet ja täytä toimitustiedot. Vahvistamme tilauksen ja maksutavan sähköpostitse arkisin 24 tunnin kuluessa – mitään ei veloiteta ennen vahvistusta.';
       f.addEventListener('submit', function () { send(cartBody('co')); });
@@ -280,7 +287,7 @@
       if (!items.length) return;
       busy = true; if (btn) { btn.disabled = true; btn.textContent = 'Hetki…'; }
       send(cartBody('co'));
-      var contact = {}; ['etunimi', 'sukunimi', 'puhelin', 'osoite', 'postinumero', 'kaupunki'].forEach(function (k) { contact[k] = String(fd.get(k) || '').trim(); });
+      var contact = {}; ['etunimi', 'sukunimi', 'puhelin', 'osoite', 'postinumero', 'kaupunki', 'maa'].forEach(function (k) { contact[k] = String(fd.get(k) || '').trim(); });
       fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: S.embedded ? 'elements' : 'hosted', items: items, email: fd.get('sahkoposti'), contact: contact,
         vid: vid, source: source(), remind: !!fd.get('muistutus'), notes: fd.get('lisatiedot') || '' }) })
         .then(function (r) { return r.json(); })
@@ -288,9 +295,9 @@
           if (j.url) { location.href = j.url; return; }
           if (!j.clientSecret) throw new Error(j.error || 'Maksun aloitus epäonnistui. Yritä uudelleen.');
           f.style.display = 'none'; pay.hidden = false; step(2); if (sum) sum.classList.add('co-lock'); showErr('');
-          pay.querySelector('[data-addr]').innerHTML = esc(contact.etunimi + ' ' + contact.sukunimi) + '<br>' + esc(contact.osoite) + '<br>' + esc(contact.postinumero + ' ' + contact.kaupunki) + '<br>' + esc(fd.get('sahkoposti')) + ' · ' + esc(contact.puhelin);
+          pay.querySelector('[data-addr]').innerHTML = esc(contact.etunimi + ' ' + contact.sukunimi) + '<br>' + esc(contact.osoite) + '<br>' + esc(contact.postinumero + ' ' + contact.kaupunki) + (contact.maa && contact.maa !== 'FI' ? '<br>' + esc(COUNTRIES[contact.maa] || contact.maa) : '') + '<br>' + esc(fd.get('sahkoposti')) + ' · ' + esc(contact.puhelin);
           scrollTo({ top: 0, behavior: 'smooth' });
-          j.email = String(fd.get('sahkoposti') || ''); j.name = contact.etunimi + ' ' + contact.sukunimi; j.line1 = contact.osoite; j.postal = contact.postinumero; j.city = contact.kaupunki;
+          j.email = String(fd.get('sahkoposti') || ''); j.name = contact.etunimi + ' ' + contact.sukunimi; j.line1 = contact.osoite; j.postal = contact.postinumero; j.city = contact.kaupunki; j.country = COUNTRIES[contact.maa] ? contact.maa : 'FI';
           return mountPayment(j);
         })
         .catch(function (err) { back(); alert(err.message); })
@@ -331,7 +338,7 @@
           pe.on && pe.on('ready', function () { payBtn.disabled = false; });
           payBtn.onclick = function () {
             busyPay = true; payBtn.disabled = true; showErr(''); payBtn.textContent = 'Käsitellään maksua…';
-            actionsP.then(function (a) { return a.confirm({ email: j.email, billingAddress: { name: j.name, address: { country: 'FI', line1: j.line1, postal_code: j.postal, city: j.city } } }); }).then(function (res) {
+            actionsP.then(function (a) { return a.confirm({ email: j.email, billingAddress: { name: j.name, address: { country: j.country || 'FI', line1: j.line1, postal_code: j.postal, city: j.city } } }); }).then(function (res) {
               if (res && res.type === 'error') throw new Error(res.error && res.error.message || 'Maksu epäonnistui.');
               step(3);
             }).catch(function (e) { busyPay = false; showErr(e.message || 'Maksu epäonnistui. Kokeile toista maksutapaa.'); payBtn.disabled = false; payBtn.textContent = payLabel; });

@@ -64,7 +64,7 @@ export async function recordStripeSession(id) {
   const cd = s.customer_details || {};
   const md0 = s.metadata || {};
   const ship = s.shipping_details || s.collected_information?.shipping_details
-    || (md0.ship_line1 ? { name: md0.ship_name, address: { line1: md0.ship_line1, postal_code: md0.ship_postal, city: md0.ship_city, country: 'FI' } } : null)
+    || (md0.ship_line1 ? { name: md0.ship_name, address: { line1: md0.ship_line1, postal_code: md0.ship_postal, city: md0.ship_city, country: md0.ship_country || 'FI' } } : null)
     || (cd.address ? { name: cd.name, address: cd.address } : null);
   const items = (s.line_items?.data || []).map(li => ({ sku: li.price?.product?.metadata?.sku || '', name: li.description || li.price?.product?.name || '', qty: li.quantity, total_cents: li.amount_total }))
     .filter(i => i.sku !== '__shipping');
@@ -90,7 +90,7 @@ export async function recordFormOrder(sub) {
   const total = num(d.yhteensa) || items.reduce((a, i) => a + i.total_cents, 0);
   const name = [d.etunimi, d.sukunimi].filter(Boolean).join(' ');
   return recordOrder({ session_id: 'form_' + sub.id, email: d.sahkoposti, name, phone: d.puhelin,
-    shipping: { name, address: { line1: d.osoite, postal_code: d.postinumero, city: d.kaupunki, country: 'FI' } },
+    shipping: { name, address: { line1: d.osoite, postal_code: d.postinumero, city: d.kaupunki, country: d.maa || 'FI' } },
     items, subtotal_cents: total, tax_cents: taxIncluded(total), total_cents: total, livemode: true, source: d.source || null, paid: false,
     vid: d.vid || null });
 }

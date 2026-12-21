@@ -1,5 +1,6 @@
 // Public shop endpoints: live stock/prices/sale, first-party analytics, Stripe checkout, order confirmation,
 // newsletter, basket reminders.
+import { SHIP_COUNTRIES } from '../lib/countries.mjs';
 import crypto from 'node:crypto';
 import { q, ready, json, env, SITE, STORE, PRODUCTS, BY_SKU, inventory, getSale, saleLive, priceOf, getSetting, orderNo, BOT, device, isEmail, imageUrl, esc, CUR, money } from '../lib/core.mjs';
 import { stripeKeys, checkoutAccount, stripe, automaticTax, API_LATEST, payMethodsSetting } from '../lib/stripe.mjs';
@@ -115,11 +116,11 @@ async function checkout(req, ctx) {
   // contact + address typed on our own cart page (embedded checkout)
   const c = b.contact && typeof b.contact === 'object' ? b.contact : null;
   const cut = (v, n) => String(v ?? '').trim().slice(0, n);
-  const ship = c ? { name: cut(`${cut(c.etunimi, 60)} ${cut(c.sukunimi, 60)}`, 120), phone: cut(c.puhelin, 30), line1: cut(c.osoite, 120), postal: cut(c.postinumero, 10), city: cut(c.kaupunki, 60) } : null;
-  const embedded = b.mode === 'elements' && !!keys.publishable && !!ship?.name && !!ship.line1 && /^\d{5}$/.test(ship.postal) && !!ship.city && !!email;
+  const ship = c ? { name: cut(`${cut(c.etunimi, 60)} ${cut(c.sukunimi, 60)}`, 120), phone: cut(c.puhelin, 30), line1: cut(c.osoite, 120), postal: cut(c.postinumero, 10), city: cut(c.kaupunki, 60), country: SHIP_COUNTRIES.includes(String(c.maa || 'FI').toUpperCase()) ? String(c.maa || 'FI').toUpperCase() : null } : null;
+  const embedded = b.mode === 'elements' && !!keys.publishable && !!ship?.name && !!ship.line1 && !!ship.country && (ship.country === 'FI' ? /^\d{5}$/.test(ship.postal) : ship.postal.length >= 2) && !!ship.city && !!email;
   const metadata = { vid: String(b.vid || '').slice(0, 40), source: String(b.source || '').slice(0, 80), skus: meta.join(',').slice(0, 490), notes: String(b.notes || '').slice(0, 450),
     gift_msg: String(b.gift?.msg || '').slice(0, 450) || undefined, gift_from: String(b.gift?.from || '').slice(0, 100) || undefined };
-  if (ship) Object.assign(metadata, { ship_name: ship.name, ship_phone: ship.phone, ship_line1: ship.line1, ship_postal: ship.postal, ship_city: ship.city });
+  if (ship) Object.assign(metadata, { ship_name: ship.name, ship_phone: ship.phone, ship_line1: ship.line1, ship_postal: ship.postal, ship_city: ship.city, ship_country: ship.country || 'FI' });
   const params = { mode: 'payment', locale: 'fi', customer_email: email, metadata, 'adaptive_pricing[enabled]': 'false' }; // always charge in EUR (no local-currency conversion for visitors abroad)
   lines.forEach((l, i) => {
     params[`line_items[${i}][quantity]`] = l.qty;
@@ -140,7 +141,8 @@ async function checkout(req, ctx) {
   // (that list adds Bancontact, EPS, MB WAY…). A method the account refuses is dropped; card always stays.
   const hosted = async () => {
     const hp = { ...params, success_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${SITE}/ostoskori.html`,
-      'shipping_address_collection[allowed_countries][0]': STORE.shipping_country || 'FI', 'phone_number_collection[enabled]': 'true', billing_address_collection: 'auto' };
+      'phone_number_collection[enabled]': 'true', billing_address_collection: 'auto' };
+    SHIP_COUNTRIES.forEach((cc, i) => { hp[`shipping_address_collection[allowed_countries][${i}]`] = cc; });
     let methods = await payMethods(keys.id), last = null;
     for (let attempt = 0; attempt < 6; attempt++) {
       const fi = { ...hp }; methods.forEach((m, i) => { fi[`allowed_payment_method_types[${i}]`] = m; });
@@ -163,7 +165,7 @@ async function checkout(req, ctx) {
     const ep = { ...params, ui_mode: 'elements', return_url: `${SITE}/kiitos-tilaus.html?session_id={CHECKOUT_SESSION_ID}`,
       'payment_intent_data[shipping][name]': ship.name, 'payment_intent_data[shipping][phone]': ship.phone || undefined,
       'payment_intent_data[shipping][address][line1]': ship.line1, 'payment_intent_data[shipping][address][postal_code]': ship.postal,
-      'payment_intent_data[shipping][address][city]': ship.city, 'payment_intent_data[shipping][address][country]': 'FI' };
+      'payment_intent_data[shipping][address][city]': ship.city, 'payment_intent_data[shipping][address][country]': ship.country };
     let methods = await payMethods(keys.id);
     for (let attempt = 0; attempt < 6 && !s; attempt++) {
       const mp = { ...ep }; methods.forEach((m, i) => { mp[`allowed_payment_method_types[${i}]`] = m; });
