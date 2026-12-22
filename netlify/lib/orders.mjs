@@ -20,7 +20,8 @@ async function afterOrder(order, vid) {
   const low = (await getSetting('low_stock')) ?? 5;
   const sale = await getSale();
   const lowAlerts = [];
-  for (const it of order.items || []) {
+  for (const it0 of order.items || []) {
+    const it = { ...it0, sku: String(it0.sku || '').split('~')[0] }; // configured products keep stock on their base SKU
     if (!it.sku || !BY_SKU.has(it.sku)) continue;
     const r = await q(`UPDATE inventory SET stock = GREATEST(stock - $2, 0), updated_at = now() WHERE sku = $1 RETURNING stock`, [it.sku, it.qty]);
     if (r.length && r[0].stock === 0) {

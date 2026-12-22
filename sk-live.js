@@ -55,7 +55,7 @@
     var pre = from ? 'alkaen ' : '';
     if (!pr.pct) return null;
     return (S.sale.strike ? '<s style="opacity:.55;font-weight:400;margin-right:6px">' + fmt(pr.reg) + '</s>' : '') + pre + fmt(pr.pay) +
-      ' <span style="display:inline-block;background:#d9663a;color:#fff;font-size:.6em;padding:2px 7px;border-radius:20px;vertical-align:middle">' + esc(S.sale.name) + ' −' + pr.pct + ' %</span>';
+      ' <span style="display:inline-block;background:' + (S.sale.theme === 'christmas' ? '#a51d2b' : '#d9663a') + ';color:#fff;font-size:.6em;padding:2px 7px;border-radius:20px;vertical-align:middle">' + esc(S.sale.name) + ' −' + pr.pct + ' %</span>';
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var catalog = null;
@@ -84,22 +84,103 @@
     var c = cart();
     if (c.length && window.SK) loadCatalog().then(function (C) {
       var changed = false;
-      c.forEach(function (x) { var p = C[x.h]; if (!p) return; var base = p.p; if (p.v) { var vv = p.v.filter(function (v) { return v[0] === x.s; })[0]; if (!vv) return; base = vv[1]; } var pr = priceFor(S, x.s, Math.round(base * 100), p.c), v = +(pr.pay / 100).toFixed(2); if (v !== x.p) { x.p = v; changed = true; } });
+      c.forEach(function (x) { var p = C[x.h]; if (!p) return; var base = p.p; if (String(x.s).indexOf('~') > 0) { if (!x.c) return; base = x.c; } else if (p.v) { var vv = p.v.filter(function (v) { return v[0] === x.s; })[0]; if (!vv) return; base = vv[1]; } var pr = priceFor(S, String(x.s).split('~')[0], Math.round(base * 100), p.c), v = +(pr.pay / 100).toFixed(2); if (v !== x.p) { x.p = v; changed = true; } });
       if (changed) window.SK.put(c);
     });
     checkoutPage(S);
     trustUI(S);
+    xmasTheme(S);
   }).catch(function () {});
 
 
+  /* ---------- seasonal campaign look (sale.theme = 'christmas'): banner + countdown, hero seal, snow, card ribbons ---------- */
+  function xmasTheme(S) {
+    var sale = S.sale; if (!sale || sale.theme !== 'christmas') return;
+    var end = new Date(sale.end), pct = +sale.pct || 0;
+    var dd = end.getDate() + '.' + (end.getMonth() + 1) + '.';
+    var STAR = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8c46a" d="m12 2 2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 16.3 6.1 20l1.7-6.7L2.5 8.9l6.9-.5z"/></svg>';
+    var css = D.createElement('style');
+    css.textContent =
+      '.xbar{background:linear-gradient(90deg,#7d1420,#a51d2b 50%,#7d1420);color:#fff;font:600 13.5px/1.3 Manrope,system-ui,sans-serif;position:relative;overflow:hidden}' +
+      '.xbar:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-100%);animation:xshine 4.5s ease-in-out infinite}' +
+      '@keyframes xshine{60%,100%{transform:translateX(100%)}}' +
+      '.xbar .in{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;position:relative}' +
+      '.xbar b{color:#ffe6a3;font-weight:800}.xbar .xcd{display:inline-flex;gap:4px;font-variant-numeric:tabular-nums}.xbar .xcd span{background:rgba(0,0,0,.25);border-radius:6px;padding:2px 6px;min-width:22px;text-align:center}' +
+      '.xbar a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:700}' +
+      '.xseal{position:absolute;right:max(4vw,28px);top:50%;z-index:3;width:min(300px,34vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;' +
+      'background:radial-gradient(circle at 30% 25%,#c8323f,#8e1622 70%);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(232,196,106,.85),inset 0 0 0 9px rgba(0,0,0,.12);transform:translateY(-50%) rotate(-8deg);animation:xfloat 6s ease-in-out infinite}' +
+      '@keyframes xfloat{0%,100%{transform:translateY(-50%) rotate(-8deg)}50%{transform:translateY(calc(-50% - 10px)) rotate(-5deg)}}' +
+      '.xseal .k{font:700 clamp(12px,1.3vw,16px)/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ffe6a3}' +
+      '.xseal .p{font:800 clamp(54px,8vw,112px)/.95 Manrope,sans-serif;letter-spacing:-.04em;margin:6px 0 4px;text-shadow:0 4px 18px rgba(0,0,0,.25)}' +
+      '.xseal .s{font:600 clamp(11px,1.15vw,15px)/1.35 Manrope,sans-serif;opacity:.95;max-width:15ch;margin:0 auto}' +
+      '.xseal svg{display:block;margin:0 auto 6px}' +
+      '.hero .xcta{background:#a51d2b;color:#fff;border-color:#a51d2b}' +
+      '.pcard .ph{position:relative}.xrib{position:absolute;left:10px;top:10px;z-index:2;background:#a51d2b;color:#fff;font:800 12.5px/1 Manrope,sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(165,29,43,.35)}' +
+      '.xnote{display:flex;align-items:center;gap:8px;margin:4px 0 0;color:#8e1622;font-weight:700;font-size:14px}' +
+      '#xsnow{position:absolute;inset:0;pointer-events:none;z-index:2}' +
+      '@media(max-width:760px){.xseal{width:118px;right:14px;top:22px;transform:rotate(-8deg);animation:none}.xseal .p{font-size:40px}.xseal .s,.xseal svg{display:none}.xseal .k{font-size:10px;letter-spacing:.14em}.xbar{font-size:12px}.xbar .in{gap:4px 10px;padding-top:7px;padding-bottom:7px}.xbar .in>svg,.xbar a{display:none}.xbar .xcd span{padding:1px 5px;min-width:0}}' +
+      '@media(prefers-reduced-motion:reduce){.xbar:before,.xseal{animation:none}}';
+    D.head.appendChild(css);
+    // top banner with live countdown (replaces the USP bar while the campaign runs)
+    var top = D.querySelector('.topbar');
+    var bar = D.createElement('div'); bar.className = 'xbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Joulukampanja');
+    bar.innerHTML = '<div class="in">' + STAR + '<span><b>' + esc(sale.name) + ' −' + pct + ' %</b> kaikista tuotteista · voimassa ' + dd + ' asti</span>' +
+      '<span class="xcd" aria-live="off"></span><a href="/tuotteet.html">Katso tarjoukset</a>' + STAR + '</div>';
+    if (top) top.parentNode.replaceChild(bar, top); else D.body.insertBefore(bar, D.body.firstChild);
+    var cd = bar.querySelector('.xcd');
+    function tick() {
+      var t = Math.max(0, end - new Date()), d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60, s2 = Math.floor(t / 1e3) % 60;
+      var z = function (n) { return (n < 10 ? '0' : '') + n; };
+      cd.innerHTML = 'Päättyy <span>' + d + ' pv</span><span>' + z(h) + ' h</span><span>' + z(m) + ' min</span><span>' + z(s2) + ' s</span>';
+      if (t <= 0) location.reload();
+    }
+    tick(); setInterval(tick, 1000);
+    // home hero: a red seal with the offer
+    var hero = D.querySelector('section.hero');
+    if (hero && !hero.querySelector('.xseal')) {
+      var seal = D.createElement('div'); seal.className = 'xseal';
+      seal.innerHTML = '<div>' + STAR + '<div class="k">' + esc(sale.name) + '</div><div class="p">−' + pct + '%</div><div class="s">kaikista tuotteista ' + dd + ' asti</div></div>';
+      hero.appendChild(seal);
+      var cta = hero.querySelector('.cta a'); if (cta) { cta.classList.add('xcta'); }
+    }
+    // product cards: corner ribbon
+    function rib(a) { var ph = a.querySelector('.ph'); if (ph && !ph.querySelector('.xrib')) { var r = D.createElement('span'); r.className = 'xrib'; r.textContent = '−' + pct + ' %'; ph.appendChild(r); } }
+    D.querySelectorAll('a.pcard').forEach(rib);
+    new MutationObserver(function () { D.querySelectorAll('a.pcard').forEach(rib); }).observe(D.body, { childList: true, subtree: true });
+    // size / power pills: show the price after the campaign discount
+    D.querySelectorAll('.vopts button[data-p]').forEach(function (b) {
+      var sm = b.querySelector('small'), reg = +b.getAttribute('data-p'); if (!sm || !reg) return;
+      sm.innerHTML = '<s style="opacity:.6">' + fmt(Math.round(reg * 100)) + '</s> ' + fmt(Math.round(reg * (100 - pct))) ;
+    });
+    // product page: when the offer ends
+    var vat = D.querySelector('.info .vat');
+    if (vat && !D.querySelector('.xnote')) { var n = D.createElement('p'); n.className = 'xnote'; n.innerHTML = STAR + 'Joulutarjous voimassa ' + dd + ' asti'; vat.parentNode.insertBefore(n, vat.nextSibling); }
+    // light snowfall
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!hero) return;
+    var c = D.createElement('canvas'); c.id = 'xsnow'; c.setAttribute('aria-hidden', 'true'); hero.appendChild(c);
+    var x = c.getContext('2d'), W, H, flakes = [], N = innerWidth < 700 ? 35 : 70;
+    function size() { W = c.width = hero.clientWidth; H = c.height = hero.clientHeight; }
+    size(); addEventListener('resize', size);
+    for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28 });
+    function frame() {
+      if (!D.hidden) {
+        x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.85)'; 
+        flakes.forEach(function (f) { f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .4; if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; } x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
   /* ---------- trust: payment marks, guarantees and contact on product, cart and footer ---------- */
+  function pmImg(f, alt, w) { return '<img class="pm" src="/img/pay/' + f + '.svg" alt="' + alt + '" width="' + (w || 41) + '" height="26" loading="lazy">'; }
   var PAYMARK = {
-    card: '<i class="pm pm-visa">VISA</i><i class="pm pm-mc"><b></b><b></b></i>',
-    klarna: '<i class="pm pm-kl">Klarna.</i>',
-    pay_by_bank: '<i class="pm pm-bank">Verkkopankki</i>',
-    mobilepay: '<i class="pm pm-mp">MobilePay</i>',
+    card: pmImg('visa', 'Visa') + pmImg('mastercard', 'Mastercard'),
+    klarna: pmImg('klarna', 'Klarna'),
+    pay_by_bank: pmImg('verkkopankki', 'Verkkopankki', 83),
     paypal: '<i class="pm pm-pp">PayPal</i>',
-    wallets: '<i class="pm pm-ap">Apple Pay</i><i class="pm pm-gp">Google Pay</i>'
+    wallets: pmImg('applepay', 'Apple Pay') + pmImg('googlepay', 'Google Pay')
   };
   function payMarks(S) {
     var m = (S && S.methods && S.methods.length) ? S.methods : ['card', 'klarna', 'pay_by_bank'];
@@ -111,9 +192,7 @@
   var CHAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
   var LOCK2 = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var TRUST_CSS =
-    '.pm{display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:44px;padding:0 8px;border-radius:6px;border:1px solid #e6e4df;background:#fff;font:800 11.5px/1 Manrope,system-ui,sans-serif;font-style:normal;color:#17191a;letter-spacing:.01em;box-sizing:border-box}' +
-    '.pm-visa{color:#1a1f71;font-style:italic;font-size:12.5px;letter-spacing:.04em}.pm-mc b{width:13px;height:13px;border-radius:50%;background:#eb001b;display:block}.pm-mc b+b{background:#f79e1b;margin-left:-5px;mix-blend-mode:multiply}' +
-    '.pm-kl{background:#ffb3c7;border-color:#ffb3c7;color:#17191a}.pm-mp{background:#5a78ff;border-color:#5a78ff;color:#fff}.pm-pp{color:#003087}.pm-bank{color:#2e4a3c}.pm-ap{background:#000;border-color:#000;color:#fff;font-weight:600}.pm-gp{color:#3c4043;font-weight:600}' +
+    'img.pm{display:block;height:26px;width:auto;border-radius:5px}i.pm{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:6px;border:1px solid #e6e4df;background:#fff;font:800 11.5px/1 Manrope,system-ui,sans-serif;font-style:normal;color:#003087}' +
     '.pmrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
     '.tbox{margin:18px 0 0;border:1.5px solid #e6e4df;border-radius:14px;padding:16px 18px;display:grid;gap:12px;background:#fff}' +
     '.tbox .tbh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#17191a}.tbox .tbh svg{color:#2e4a3c}' +
@@ -121,7 +200,7 @@
     '.tcontact{font-size:13.5px;color:#6a6f6c;border-top:1px solid #efede8;padding-top:12px}.tcontact a{color:#2e4a3c;font-weight:700}' +
     'aside.sum .tbox{background:#fff;margin-top:18px}aside.sum .tgrid{grid-template-columns:1fr}' +
     '.fpay{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px;border-top:1px solid rgba(255,255,255,.12)}' +
-    '.fpay .ft{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.78);font-size:13.5px}.fpay .pm{border-color:transparent}' +
+    '.fpay .ft{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.78);font-size:13.5px}' +
     '.fbot #sk-cookie-link{margin:0!important}.fpay+.fbot{border-top:1px solid rgba(255,255,255,.12)}' +
     '@media(max-width:600px){.tgrid{grid-template-columns:1fr}}';
   function trustGrid(installed) {
@@ -164,7 +243,7 @@
 
   /* ---------- product page: live price / stock for the chosen variant ---------- */
   function productPrice(S) {
-    var sku = buy.getAttribute('data-s'), crumbs = D.querySelectorAll('.crumbs a'), dept = crumbs[1] ? crumbs[1].textContent : '';
+    var sku = (buy.getAttribute('data-s') || '').split('~')[0], crumbs = D.querySelectorAll('.crumbs a'), dept = crumbs[1] ? crumbs[1].textContent : '';
     if (!buy.getAttribute('data-c')) buy.setAttribute('data-c', buy.getAttribute('data-p'));
     var cat = Math.round(parseFloat(buy.getAttribute('data-c')) * 100), from = buy.getAttribute('data-f') === '1';
     var pr = S ? priceFor(S, sku, cat, dept) : { reg: cat, pay: cat, pct: 0 }, pe = D.querySelector('.info .price');
@@ -199,6 +278,36 @@
     Array.prototype.forEach.call(btns, function (b) { b.addEventListener('click', function () { pick(b, true); }); });
     var want = new URLSearchParams(location.search).get('v');
     if (want) Array.prototype.forEach.call(btns, function (b) { if (b.getAttribute('data-s') === want) pick(b, false); });
+  })();
+
+  /* configurator: models and extras (supplier customizations); the cart key carries the choices, the server re-prices them */
+  (function () {
+    var box = D.querySelector('.cfg'); if (!box || !buy) return;
+    var sku = buy.getAttribute('data-s'), base = buy.getAttribute('data-base') || buy.getAttribute('data-n'), baseP = parseFloat(buy.getAttribute('data-p'));
+    var groups = box.querySelectorAll('.cg');
+    function update() {
+      var chosen = {}, code = [], labels = [], extra = 0;
+      Array.prototype.forEach.call(groups, function (g) {
+        var id = +g.getAttribute('data-g'), cond = g.getAttribute('data-if'), vis = true;
+        if (cond) try { vis = JSON.parse(cond).every(function (c) { return (chosen[c[0]] || []).some(function (i) { return c[1].indexOf(i) >= 0; }); }); } catch (e) {}
+        g.hidden = !vis; chosen[id] = [];
+        if (!vis) return;
+        g.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (inp) {
+          if (!inp.value) return;
+          var oid = +inp.value, qi = g.querySelector('input[data-q="' + oid + '"]'), qn = qi ? Math.max(1, Math.min(20, parseInt(qi.value, 10) || 1)) : 1;
+          chosen[id].push(oid); extra += (+inp.getAttribute('data-d') || 0) * qn;
+          code.push(id + '.' + oid + (qn > 1 ? 'x' + qn : ''));
+          var l = inp.parentNode.querySelector('.cl'); if (l) labels.push(l.textContent + (qn > 1 ? ' ×' + qn : ''));
+        });
+      });
+      buy.setAttribute('data-s', code.length ? sku + '~' + code.join('_') : sku);
+      buy.setAttribute('data-c', (baseP + extra).toFixed(2)); buy.setAttribute('data-p', (baseP + extra).toFixed(2));
+      buy.setAttribute('data-n', labels.length ? base + ' – ' + labels.join(', ') : base);
+      productPrice(window.SK_LIVE || null);
+    }
+    box.addEventListener('change', update); box.addEventListener('input', function (e) { if (e.target.classList.contains('cq')) update(); });
+    // a hidden group's radios go back to their default so a later re-show starts clean
+    update();
   })();
 
   /* ---------- cart page: pay on our own page (Stripe Payment Element), hosted Stripe page as fallback, plain order form otherwise ---------- */
