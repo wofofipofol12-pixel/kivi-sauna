@@ -17,3 +17,6 @@ Netlify site + Netlify Functions + Neon Postgres. Stripe, Resend and Telegram ar
 - `sk-live.js` — added to every page at build: analytics (no cookies), live prices/stock/sale, Stripe payment on the cart page, newsletter box.
 - `data/catalog.json` + `scripts/build-catalog.mjs` — product data and the build that writes product pages, products.json, feed.xml, sitemap.xml.
 - `store.config.json` — store name, currency, time zone, order prefix, colours.
+
+## Netlify usage limits
+The site runs on Netlify's credit-based plan. Every production deploy and all traffic (including Google Merchant Center / Ads crawling the 735 products and images) use credits. When the team runs out, Netlify pauses the site ("Site not available") and skips deploys: top up or upgrade under Team settings › Billing, then run Deploys › Trigger deploy if a merge was skipped.
