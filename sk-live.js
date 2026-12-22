@@ -460,8 +460,9 @@
           if (token !== cur) return;
           host.innerHTML = '';
           var pe = checkout.createPaymentElement({ layout: { type: 'accordion', defaultCollapsed: false, radios: 'always', spacedAccordionItems: true },
-            // name, email, phone and address are already typed on our form: Stripe shows only the payment fields
-            fields: { billingDetails: { name: 'never', email: 'never', phone: 'never', address: 'never' } }, wallets: { link: 'never' } });
+            // name, email and address are already typed on our form (we pass them on before confirm); phone stays 'auto' so Stripe asks
+            // for it only if a method needs it. Since API endive, all four on 'never' is refused at confirm.
+            fields: { billingDetails: { name: 'never', email: 'never', phone: 'auto', address: 'never' } }, wallets: { link: 'never' } });
           pe.mount(host);
           var actionsP = checkout.loadActions ? checkout.loadActions().then(function (r) { if (r.type !== 'success') throw new Error((r.error && r.error.message) || 'Maksu ei ole käytettävissä.'); return r.actions; }) : Promise.resolve(checkout);
           // Stripe requires the page to show the session's own total (total.total.amount) before confirm
@@ -473,7 +474,15 @@
           pe.on && pe.on('ready', function () { payBtn.disabled = false; });
           payBtn.onclick = function () {
             busyPay = true; payBtn.disabled = true; showErr(''); payBtn.textContent = 'Käsitellään maksua…';
-            actionsP.then(function (a) { return a.confirm({ billingAddress: { name: j.name, address: { country: j.country || 'FI', line1: j.line1, postal_code: j.postal, city: j.city } } }); }).then(function (res) {
+            var bill = { name: j.name, address: { country: j.country || 'FI', line1: j.line1, postal_code: j.postal, city: j.city } };
+            // set the billing address first (also right when Stripe Tax is on), then confirm; email comes from the session itself
+            actionsP.then(function (a) {
+              if (!a.updateBillingAddress) return a.confirm({ billingAddress: bill });
+              return Promise.resolve(a.updateBillingAddress(bill)).then(function (r) {
+                if (r && r.type === 'error') throw new Error(r.error && r.error.message || 'Osoitetta ei voitu tallentaa.');
+                return a.confirm();
+              });
+            }).then(function (res) {
               if (res && res.type === 'error') throw new Error(res.error && res.error.message || 'Maksu epäonnistui.');
               step(3);
             }).catch(function (e) { busyPay = false; showErr(e.message || 'Maksu epäonnistui. Kokeile toista maksutapaa.'); payBtn.disabled = false; payBtn.textContent = payLabel; });
