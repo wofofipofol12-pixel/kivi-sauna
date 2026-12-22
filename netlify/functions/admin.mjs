@@ -412,7 +412,7 @@ const ACTIONS = {
       if (!Number.isInteger(x) || x < 0 || x > 90) throw Object.assign(new Error(`Discount for ${d} must be 0–90.`), { status: 400 });
       cats[d] = x;
     }
-    const value = { enabled: !!s.enabled, name, pct, cats, strike: !!s.strike, start: start.toISOString(), end: end.toISOString() };
+    const value = { enabled: !!s.enabled, name, pct, cats, strike: !!s.strike, theme: s.theme === 'christmas' ? 'christmas' : null, start: start.toISOString(), end: end.toISOString() };
     await setSetting('sale', value);
     return { ok: true, sale: saleInfo(value) };
   },

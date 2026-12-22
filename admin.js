@@ -475,6 +475,7 @@
         d.depts.map(function (dp) { var v = s.cats && s.cats[dp] !== undefined ? s.cats[dp] : ''; return '<tr><td>' + esc(dp) + '</td><td class="num"><input class="in" style="width:150px;text-align:right" data-dept="' + esc(dp) + '" type="number" min="0" max="90" step="1" placeholder="main" value="' + esc(v) + '"></td></tr>'; }).join('') +
         '</tbody></table></div>' +
         '<label class="switch"><input type="checkbox" name="strike"' + (s.strike ? ' checked' : '') + '><i></i>Show the regular price crossed out</label>' +
+        '<label class="switch"><input type="checkbox" name="theme"' + (s.theme === 'christmas' ? ' checked' : '') + '><i></i>Christmas look on the site (banner, countdown, snow)</label>' +
         '<div class="tools"><button class="btn pri" id="ssave">Save</button>' + (s.enabled ? '<button class="btn danger" type="button" id="sstop">Stop sale</button>' : '') + '</div></form>');
       return h;
     },
@@ -485,7 +486,7 @@
         $$('[data-dept]', f).forEach(function (i) { if (i.value !== '') cats[i.getAttribute('data-dept')] = +i.value; });
         var start = fromLocal(fd.get('start')), end = fromLocal(fd.get('end'), true);
         if (end && start && new Date(end) <= new Date(start)) return toast('Error. End must be after start.', false);
-        act($('#ssave'), 'sale_save', { sale: { enabled: !!fd.get('enabled'), name: fd.get('name'), pct: +fd.get('pct'), start: start, end: end, cats: cats, strike: !!fd.get('strike') } }, 'Sale saved.');
+        act($('#ssave'), 'sale_save', { sale: { enabled: !!fd.get('enabled'), name: fd.get('name'), pct: +fd.get('pct'), start: start, end: end, cats: cats, strike: !!fd.get('strike'), theme: fd.get('theme') ? 'christmas' : null } }, 'Sale saved.');
       });
       var st = $('#sstop'); if (st) st.addEventListener('click', function () { act(st, 'sale_stop', {}, 'Sale stopped.'); });
     }

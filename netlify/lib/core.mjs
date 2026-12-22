@@ -116,7 +116,8 @@ export function decrypt(box) {
 let _sale, _saleAt = 0;
 export async function getSale() {
   if (_sale && Date.now() - _saleAt < 15000) return _sale;
-  _sale = (await getSetting('sale')) || { enabled: false };
+  // the admin panel's sale wins; store.config.json can carry a default campaign (e.g. the Christmas sale)
+  _sale = (await getSetting('sale')) || STORE.sale || { enabled: false };
   _saleAt = Date.now();
   return _sale;
 }

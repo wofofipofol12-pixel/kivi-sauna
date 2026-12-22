@@ -155,12 +155,17 @@ const GPC_SUB = { 'Ulkosaunat': 3992, 'Sisäsaunat': 3992, 'DROP-ympärivuotiset
   'Saunatuoksut': 543687, 'Kylpypyyhkeet ja pyyhkeet': 576 };
 const GPC_CAT = { 'Saunat': 543687, 'Kiukaat': 543687, 'Saunatarvikkeet': 543687, 'Porealtaat ja kylpytynnyrit': 2982 };
 const gpc = p => GPC_SUB[p.s] || GPC_CAT[p.c] || 0;
+// default campaign from store.config.json (admin-panel sales reach Google through /google-feed.xml)
+const STORE_CFG = JSON.parse(rd('store.config.json'));
+const SALE = STORE_CFG.sale && STORE_CFG.sale.enabled && new Date(STORE_CFG.sale.end) > new Date() ? STORE_CFG.sale : null;
+const salePrice = v => (Math.round(Number(v) * (100 - SALE.pct)) / 100).toFixed(2);
 const items = prods.flatMap(p => (Array.isArray(p.v) && p.v.length ? p.v.map((v, k) => ({ ...p, sku: v.sku, n: `${p.n} – ${v.o}`, p: v.p, gid: k ? '' : p.gid, ean: k ? '' : p.ean, grp: p.sku, q: k ? `?v=${encodeURIComponent(v.sku)}` : '' })) : [p])).map(p => {
   const imgs = p.img.length ? p.img : [];
   const g = [`<g:id>${X(p.gid || (p.sku || p.h).slice(0, 50))}</g:id>`, `<title>${X(p.n.slice(0, 150))}</title>`, `<description>${X(p.d)}</description>`,
     `<link>${SITE}/tuote/${p.h}.html${p.q || ''}</link>`, p.grp ? `<g:item_group_id>${X(p.grp.slice(0, 50))}</g:item_group_id>` : '', imgs[0] ? `<g:image_link>${SITE}/${imgs[0]}</g:image_link>` : '',
     ...imgs.slice(1).map(im => `<g:additional_image_link>${SITE}/${im}</g:additional_image_link>`),
     `<g:availability>${p.a ? 'in_stock' : 'out_of_stock'}</g:availability>`, `<g:price>${Number(p.p).toFixed(2)} EUR</g:price>`,
+    SALE ? `<g:sale_price>${salePrice(p.p)} EUR</g:sale_price><g:sale_price_effective_date>${SALE.start}/${SALE.end}</g:sale_price_effective_date>` : '',
     '<g:condition>new</g:condition>', `<g:brand>${X(p.b || 'Saunakeskus')}</g:brand>`,
     gpc(p) ? `<g:google_product_category>${gpc(p)}</g:google_product_category>` : '',
     `<g:product_type>${X(p.c + (p.s ? ' > ' + p.s : ''))}</g:product_type>`,
