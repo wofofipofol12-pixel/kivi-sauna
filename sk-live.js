@@ -261,6 +261,7 @@
     }
     var ld = D.querySelector('script[type="application/ld+json"]');
     if (ld) try { var j = JSON.parse(ld.textContent); j.sku = sku; j.offers.price = (pr.pay / 100).toFixed(2); if (st !== undefined) j.offers.availability = st > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'; ld.textContent = JSON.stringify(j); } catch (e) {}
+    if (window.SK_CZSUM) window.SK_CZSUM();
   }
   /* size / power picker */
   (function () {
@@ -304,8 +305,33 @@
       buy.setAttribute('data-c', (baseP + extra).toFixed(2)); buy.setAttribute('data-p', (baseP + extra).toFixed(2));
       buy.setAttribute('data-n', labels.length ? base + ' – ' + labels.join(', ') : base);
       productPrice(window.SK_LIVE || null);
+      return labels;
     }
-    box.addEventListener('change', update); box.addEventListener('input', function (e) { if (e.target.classList.contains('cq')) update(); });
+    // "your configuration" summary: base, each extra, animated total and the sale saving
+    var sb = box.querySelector('.csumbox'), shown = null, raf = 0;
+    function sum() {
+      if (!sb) return;
+      var ul = sb.querySelector('ul'), tb = sb.querySelector('.st b'), sv = sb.querySelector('.csave'), rows = ['<li><span>' + esc(base) + '</span><span>' + fmt(Math.round(baseP * 100)) + '</span></li>'];
+      Array.prototype.forEach.call(groups, function (g) {
+        if (g.hidden) return;
+        g.querySelectorAll('input:checked').forEach(function (inp) {
+          if (!inp.value) return;
+          var lab = inp.parentNode, qi = lab.querySelector('.cq'), q = qi ? Math.max(1, parseInt(qi.value, 10) || 1) : 1, cd = lab.querySelector('.cd');
+          rows.push('<li><span>' + esc(lab.querySelector('.cl').textContent) + (q > 1 ? ' ×' + q : '') + '</span><span>' + (cd && cd.textContent ? esc(cd.textContent) : 'sisältyy') + '</span></li>');
+        });
+      });
+      var html = rows.join(''); if (ul.innerHTML !== html) ul.innerHTML = html;
+      var pay = Math.round(parseFloat(buy.getAttribute('data-p')) * 100), reg = Math.round(parseFloat(buy.getAttribute('data-c')) * 100), S = window.SK_LIVE;
+      sv.textContent = reg > pay && S && S.sale ? '★ ' + S.sale.name + ': säästät ' + fmt(reg - pay) : '';
+      var from = shown === null ? pay : shown, t0 = 0, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      cancelAnimationFrame(raf);
+      if (reduce || from === pay) { shown = pay; tb.textContent = fmt(pay); return; }
+      (function step(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3); shown = Math.round(from + (pay - from) * e); tb.textContent = fmt(shown); if (k < 1) raf = requestAnimationFrame(step); })(performance.now());
+    }
+    window.SK_CZSUM = sum;
+    var cb = sb && sb.querySelector('.cbuy'); if (cb) cb.addEventListener('click', function () { buy.click(); });
+    function changed() { update(); var pe = D.querySelector('.info .price'); if (pe) { pe.classList.remove('bump'); void pe.offsetWidth; pe.classList.add('bump'); } }
+    box.addEventListener('change', changed); box.addEventListener('input', function (e) { if (e.target.classList.contains('cq')) changed(); });
     // a hidden group's radios go back to their default so a later re-show starts clean
     update();
   })();

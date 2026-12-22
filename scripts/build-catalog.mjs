@@ -77,22 +77,38 @@ const SERVICE = `<section class="svp" aria-label="Asennus ja takuu">
 
 // size / power picker: each option has its own SKU and price (sk-live.js switches price, stock and the cart line)
 // configurator (supplier customizations): component = pick one, addon = optional extras; groups can depend on earlier choices
-const CZCSS = '<style>.cfg{margin:20px 0 6px;display:grid;gap:14px}.cfg .ch{font-size:15px;font-weight:800;margin:0}.cg{border:1.5px solid #e6e4df;border-radius:14px;padding:14px 16px;margin:0;min-width:0}.cg[hidden]{display:none}' +
-  '.cg legend{font-weight:700;font-size:14.5px;padding:0 6px;margin-left:-6px}.cg legend em{font-style:normal;font-weight:500;color:#6a6f6c;font-size:13px}.cg .cn{margin:2px 0 10px;color:#6a6f6c;font-size:13px;line-height:1.45}' +
-  '.copts{display:grid;gap:8px}.co{display:flex;align-items:center;gap:10px;border:1.5px solid #e6e4df;border-radius:11px;padding:10px 12px;cursor:pointer;font-size:14px;line-height:1.35;background:#fff;transition:border-color .15s,background .15s}' +
-  '.co:hover{border-color:#b9c4bd}.co input{accent-color:#2e4a3c;width:18px;height:18px;flex:none;margin:0}.co .cl{flex:1}.co .cd{font-weight:700;white-space:nowrap;color:#2e4a3c}.co:has(input:checked){border-color:#2e4a3c;background:#f6f9f7}' +
-  '.co .cq{width:58px;padding:6px 8px;border:1.5px solid #e6e4df;border-radius:8px;font:inherit}.cfg .csum{font-size:13.5px;color:#6a6f6c}</style>';
+const CZCSS = '<style>.cfg{margin:22px 0 8px;display:grid;gap:14px;counter-reset:cstep}.cfg .ch{font-size:16px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px}.cfg .ch:before{content:"";width:8px;height:8px;border-radius:50%;background:#2e4a3c;box-shadow:0 0 0 0 rgba(46,74,60,.5);animation:czping 2s infinite}' +
+  '.cg{border:0;border-radius:16px;padding:16px;margin:0;min-width:0;background:linear-gradient(180deg,#fbfaf7,#f6f4ef);box-shadow:inset 0 0 0 1.5px #ebe8e1;counter-increment:cstep;animation:czin .5s cubic-bezier(.2,.7,.2,1) both}.cg[hidden]{display:none}' +
+  '.cg legend{float:left;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:800;font-size:15px;padding:0;margin:0 0 12px}.cg legend:before{content:counter(cstep);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2e4a3c;color:#fff;font-size:13px;font-weight:800}' +
+  '.cg legend em{font-style:normal;font-weight:500;color:#6a6f6c;font-size:12.5px;background:#fff;border:1px solid #e6e4df;border-radius:20px;padding:2px 9px}.cg .cn{clear:both;margin:0 0 10px;color:#6a6f6c;font-size:13px;line-height:1.45}' +
+  '.copts{clear:both;display:grid;gap:8px}.co{position:relative;display:flex;align-items:center;gap:12px;border:1.5px solid #e6e4df;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:14px;line-height:1.35;background:#fff;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s;animation:czin .45s cubic-bezier(.2,.7,.2,1) both}' +
+  '.co:nth-child(2){animation-delay:.04s}.co:nth-child(3){animation-delay:.08s}.co:nth-child(4){animation-delay:.12s}.co:nth-child(5){animation-delay:.16s}.co:nth-child(n+6){animation-delay:.2s}' +
+  '.co:hover{transform:translateY(-2px);box-shadow:0 8px 22px -12px rgba(23,25,26,.35);border-color:#b9c4bd}.co input[type=radio],.co input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0}' +
+  '.co .mk{flex:none;width:22px;height:22px;border:2px solid #c9cfcb;background:#fff;display:grid;place-items:center;transition:all .2s}.co input[type=radio]+.mk{border-radius:50%}.co input[type=checkbox]+.mk{border-radius:7px}' +
+  '.co .mk:after{content:"";transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.co input[type=radio]+.mk:after{width:10px;height:10px;border-radius:50%;background:#fff}' +
+  '.co input[type=checkbox]+.mk:after{width:11px;height:6px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);margin-top:-3px}' +
+  '.co input:checked+.mk{background:#2e4a3c;border-color:#2e4a3c}.co input[type=radio]:checked+.mk:after{transform:scale(1)}.co input[type=checkbox]:checked+.mk:after{transform:rotate(-45deg) scale(1)}' +
+  '.co:has(input:checked){border-color:#2e4a3c;background:#f3f7f4;box-shadow:0 0 0 3px rgba(46,74,60,.12)}.co:has(input:focus-visible){outline:2px solid #2e4a3c;outline-offset:2px}.co .cl{flex:1}' +
+  '.co .cd{font-weight:700;white-space:nowrap;color:#2e4a3c;background:#eef3ef;border-radius:20px;padding:3px 10px;font-size:13px;transition:background .2s,color .2s}.co .cd:empty{display:none}.co:has(input:checked) .cd{background:#2e4a3c;color:#fff}' +
+  '.co .cq{width:58px;padding:6px 8px;border:1.5px solid #e6e4df;border-radius:8px;font:inherit}' +
+  '.csumbox{border-radius:16px;padding:16px 18px;background:#17191a;color:#fff;display:grid;gap:8px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}.csumbox .sh{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c4bd;font-weight:700;margin:0}' +
+  '.csumbox ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}.csumbox li{display:flex;justify-content:space-between;gap:12px;animation:czin .35s both}.csumbox li span:last-child{white-space:nowrap;color:#dfe8e2}' +
+  '.csumbox .st{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;margin-top:2px}.csumbox .st b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.csumbox .csave{font-size:13px;color:#ffb3ba;font-weight:700;margin:0;background:none;padding:0}.csumbox .csave:empty{display:none}.csumbox .cbuy{margin-top:6px;width:100%;justify-content:center;background:#fff;color:#17191a;border:0;transition:transform .15s,box-shadow .15s}.csumbox .cbuy:hover{transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(255,255,255,.5)}' +
+  '.cfg .csum{font-size:12.5px;color:#6a6f6c;margin:0}.info .price.bump{animation:czbump .5s}' +
+  '@keyframes czin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes czbump{0%{transform:scale(1)}35%{transform:scale(1.045);color:#2e4a3c}100%{transform:scale(1)}}@keyframes czping{0%{box-shadow:0 0 0 0 rgba(46,74,60,.45)}80%,100%{box-shadow:0 0 0 9px rgba(46,74,60,0)}}' +
+  '@media (min-width:901px){.pd2:has(.cfg) .info{position:static}.pd2:has(.cfg) .gal{position:sticky;top:150px}}.info .price{transform-origin:left center}' +
+  '@media (prefers-reduced-motion:reduce){.cfg *,.cfg *:after,.cfg *:before{animation:none!important;transition:none!important}}</style>';
 const czfmt = d => d ? `${d > 0 ? '+' : '−'}${String(Math.abs(d)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0€` : '';
 function czDefault(e) { return e.o.find(o => o.d === 0) || e.o[0]; }
 function cfgBox(p) {
   const out = p.cz.map(e => {
     const req = !!e.r, radio = e.t === 'c', def = req ? czDefault(e) : null;
-    const opts = (radio && !req ? [`<label class="co"><input type="radio" name="g${e.g}" value="" data-d="0" checked><span class="cl">Ei valintaa</span></label>`] : []).concat(e.o.map(o =>
-      `<label class="co"><input type="${radio ? 'radio' : 'checkbox'}" name="g${e.g}" value="${o.i}" data-d="${o.d}"${def === o ? ' checked' : ''}><span class="cl">${E(o.l)}</span>` +
+    const opts = (radio && !req ? [`<label class="co"><input type="radio" name="g${e.g}" value="" data-d="0" checked><span class="mk"></span><span class="cl">Ei valintaa</span></label>`] : []).concat(e.o.map(o =>
+      `<label class="co"><input type="${radio ? 'radio' : 'checkbox'}" name="g${e.g}" value="${o.i}" data-d="${o.d}"${def === o ? ' checked' : ''}><span class="mk"></span><span class="cl">${E(o.l)}</span>` +
       (o.q ? `<input class="cq" type="number" min="1" max="20" value="1" aria-label="Määrä" data-q="${o.i}">` : '') + `<span class="cd">${czfmt(o.d)}</span></label>`));
     return `<fieldset class="cg" data-g="${e.g}"${e.if ? ` data-if='${JSON.stringify(e.if)}' hidden` : ''}><legend>${E(e.l)}${req ? '' : ' <em>(valinnainen)</em>'}</legend>${e.n ? `<p class="cn">${E(e.n)}</p>` : ''}<div class="copts">${opts.join('')}</div></fieldset>`;
   });
-  return `<section class="cfg" aria-label="Valitse mallit ja varusteet"><p class="ch">Valitse malli ja varusteet</p>${out.join('')}<p class="csum">Hinta päivittyy valintojesi mukaan. Lisävarusteiden hinnat sisältävät ALV:n.</p></section>`;
+  return `<section class="cfg" aria-label="Valitse mallit ja varusteet"><p class="ch">Valitse malli ja varusteet</p>${out.join('')}<div class="csumbox" aria-live="polite"><p class="sh">Sinun kokoonpanosi</p><ul></ul><div class="st"><span>Yhteensä</span><b></b></div><p class="csave"></p><button type="button" class="btn cbuy">Lisää ostoskoriin</button></div><p class="csum">Hinta päivittyy valintojesi mukaan. Lisävarusteiden hinnat sisältävät ALV:n.</p></section>`;
 }
 const VCSS = '<style>.vsel{margin:18px 0 4px}.vsel .vl{font-size:14px;font-weight:600;margin:0 0 8px}.vsel .vl b{font-weight:800}.vopts{display:flex;flex-wrap:wrap;gap:8px}' +
   '.vopts button{font:600 14px Manrope,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line,#e6e4df);background:#fff;color:var(--ink,#17191a);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25;min-width:84px}' +
