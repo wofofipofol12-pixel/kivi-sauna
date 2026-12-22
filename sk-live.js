@@ -338,7 +338,7 @@
           pe.on && pe.on('ready', function () { payBtn.disabled = false; });
           payBtn.onclick = function () {
             busyPay = true; payBtn.disabled = true; showErr(''); payBtn.textContent = 'Käsitellään maksua…';
-            actionsP.then(function (a) { return a.confirm({ email: j.email, billingAddress: { name: j.name, address: { country: j.country || 'FI', line1: j.line1, postal_code: j.postal, city: j.city } } }); }).then(function (res) {
+            actionsP.then(function (a) { return a.confirm({ billingAddress: { name: j.name, address: { country: j.country || 'FI', line1: j.line1, postal_code: j.postal, city: j.city } } }); }).then(function (res) {
               if (res && res.type === 'error') throw new Error(res.error && res.error.message || 'Maksu epäonnistui.');
               step(3);
             }).catch(function (e) { busyPay = false; showErr(e.message || 'Maksu epäonnistui. Kokeile toista maksutapaa.'); payBtn.disabled = false; payBtn.textContent = payLabel; });
