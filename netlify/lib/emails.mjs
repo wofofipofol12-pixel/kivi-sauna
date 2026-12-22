@@ -62,7 +62,7 @@ function infoBox(rows) {
 }
 function items(list, { prices = true } = {}) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${(list || []).map(i => {
-    const p = BY_SKU.get(i.sku);
+    const p = BY_SKU.get(String(i.sku || "").split("~")[0]);
     const img = p && imageUrl(p);
     const href = p ? productUrl(p) : SITE;
     const unit = i.qty ? Math.round((i.total_cents ?? (i.price_cents || 0) * i.qty) / i.qty) : 0;
@@ -114,7 +114,7 @@ function trackUrl(carrier, no) {
   if (/budbee/.test(c)) return `https://budbee.com/fi/tracking?id=${n}`;
   return `https://www.google.com/search?q=${encodeURIComponent(`${carrier || ''} ${no || ''} seuranta`)}`;
 }
-const hasInstall = o => (o.items || []).some(i => BY_SKU.get(i.sku)?.install);
+const hasInstall = o => (o.items || []).some(i => BY_SKU.get(String(i.sku || "").split("~")[0])?.install);
 const installNote = `<b>Asennus sisältyy.</b> Asentajamme ottaa sinuun yhteyttä ja sopii asennusajan. Tuotteella on myös meidän 10 vuoden takuumme (${link(SITE + '/takuu.html', 'lue lisää')}).`;
 
 // ---------- templates ----------

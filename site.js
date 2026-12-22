@@ -43,7 +43,7 @@ render();
 var bb=document.getElementById('buy');
 if(bb){var qi=document.getElementById('qty');
   document.querySelectorAll('.qty button').forEach(function(x){x.addEventListener('click',function(){qi.value=Math.max(1,(parseInt(qi.value,10)||1)+(+x.dataset.d))})});
-  bb.addEventListener('click',function(){var d=bb.dataset;SK.add({h:d.h,n:d.n,p:+d.p,f:d.f==='1',s:d.s},Math.max(1,parseInt(qi.value,10)||1))})}
+  bb.addEventListener('click',function(){var d=bb.dataset;SK.add({h:d.h,n:d.n,p:+d.p,f:d.f==='1',s:d.s,c:d.c?+d.c:undefined},Math.max(1,parseInt(qi.value,10)||1))})}
 var th=document.querySelectorAll('.th');th.forEach(function(x){x.addEventListener('click',function(){document.getElementById('pimg').src=x.dataset.src;th.forEach(function(y){y.classList.remove('on')});x.classList.add('on')})});
 var tm;function toast(s){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=s;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},1800)}
 if(document.body.dataset.clear==='1')put([]);

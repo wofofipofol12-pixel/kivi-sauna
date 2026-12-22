@@ -84,7 +84,7 @@
     var c = cart();
     if (c.length && window.SK) loadCatalog().then(function (C) {
       var changed = false;
-      c.forEach(function (x) { var p = C[x.h]; if (!p) return; var base = p.p; if (p.v) { var vv = p.v.filter(function (v) { return v[0] === x.s; })[0]; if (!vv) return; base = vv[1]; } var pr = priceFor(S, x.s, Math.round(base * 100), p.c), v = +(pr.pay / 100).toFixed(2); if (v !== x.p) { x.p = v; changed = true; } });
+      c.forEach(function (x) { var p = C[x.h]; if (!p) return; var base = p.p; if (String(x.s).indexOf('~') > 0) { if (!x.c) return; base = x.c; } else if (p.v) { var vv = p.v.filter(function (v) { return v[0] === x.s; })[0]; if (!vv) return; base = vv[1]; } var pr = priceFor(S, String(x.s).split('~')[0], Math.round(base * 100), p.c), v = +(pr.pay / 100).toFixed(2); if (v !== x.p) { x.p = v; changed = true; } });
       if (changed) window.SK.put(c);
     });
     checkoutPage(S);
@@ -243,7 +243,7 @@
 
   /* ---------- product page: live price / stock for the chosen variant ---------- */
   function productPrice(S) {
-    var sku = buy.getAttribute('data-s'), crumbs = D.querySelectorAll('.crumbs a'), dept = crumbs[1] ? crumbs[1].textContent : '';
+    var sku = (buy.getAttribute('data-s') || '').split('~')[0], crumbs = D.querySelectorAll('.crumbs a'), dept = crumbs[1] ? crumbs[1].textContent : '';
     if (!buy.getAttribute('data-c')) buy.setAttribute('data-c', buy.getAttribute('data-p'));
     var cat = Math.round(parseFloat(buy.getAttribute('data-c')) * 100), from = buy.getAttribute('data-f') === '1';
     var pr = S ? priceFor(S, sku, cat, dept) : { reg: cat, pay: cat, pct: 0 }, pe = D.querySelector('.info .price');
@@ -278,6 +278,36 @@
     Array.prototype.forEach.call(btns, function (b) { b.addEventListener('click', function () { pick(b, true); }); });
     var want = new URLSearchParams(location.search).get('v');
     if (want) Array.prototype.forEach.call(btns, function (b) { if (b.getAttribute('data-s') === want) pick(b, false); });
+  })();
+
+  /* configurator: models and extras (supplier customizations); the cart key carries the choices, the server re-prices them */
+  (function () {
+    var box = D.querySelector('.cfg'); if (!box || !buy) return;
+    var sku = buy.getAttribute('data-s'), base = buy.getAttribute('data-base') || buy.getAttribute('data-n'), baseP = parseFloat(buy.getAttribute('data-p'));
+    var groups = box.querySelectorAll('.cg');
+    function update() {
+      var chosen = {}, code = [], labels = [], extra = 0;
+      Array.prototype.forEach.call(groups, function (g) {
+        var id = +g.getAttribute('data-g'), cond = g.getAttribute('data-if'), vis = true;
+        if (cond) try { vis = JSON.parse(cond).every(function (c) { return (chosen[c[0]] || []).some(function (i) { return c[1].indexOf(i) >= 0; }); }); } catch (e) {}
+        g.hidden = !vis; chosen[id] = [];
+        if (!vis) return;
+        g.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (inp) {
+          if (!inp.value) return;
+          var oid = +inp.value, qi = g.querySelector('input[data-q="' + oid + '"]'), qn = qi ? Math.max(1, Math.min(20, parseInt(qi.value, 10) || 1)) : 1;
+          chosen[id].push(oid); extra += (+inp.getAttribute('data-d') || 0) * qn;
+          code.push(id + '.' + oid + (qn > 1 ? 'x' + qn : ''));
+          var l = inp.parentNode.querySelector('.cl'); if (l) labels.push(l.textContent + (qn > 1 ? ' ×' + qn : ''));
+        });
+      });
+      buy.setAttribute('data-s', code.length ? sku + '~' + code.join('_') : sku);
+      buy.setAttribute('data-c', (baseP + extra).toFixed(2)); buy.setAttribute('data-p', (baseP + extra).toFixed(2));
+      buy.setAttribute('data-n', labels.length ? base + ' – ' + labels.join(', ') : base);
+      productPrice(window.SK_LIVE || null);
+    }
+    box.addEventListener('change', update); box.addEventListener('input', function (e) { if (e.target.classList.contains('cq')) update(); });
+    // a hidden group's radios go back to their default so a later re-show starts clean
+    update();
   })();
 
   /* ---------- cart page: pay on our own page (Stripe Payment Element), hosted Stripe page as fallback, plain order form otherwise ---------- */

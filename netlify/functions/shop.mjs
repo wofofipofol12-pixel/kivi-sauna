@@ -2,7 +2,7 @@
 // newsletter, basket reminders.
 import { SHIP_COUNTRIES } from '../lib/countries.mjs';
 import crypto from 'node:crypto';
-import { q, ready, json, env, SITE, STORE, PRODUCTS, BY_SKU, inventory, getSale, saleLive, priceOf, getSetting, orderNo, BOT, device, isEmail, imageUrl, esc, CUR, money } from '../lib/core.mjs';
+import { q, ready, json, env, SITE, STORE, PRODUCTS, BY_SKU, configure, inventory, getSale, saleLive, priceOf, getSetting, orderNo, BOT, device, isEmail, imageUrl, esc, CUR, money } from '../lib/core.mjs';
 import { stripeKeys, checkoutAccount, stripe, automaticTax, API_LATEST, payMethodsSetting } from '../lib/stripe.mjs';
 import { recordStripeSession } from '../lib/orders.mjs';
 import { sendTemplate, templateOn, telegram, tgEsc, adminLink } from '../lib/notify.mjs';
@@ -105,9 +105,14 @@ async function checkout(req, ctx) {
   const [inv, sale, tax] = await Promise.all([inventory(), getSale(), automaticTax()]);
   const lines = [], meta = [];
   for (const it of (Array.isArray(b.items) ? b.items : []).slice(0, 50)) {
-    const p = BY_SKU.get(String(it.sku || '')), qty = Math.max(1, Math.min(99, Math.floor(Number(it.qty) || 1)));
-    if (!p) continue;
-    const { pay } = priceOf(p, inv.get(p.sku), sale);
+    const [sku, code] = String(it.sku || '').split('~');
+    const base = BY_SKU.get(sku), qty = Math.max(1, Math.min(99, Math.floor(Number(it.qty) || 1)));
+    if (!base) continue;
+    const cfg = configure(base, code);
+    if (!cfg) return json({ error: `Tuotteen ${base.name} valinnat eivät kelpaa. Valitse ne uudelleen tuotesivulla.` }, 400);
+    // configured product: its own name (with the choices) and price (base + options), campaign discount applied to the total
+    const p = cfg.labels.length || cfg.extra_cents ? { ...base, sku: code ? `${sku}~${code}` : sku, name: `${base.name} – ${cfg.labels.join(', ')}`.slice(0, 480) } : base;
+    const { pay } = priceOf({ ...base, price_cents: base.price_cents + cfg.extra_cents }, cfg.extra_cents ? { ...(inv.get(sku) || {}), price_cents: (inv.get(sku)?.price_cents ?? base.price_cents) + cfg.extra_cents } : inv.get(sku), sale);
     lines.push({ p, qty, pay });
     meta.push(`${p.sku}:${qty}`);
   }

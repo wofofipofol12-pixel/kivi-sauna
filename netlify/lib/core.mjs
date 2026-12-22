@@ -13,11 +13,37 @@ export const CUR = STORE.currency;
 // A product with sizes / power options (field v) becomes one entry per variant: own SKU, price, stock and name.
 export const PRODUCTS = CATALOG_FILE.products.filter(p => !p.hidden).flatMap(p => {
   const base = { handle: p.h, brand: p.b, dept: p.c, sub: p.s, available: !!p.a, img: p.img || [], desc: p.d, install: !!p.i };
-  if (!Array.isArray(p.v) || !p.v.length) return [{ ...base, sku: p.sku, name: p.n, price_cents: Math.round(p.p * 100), from: !!p.f, ean: p.ean || '', gid: p.gid || '' }];
+  if (!Array.isArray(p.v) || !p.v.length) return [{ ...base, sku: p.sku, name: p.n, price_cents: Math.round(p.p * 100), from: !!p.f, ean: p.ean || '', gid: p.gid || '', cz: Array.isArray(p.cz) && p.cz.length ? p.cz : null }];
   return p.v.map((v, i) => ({ ...base, sku: v.sku, name: `${p.n} – ${v.o}`, variant: v.o, option: p.vo || '', group: p.sku, price_cents: Math.round(v.p * 100), from: false,
     ean: i === 0 ? p.ean || '' : '', gid: i === 0 ? p.gid || '' : '' }));
 });
 export const BY_SKU = new Map(PRODUCTS.map(p => [p.sku, p]));
+// configurable products: cart key "SKU~g.i_g.iXq" (group id . option id, optional quantity). Returns the extra price and the
+// chosen option names, or null when the choice is not valid (unknown option, hidden group, missing required choice).
+export function configure(p, code) {
+  if (!p?.cz) return code ? null : { extra_cents: 0, labels: [] };
+  const sel = new Map();
+  for (const part of String(code || '').split('_').filter(Boolean).slice(0, 80)) {
+    const m = /^(\d+)\.(\d+)(?:x(\d{1,2}))?$/.exec(part); if (!m) return null;
+    const g = +m[1], arr = sel.get(g) || []; arr.push({ i: +m[2], q: Math.max(1, Math.min(20, +(m[3] || 1))) }); sel.set(g, arr);
+  }
+  const chosen = new Map(); let extra = 0; const labels = [];
+  for (const e of p.cz) {
+    const visible = (e.if || []).every(([t, ids]) => (chosen.get(t) || []).some(i => ids.includes(i)));
+    const picks = visible ? (sel.get(e.g) || []) : [];
+    if (!visible && sel.has(e.g)) return null;
+    if (e.t === 'c' && picks.length > 1) return null;
+    if (e.r && visible && !picks.length) return null;
+    const ids = [];
+    for (const pk of picks) {
+      const o = e.o.find(x => x.i === pk.i); if (!o) return null;
+      const q = o.q ? pk.q : 1; extra += Math.round(o.d * 100) * q; ids.push(o.i);
+      if (o.l) labels.push(q > 1 ? `${o.l} ×${q}` : o.l);
+    }
+    chosen.set(e.g, ids);
+  }
+  return { extra_cents: extra, labels };
+}
 export const BY_HANDLE = new Map([...PRODUCTS].reverse().map(p => [p.handle, p]));
 export const DEPTS = [...new Set(PRODUCTS.map(p => p.dept))];
 export const productUrl = p => `${SITE}/tuote/${p.handle}.html`;

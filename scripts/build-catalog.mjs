@@ -76,6 +76,24 @@ const SERVICE = `<section class="svp" aria-label="Asennus ja takuu">
 </section>`;
 
 // size / power picker: each option has its own SKU and price (sk-live.js switches price, stock and the cart line)
+// configurator (supplier customizations): component = pick one, addon = optional extras; groups can depend on earlier choices
+const CZCSS = '<style>.cfg{margin:20px 0 6px;display:grid;gap:14px}.cfg .ch{font-size:15px;font-weight:800;margin:0}.cg{border:1.5px solid #e6e4df;border-radius:14px;padding:14px 16px;margin:0;min-width:0}.cg[hidden]{display:none}' +
+  '.cg legend{font-weight:700;font-size:14.5px;padding:0 6px;margin-left:-6px}.cg legend em{font-style:normal;font-weight:500;color:#6a6f6c;font-size:13px}.cg .cn{margin:2px 0 10px;color:#6a6f6c;font-size:13px;line-height:1.45}' +
+  '.copts{display:grid;gap:8px}.co{display:flex;align-items:center;gap:10px;border:1.5px solid #e6e4df;border-radius:11px;padding:10px 12px;cursor:pointer;font-size:14px;line-height:1.35;background:#fff;transition:border-color .15s,background .15s}' +
+  '.co:hover{border-color:#b9c4bd}.co input{accent-color:#2e4a3c;width:18px;height:18px;flex:none;margin:0}.co .cl{flex:1}.co .cd{font-weight:700;white-space:nowrap;color:#2e4a3c}.co:has(input:checked){border-color:#2e4a3c;background:#f6f9f7}' +
+  '.co .cq{width:58px;padding:6px 8px;border:1.5px solid #e6e4df;border-radius:8px;font:inherit}.cfg .csum{font-size:13.5px;color:#6a6f6c}</style>';
+const czfmt = d => d ? `${d > 0 ? '+' : '−'}${String(Math.abs(d)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0€` : '';
+function czDefault(e) { return e.o.find(o => o.d === 0) || e.o[0]; }
+function cfgBox(p) {
+  const out = p.cz.map(e => {
+    const req = !!e.r, radio = e.t === 'c', def = req ? czDefault(e) : null;
+    const opts = (radio && !req ? [`<label class="co"><input type="radio" name="g${e.g}" value="" data-d="0" checked><span class="cl">Ei valintaa</span></label>`] : []).concat(e.o.map(o =>
+      `<label class="co"><input type="${radio ? 'radio' : 'checkbox'}" name="g${e.g}" value="${o.i}" data-d="${o.d}"${def === o ? ' checked' : ''}><span class="cl">${E(o.l)}</span>` +
+      (o.q ? `<input class="cq" type="number" min="1" max="20" value="1" aria-label="Määrä" data-q="${o.i}">` : '') + `<span class="cd">${czfmt(o.d)}</span></label>`));
+    return `<fieldset class="cg" data-g="${e.g}"${e.if ? ` data-if='${JSON.stringify(e.if)}' hidden` : ''}><legend>${E(e.l)}${req ? '' : ' <em>(valinnainen)</em>'}</legend>${e.n ? `<p class="cn">${E(e.n)}</p>` : ''}<div class="copts">${opts.join('')}</div></fieldset>`;
+  });
+  return `<section class="cfg" aria-label="Valitse mallit ja varusteet"><p class="ch">Valitse malli ja varusteet</p>${out.join('')}<p class="csum">Hinta päivittyy valintojesi mukaan. Lisävarusteiden hinnat sisältävät ALV:n.</p></section>`;
+}
 const VCSS = '<style>.vsel{margin:18px 0 4px}.vsel .vl{font-size:14px;font-weight:600;margin:0 0 8px}.vsel .vl b{font-weight:800}.vopts{display:flex;flex-wrap:wrap;gap:8px}' +
   '.vopts button{font:600 14px Manrope,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line,#e6e4df);background:#fff;color:var(--ink,#17191a);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25;min-width:84px}' +
   '.vopts button small{font-weight:500;color:var(--muted,#6a6f6c);font-size:12px}.vopts button:hover{border-color:var(--ink,#17191a)}' +
@@ -110,8 +128,9 @@ for (const p of prods) {
     ? (p.a ? '<span class="av ok" data-ins="1">● Saatavilla – toimitus- ja asennusaika sovitaan kanssasi</span>' : '<span class="av no" data-ins="1">● Tilaustuote – toimitus- ja asennusaika sovitaan kanssasi</span>')
     : (p.a ? '<span class="av ok">● Varastossa – lähetetään 1–2 arkipäivässä</span>' : '<span class="av no">● Tilapäisesti loppu – voit silti tilata, ilmoitamme toimitusajan</span>');
   const V = Array.isArray(p.v) && p.v.length ? p.v : null;
-  const pre = p.f && !V ? '<span class="from">alkaen</span> ' : '';
-  const note = p.f && !V ? '<p class="pnote">Hinta on edullisimman mallin hinta. Lopullinen hinta riippuu valitusta koosta, tehosta tai varustelusta – vahvistamme sen ennen maksua.</p>' : '';
+  const CZ = Array.isArray(p.cz) && p.cz.length ? p.cz : null;
+  const pre = p.f && !V && !CZ ? '<span class="from">alkaen</span> ' : '';
+  const note = p.f && !V && !CZ ? '<p class="pnote">Hinta on edullisimman mallin hinta. Lopullinen hinta riippuu valitusta koosta, tehosta tai varustelusta – vahvistamme sen ennen maksua.</p>' : '';
   let rel = prods.filter(x => x.c === p.c && x.s === p.s && x.h !== p.h).slice(0, 4);
   if (rel.length < 4) rel = rel.concat(prods.filter(x => x.c === p.c && x.h !== p.h && !rel.includes(x)).slice(0, 4 - rel.length));
   const ld = { '@context': 'https://schema.org/', '@type': 'Product', name: p.n, description: p.d, image: imgs.map(im => `${SITE}/${im}`), sku: p.sku,
@@ -128,10 +147,10 @@ for (const p of prods) {
   <div class="gal"><div class="main"><img id="pimg" src="${imgs[0]}" alt="${E(p.n)}" width="1000" height="1000"></div><div class="thumbs">${thumbs}</div></div>
   <div class="info">
    <p class="bn">${E(p.b)}</p><h1>${E(p.n)}</h1>
-   <p class="price">${pre}${fmt(p.p)}</p><p class="vat">sis. ALV 25,5 % · Toimitus Manner-Suomeen 0,00 €</p>${note}${V ? vsel(p, V) : ''}
+   <p class="price">${pre}${fmt(p.p)}</p><p class="vat">sis. ALV 25,5 % · Toimitus Manner-Suomeen 0,00 €</p>${note}${V ? vsel(p, V) : ''}${CZ ? cfgBox(p) : ''}
    <p class="lead">${E(p.d)}</p>${avail}
    <div class="buyrow"><div class="qty"><button type="button" data-d="-1" aria-label="Vähemmän">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Määrä"><button type="button" data-d="1" aria-label="Enemmän">+</button></div>
-   <button class="btn pri" id="buy" data-h="${E(p.h)}" data-n="${E(V ? `${p.n} – ${V[0].o}` : p.n)}" data-p="${Number(V ? V[0].p : p.p).toFixed(2)}" data-f="${p.f && !V ? 1 : 0}" data-s="${E(V ? V[0].sku : p.sku)}"${V ? ` data-base="${E(p.n)}"` : ''}>Lisää ostoskoriin</button></div>
+   <button class="btn pri" id="buy" data-h="${E(p.h)}" data-n="${E(V ? `${p.n} – ${V[0].o}` : p.n)}" data-p="${Number(V ? V[0].p : p.p).toFixed(2)}" data-f="${p.f && !V && !CZ ? 1 : 0}" data-s="${E(V ? V[0].sku : p.sku)}"${V || CZ ? ` data-base="${E(p.n)}"` : ''}>Lisää ostoskoriin</button></div>
    <a class="ask" href="ota-yhteytta.html?tuote=${E(p.sku)}">Kysy tuotteesta →</a>${p.i ? SERVICE : ''}
    <ul class="perks">${p.i ? '<li>Toimitus- ja asennusaika sovitaan kanssasi tilauksen vahvistuksen jälkeen</li><li>Toimitus rahtina kotiovelle ja asennus paikan päällä</li>' : '<li>Käsittely 1–2 arkipäivää, kuljetus 2–5 arkipäivää</li>'}<li>Toimitus Manner-Suomeen 0,00 €</li><li>14 vuorokauden palautusoikeus</li></ul>
   </div>
@@ -140,7 +159,7 @@ for (const p of prods) {
  <div style="margin-top:70px"><div class="shead"><h2>Samankaltaisia tuotteita</h2><a href="${catlink(p.c, p.s)}">Näytä kaikki</a></div><div class="prow">${rel.map(x => card(x)).join('')}</div></div>
 </main>
 `;
-  const extra = (V ? VCSS + '\n' : '') + `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
+  const extra = (V ? VCSS + '\n' : '') + (CZ ? CZCSS + '\n' : '') + `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
   wr(`tuote/${p.h}.html`, page(`${p.n} · Saunakeskus`, p.d, body, p.c, extra));
 }
 
