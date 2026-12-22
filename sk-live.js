@@ -88,8 +88,79 @@
       if (changed) window.SK.put(c);
     });
     checkoutPage(S);
+    trustUI(S);
   }).catch(function () {});
 
+
+  /* ---------- trust: payment marks, guarantees and contact on product, cart and footer ---------- */
+  var PAYMARK = {
+    card: '<i class="pm pm-visa">VISA</i><i class="pm pm-mc"><b></b><b></b></i>',
+    klarna: '<i class="pm pm-kl">Klarna.</i>',
+    pay_by_bank: '<i class="pm pm-bank">Verkkopankki</i>',
+    mobilepay: '<i class="pm pm-mp">MobilePay</i>',
+    paypal: '<i class="pm pm-pp">PayPal</i>',
+    wallets: '<i class="pm pm-ap">Apple Pay</i><i class="pm pm-gp">Google Pay</i>'
+  };
+  function payMarks(S) {
+    var m = (S && S.methods && S.methods.length) ? S.methods : ['card', 'klarna', 'pay_by_bank'];
+    return m.map(function (k) { return PAYMARK[k] || ''; }).join('') + (m.indexOf('card') >= 0 ? PAYMARK.wallets : '');
+  }
+  var SHIELD = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg>';
+  var TRUCK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>';
+  var RETURN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></svg>';
+  var CHAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+  var LOCK2 = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  var TRUST_CSS =
+    '.pm{display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:44px;padding:0 8px;border-radius:6px;border:1px solid #e6e4df;background:#fff;font:800 11.5px/1 Manrope,system-ui,sans-serif;font-style:normal;color:#17191a;letter-spacing:.01em;box-sizing:border-box}' +
+    '.pm-visa{color:#1a1f71;font-style:italic;font-size:12.5px;letter-spacing:.04em}.pm-mc b{width:13px;height:13px;border-radius:50%;background:#eb001b;display:block}.pm-mc b+b{background:#f79e1b;margin-left:-5px;mix-blend-mode:multiply}' +
+    '.pm-kl{background:#ffb3c7;border-color:#ffb3c7;color:#17191a}.pm-mp{background:#5a78ff;border-color:#5a78ff;color:#fff}.pm-pp{color:#003087}.pm-bank{color:#2e4a3c}.pm-ap{background:#000;border-color:#000;color:#fff;font-weight:600}.pm-gp{color:#3c4043;font-weight:600}' +
+    '.pmrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
+    '.tbox{margin:18px 0 0;border:1.5px solid #e6e4df;border-radius:14px;padding:16px 18px;display:grid;gap:12px;background:#fff}' +
+    '.tbox .tbh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#17191a}.tbox .tbh svg{color:#2e4a3c}' +
+    '.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:2px}.tgrid div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:#6a6f6c}.tgrid b{display:block;color:#17191a;font-size:14px}.tgrid svg{flex:none;color:#2e4a3c;margin-top:1px}' +
+    '.tcontact{font-size:13.5px;color:#6a6f6c;border-top:1px solid #efede8;padding-top:12px}.tcontact a{color:#2e4a3c;font-weight:700}' +
+    'aside.sum .tbox{background:#fff;margin-top:18px}aside.sum .tgrid{grid-template-columns:1fr}' +
+    '.fpay{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px;border-top:1px solid rgba(255,255,255,.12)}' +
+    '.fpay .ft{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.78);font-size:13.5px}.fpay .pm{border-color:transparent}' +
+    '.fbot #sk-cookie-link{margin:0!important}.fpay+.fbot{border-top:1px solid rgba(255,255,255,.12)}' +
+    '@media(max-width:600px){.tgrid{grid-template-columns:1fr}}';
+  function trustGrid(installed) {
+    return '<div class="tgrid">' +
+      '<div>' + TRUCK + '<span><b>Ilmainen toimitus</b>' + (installed ? 'Toimitus ja asennus Manner-Suomeen' : 'Manner-Suomeen, 2–5 arkipäivää') + '</span></div>' +
+      '<div>' + RETURN + '<span><b>14 vrk palautusoikeus</b>Rahat takaisin 14 päivässä</span></div>' +
+      '<div>' + SHIELD + '<span><b>' + (installed ? '10 vuoden takuu' : 'Turvallinen ostos') + '</b>' + (installed ? 'Saunakeskuksen oma takuu' : 'Kuluttajansuojalain mukaiset oikeudet') + '</span></div>' +
+      '<div>' + CHAT + '<span><b>Suomalainen asiakaspalvelu</b>Ma–pe 9–17, vastaus 24 h</span></div></div>';
+  }
+  function trustUI(S) {
+    var st = D.createElement('style'); st.textContent = TRUST_CSS; D.head.appendChild(st);
+    var marks = payMarks(S);
+    // product page: payment + guarantees under the buy button
+    var ask = buy && D.querySelector('.info .ask');
+    if (ask && !D.querySelector('.tbox')) {
+      var installed = !!D.querySelector('.svp');
+      var b = D.createElement('div'); b.className = 'tbox';
+      b.innerHTML = '<div class="tbh">' + LOCK2 + 'Turvallinen maksu</div><div class="pmrow">' + marks + '</div>' + (installed ? '' : trustGrid(false)) +
+        '<div class="tcontact">Kysyttävää ennen ostoa? <a href="mailto:support@saunakeskus.com">support@saunakeskus.com</a> · Mittatie 23, Vantaa</div>';
+      ask.parentNode.insertBefore(b, ask.nextSibling);
+    }
+    // basket / checkout: why buy here, next to the order summary
+    var sum = D.querySelector('aside.sum');
+    if (sum && !sum.querySelector('.tbox')) {
+      var big = cart().some(function (x) { return x.p >= 1000; });
+      var t = D.createElement('div'); t.className = 'tbox';
+      t.innerHTML = '<div class="tbh">' + LOCK2 + 'Turvallinen maksu</div><div class="pmrow">' + marks + '</div>' + trustGrid(big) +
+        '<div class="tcontact">Saunakeskus · Mittatie 23, 01260 Vantaa<br><a href="mailto:support@saunakeskus.com">support@saunakeskus.com</a> · Ma–pe 9–17</div>';
+      sum.appendChild(t);
+    }
+    // footer: accepted payment methods
+    var foot = D.querySelector('footer.foot'), fbot = foot && foot.querySelector('.fbot');
+    if (fbot && !D.querySelector('.fpay')) {
+      var fp = D.createElement('div'); fp.className = 'in fpay';
+      fp.innerHTML = '<span class="ft">' + LOCK2 + 'Turvallinen maksaminen SSL-suojatulla yhteydellä</span><div class="pmrow">' + marks + '</div>';
+      foot.insertBefore(fp, fbot);
+    }
+    var ck = D.getElementById('sk-cookie-link'); if (ck && fbot && ck.parentNode !== fbot) fbot.appendChild(ck);
+  }
 
   /* ---------- product page: live price / stock for the chosen variant ---------- */
   function productPrice(S) {
@@ -144,11 +215,12 @@
     '#co-element{min-height:120px}.co-load{display:flex;align-items:center;gap:10px;color:var(--muted,#6a6f6c);font-size:14px;padding:30px 0}' +
     '.co-load:before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line,#e6e4df);border-top-color:var(--green,#2e4a3c);animation:cospin .8s linear infinite}@keyframes cospin{to{transform:rotate(1turn)}}' +
     '.co-err{background:#fdf0ea;color:#9a3f1c;border-radius:10px;padding:12px 14px;font-size:14px}.co-err[hidden]{display:none}' +
-    '.co-paybtn{width:100%;min-height:56px;font-size:16.5px}.co-paybtn[disabled]{opacity:.55;cursor:default}' +
+    '.co-paybtn{width:100%;min-height:56px;font-size:16.5px;display:flex;align-items:center;justify-content:center;gap:9px}.co-pay [data-pay]:before{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.4%27 stroke-linecap=%27round%27%3E%3Crect x=%274%27 y=%2711%27 width=%2716%27 height=%2710%27 rx=%272%27/%3E%3Cpath d=%27M8 11V7a4 4 0 0 1 8 0v4%27/%3E%3C/svg%3E") center/contain no-repeat}.co-paybtn[disabled]{opacity:.55;cursor:default}' +
     '.co-trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;color:var(--muted,#6a6f6c);font-size:13px}.co-trust span{display:flex;align-items:center;gap:6px}' +
     '.co-trust svg{color:var(--green,#2e4a3c)}.sum.co-lock .ci .q button{display:none}';
   var LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var TICK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var COUNTRIES = {FI:'Suomi',SE:'Ruotsi',NO:'Norja',DK:'Tanska',EE:'Viro',LV:'Latvia',LT:'Liettua',DE:'Saksa',PL:'Puola',NL:'Alankomaat',BE:'Belgia',LU:'Luxemburg',FR:'Ranska',AT:'Itävalta',CH:'Sveitsi',LI:'Liechtenstein',CZ:'Tšekki',SK:'Slovakia',HU:'Unkari',SI:'Slovenia',HR:'Kroatia',IT:'Italia',ES:'Espanja',PT:'Portugali',IE:'Irlanti',GB:'Iso-Britannia',IS:'Islanti',GR:'Kreikka',CY:'Kypros',MT:'Malta',RO:'Romania',BG:'Bulgaria'};
   var METHOD_NAMES = { card: 'Kortti', mobilepay: 'MobilePay', klarna: 'Klarna', pay_by_bank: 'Verkkopankki', paypal: 'PayPal', apple_pay: 'Apple Pay', google_pay: 'Google Pay' };
   function loadScript(src) {
     return new Promise(function (ok, no) {
@@ -162,6 +234,12 @@
     if (hv) hv.value = vid; if (hs) hs.value = source();
     var btn = f.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
     var intro = D.querySelector('.ptitle p');
+    // delivery country (Finland first; same delivery price everywhere in Europe)
+    var pc = f.querySelector('input[name="postinumero"]');
+    var cs = f.querySelector('select[name="maa"]');
+    if (pc && cs) {
+      cs.addEventListener('change', function () { var fi = cs.value === 'FI'; if (fi) { pc.setAttribute('pattern', '[0-9]{5}'); pc.setAttribute('inputmode', 'numeric'); } else { pc.removeAttribute('pattern'); pc.removeAttribute('inputmode'); } });
+    }
     if (!S.pay) {
       if (intro) intro.textContent = 'Tarkista tuotteet ja täytä toimitustiedot. Vahvistamme tilauksen ja maksutavan sähköpostitse arkisin 24 tunnin kuluessa – mitään ei veloiteta ennen vahvistusta.';
       f.addEventListener('submit', function () { send(cartBody('co')); });
@@ -175,7 +253,7 @@
     if (btn) { btn.textContent = label; btn.classList.add('co-paybtn'); }
     if (S.methods && S.methods.length && btn) {
       var ms = D.createElement('div'); ms.className = 'co-methods';
-      ms.innerHTML = S.methods.map(function (m) { return METHOD_NAMES[m] ? '<span>' + METHOD_NAMES[m] + '</span>' : ''; }).join('') + (S.methods.indexOf('card') >= 0 ? '<span>Apple Pay</span><span>Google Pay</span>' : '');
+      ms.className = 'pmrow'; ms.innerHTML = payMarks(S);
       btn.parentNode.insertBefore(ms, btn);
     }
     if (S.remind) {
@@ -209,7 +287,7 @@
       if (!items.length) return;
       busy = true; if (btn) { btn.disabled = true; btn.textContent = 'Hetki…'; }
       send(cartBody('co'));
-      var contact = {}; ['etunimi', 'sukunimi', 'puhelin', 'osoite', 'postinumero', 'kaupunki'].forEach(function (k) { contact[k] = String(fd.get(k) || '').trim(); });
+      var contact = {}; ['etunimi', 'sukunimi', 'puhelin', 'osoite', 'postinumero', 'kaupunki', 'maa'].forEach(function (k) { contact[k] = String(fd.get(k) || '').trim(); });
       fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: S.embedded ? 'elements' : 'hosted', items: items, email: fd.get('sahkoposti'), contact: contact,
         vid: vid, source: source(), remind: !!fd.get('muistutus'), notes: fd.get('lisatiedot') || '' }) })
         .then(function (r) { return r.json(); })
@@ -217,8 +295,9 @@
           if (j.url) { location.href = j.url; return; }
           if (!j.clientSecret) throw new Error(j.error || 'Maksun aloitus epäonnistui. Yritä uudelleen.');
           f.style.display = 'none'; pay.hidden = false; step(2); if (sum) sum.classList.add('co-lock'); showErr('');
-          pay.querySelector('[data-addr]').innerHTML = esc(contact.etunimi + ' ' + contact.sukunimi) + '<br>' + esc(contact.osoite) + '<br>' + esc(contact.postinumero + ' ' + contact.kaupunki) + '<br>' + esc(fd.get('sahkoposti')) + ' · ' + esc(contact.puhelin);
+          pay.querySelector('[data-addr]').innerHTML = esc(contact.etunimi + ' ' + contact.sukunimi) + '<br>' + esc(contact.osoite) + '<br>' + esc(contact.postinumero + ' ' + contact.kaupunki) + (contact.maa && contact.maa !== 'FI' ? '<br>' + esc(COUNTRIES[contact.maa] || contact.maa) : '') + '<br>' + esc(fd.get('sahkoposti')) + ' · ' + esc(contact.puhelin);
           scrollTo({ top: 0, behavior: 'smooth' });
+          j.email = String(fd.get('sahkoposti') || ''); j.name = contact.etunimi + ' ' + contact.sukunimi; j.line1 = contact.osoite; j.postal = contact.postinumero; j.city = contact.kaupunki; j.country = COUNTRIES[contact.maa] ? contact.maa : 'FI';
           return mountPayment(j);
         })
         .catch(function (err) { back(); alert(err.message); })
@@ -232,18 +311,22 @@
       return loadScript('https://js.stripe.com/endive/stripe.js').then(function () {
         if (token !== cur) return;
         var stripe = Stripe(j.pk, { locale: 'fi' });
-        var opts = { clientSecret: j.clientSecret, elementsOptions: { fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap' }], appearance: {
-          theme: 'stripe', labels: 'above',
-          variables: { colorPrimary: '#2e4a3c', colorText: '#17191a', colorTextSecondary: '#6a6f6c', colorDanger: '#b4471f', colorBackground: '#ffffff',
-            fontFamily: 'Manrope, system-ui, sans-serif', fontSizeBase: '15px', borderRadius: '10px', spacingUnit: '4px', focusBoxShadow: 'none', focusOutline: '2px solid #2e4a3c' },
-          rules: { '.Input': { border: '1.5px solid #e6e4df', boxShadow: 'none', padding: '13px 14px' }, '.Input:focus': { borderColor: '#2e4a3c' },
-            '.Tab': { border: '1.5px solid #e6e4df', boxShadow: 'none' }, '.Tab--selected': { borderColor: '#2e4a3c', boxShadow: '0 0 0 1px #2e4a3c' },
-            '.AccordionItem': { border: '1.5px solid #e6e4df', boxShadow: 'none' }, '.Label': { fontWeight: '600' } } } } };
+        var opts = { clientSecret: j.clientSecret, elementsOptions: { fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap' }], appearance: {
+          theme: 'flat', labels: 'above',
+          variables: { colorPrimary: '#2e4a3c', colorText: '#17191a', colorTextSecondary: '#6a6f6c', colorTextPlaceholder: '#9aa09c', colorDanger: '#b4471f', colorBackground: '#ffffff',
+            fontFamily: 'Manrope, system-ui, sans-serif', fontSizeBase: '15px', fontWeightNormal: '500', borderRadius: '12px', spacingUnit: '4px', gridRowSpacing: '14px', focusBoxShadow: 'none', focusOutline: 'none' },
+          rules: { '.Input': { border: '1.5px solid #e6e4df', boxShadow: 'none', padding: '14px 15px', backgroundColor: '#fff' }, '.Input:focus': { borderColor: '#2e4a3c' }, '.Input--invalid': { borderColor: '#b4471f' },
+            '.Label': { fontWeight: '700', fontSize: '14px', color: '#17191a', marginBottom: '6px' },
+            '.AccordionItem': { border: '1.5px solid #e6e4df', boxShadow: 'none', borderRadius: '14px', padding: '16px 18px', backgroundColor: '#fff' },
+            '.AccordionItem--selected': { borderColor: '#2e4a3c', backgroundColor: '#f6f9f7' }, '.AccordionItemHeader': { fontWeight: '700' },
+            '.RadioIconOuter--checked': { stroke: '#2e4a3c' }, '.RadioIconInner--checked': { fill: '#2e4a3c' } } } } };
         var init = stripe.initCheckoutElementsSdk || stripe.initCheckout;
         return Promise.resolve(init.call(stripe, opts)).then(function (checkout) {
           if (token !== cur) return;
           host.innerHTML = '';
-          var pe = checkout.createPaymentElement({ layout: { type: 'accordion', defaultCollapsed: false, radios: 'always', spacedAccordionItems: true } });
+          var pe = checkout.createPaymentElement({ layout: { type: 'accordion', defaultCollapsed: false, radios: 'always', spacedAccordionItems: true },
+            // name, email, phone and address are already typed on our form: Stripe shows only the payment fields
+            fields: { billingDetails: { name: 'never', email: 'never', phone: 'never', address: 'never' } }, wallets: { link: 'never' } });
           pe.mount(host);
           var actionsP = checkout.loadActions ? checkout.loadActions().then(function (r) { if (r.type !== 'success') throw new Error((r.error && r.error.message) || 'Maksu ei ole käytettävissä.'); return r.actions; }) : Promise.resolve(checkout);
           // Stripe requires the page to show the session's own total (total.total.amount) before confirm
@@ -255,7 +338,7 @@
           pe.on && pe.on('ready', function () { payBtn.disabled = false; });
           payBtn.onclick = function () {
             busyPay = true; payBtn.disabled = true; showErr(''); payBtn.textContent = 'Käsitellään maksua…';
-            actionsP.then(function (a) { return a.confirm(); }).then(function (res) {
+            actionsP.then(function (a) { return a.confirm({ email: j.email, billingAddress: { name: j.name, address: { country: j.country || 'FI', line1: j.line1, postal_code: j.postal, city: j.city } } }); }).then(function (res) {
               if (res && res.type === 'error') throw new Error(res.error && res.error.message || 'Maksu epäonnistui.');
               step(3);
             }).catch(function (e) { busyPay = false; showErr(e.message || 'Maksu epäonnistui. Kokeile toista maksutapaa.'); payBtn.disabled = false; payBtn.textContent = payLabel; });
@@ -334,7 +417,7 @@
     var sc = D.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(S.ads_id || S.ads.split('/')[0]); D.head.appendChild(sc);
     if (!c) cookieBanner();
     // footer link to change the choice later
-    var fb = D.querySelector('footer.foot .fbot, footer.foot');
+    var fb = D.querySelector('footer.foot .fbot') || D.querySelector('footer.foot');
     if (fb && !D.getElementById('sk-cookie-link')) { var a = D.createElement('a'); a.id = 'sk-cookie-link'; a.href = '#'; a.textContent = 'Evästeasetukset'; a.style.cssText = 'display:inline-block;margin:10px 0;color:inherit;opacity:.75;font-size:13px';
       a.addEventListener('click', function (e) { e.preventDefault(); cookieBanner(); }); fb.appendChild(a); }
     if (pendingConv) { var j = pendingConv; pendingConv = null; adsConversion(j); }
