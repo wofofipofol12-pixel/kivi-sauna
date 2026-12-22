@@ -94,6 +94,33 @@
 
 
   /* ---------- seasonal campaign look (sale.theme = 'christmas'): banner + countdown, hero seal, snow, card ribbons ---------- */
+  /* Christmas logo: Santa hat dropping onto the wordmark, twinkling lights along the roof, soft snowfall */
+  function xmasLogo() {
+    var st = D.createElement('style');
+    st.textContent =
+      '.logo1 .xhat{transform-box:view-box;transform-origin:136px 52px;animation:xhatin .9s cubic-bezier(.3,1.5,.5,1) 1.5s both,xhatw 3.6s ease-in-out 2.6s infinite}' +
+      '@keyframes xhatin{from{transform:translateY(-46px) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}@keyframes xhatw{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}' +
+      '.logo1 .xpom{transform-box:fill-box;transform-origin:center;animation:xpom 1.8s ease-in-out 2.6s infinite}@keyframes xpom{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,2.5px)}}' +
+      '.logo1 .xl circle{opacity:0;animation:xlon .3s ease forwards,xtw 1.6s ease-in-out infinite}.logo1 .xwire{stroke-dasharray:140;stroke-dashoffset:140;animation:ldraw 1s ease .9s forwards}' +
+      '@keyframes xlon{to{opacity:1}}@keyframes xtw{0%,100%{filter:none;opacity:1}50%{opacity:.35}}' +
+      '.logo1 .xf circle{animation:xfall linear infinite;opacity:0}@keyframes xfall{0%{transform:translate(0,-8px);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translate(6px,104px);opacity:0}}' +
+      '.foot .logo1 .xbrim{fill:#fff;stroke:none}' +
+      '@media(prefers-reduced-motion:reduce){.logo1 .xhat,.logo1 .xpom,.logo1 .xl circle,.logo1 .xf circle,.logo1 .xwire{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}.logo1 .xf{display:none}}';
+    D.head.appendChild(st);
+    var cols = ['#e0393e', '#f2c14e', '#2f9e63'], lights = '', k = 0, t, x, y;
+    // bulbs hang just under both roof slopes (roof: 14,96 → 58,56 → 102,96)
+    for (t = 0.14; t < 0.95; t += 0.135, k++) { x = 14 + 44 * t; y = 96 - 40 * t + 10; lights += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.4" fill="' + cols[k % 3] + '" style="animation-delay:' + (1 + k * .07).toFixed(2) + 's,' + (k % 3 * .5).toFixed(1) + 's"/>'; }
+    for (t = 0.95; t > 0.1; t -= 0.135, k++) { x = 102 - 44 * t; y = 96 - 40 * t + 10; lights += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.4" fill="' + cols[k % 3] + '" style="animation-delay:' + (1 + k * .07).toFixed(2) + 's,' + (k % 3 * .5).toFixed(1) + 's"/>'; }
+    var flakes = '', fx = [8, 30, 92, 112, 196, 262, 318];
+    fx.forEach(function (fxi, n) { flakes += '<circle cx="' + fxi + '" cy="2" r="' + (n % 2 ? 1.8 : 2.4) + '" fill="#a9cbe0" style="animation-duration:' + (4.2 + n * .55).toFixed(2) + 's;animation-delay:' + (n * .7).toFixed(1) + 's"/>'; });
+    var html = '<g class="xf">' + flakes + '</g>' +
+      '<path class="xwire" d="M17 102 L58 66 L99 102" fill="none" stroke="#7a6a58" stroke-width="1" opacity=".55"/><g class="xl">' + lights + '</g>' +
+      '<g transform="translate(-3 7)"><g class="xhat"><path d="M119 48 C121 31 133 20 148 21 C157 22 164 28 169 37 C163 34 157 34 153 37 C152 41 153 45 154 48 Z" fill="#c8102e"/>' +
+      '<path d="M127 30 C133 24 141 22 148 23" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<rect class="xbrim" x="115" y="45" width="42" height="10" rx="5" fill="#fbfaf7" stroke="#d9d4cc" stroke-width="1"/>' +
+      '<circle class="xpom" cx="169" cy="38" r="5.5" fill="#fbfaf7" stroke="#d9d4cc" stroke-width="1"/></g></g>';
+    D.querySelectorAll('svg.logo1').forEach(function (sv) { if (sv._x) return; sv._x = 1; sv.insertAdjacentHTML('beforeend', html); });
+  }
   function xmasTheme(S) {
     var sale = S.sale; if (!sale || sale.theme !== 'christmas') return;
     var end = new Date(sale.end), pct = +sale.pct || 0;
@@ -121,6 +148,7 @@
       '@media(max-width:760px){.xseal{width:118px;right:14px;top:22px;transform:rotate(-8deg);animation:none}.xseal .p{font-size:40px}.xseal .s,.xseal svg{display:none}.xseal .k{font-size:10px;letter-spacing:.14em}.xbar{font-size:12px}.xbar .in{gap:4px 10px;padding-top:7px;padding-bottom:7px}.xbar .in>svg,.xbar a{display:none}.xbar .xcd span{padding:1px 5px;min-width:0}}' +
       '@media(prefers-reduced-motion:reduce){.xbar:before,.xseal{animation:none}}';
     D.head.appendChild(css);
+    xmasLogo();
     // top banner with live countdown (replaces the USP bar while the campaign runs)
     var top = D.querySelector('.topbar');
     var bar = D.createElement('div'); bar.className = 'xbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Joulukampanja');
