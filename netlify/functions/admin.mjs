@@ -1,6 +1,6 @@
 // /api/admin — every admin page reads from here (GET ?view=) and every change goes through here (POST {action}).
 import crypto from 'node:crypto';
-import { q, ready, json, env, dbUrl, STORE, SITE, TZ, CUR, PRODUCTS, BY_SKU, DEPTS, inventory, getSetting, setSetting, encrypt, decrypt, getSale, saleLive, salePct, applyPct, priceOf, orderNo, isEmail, money, business, ytunnusOk, taxIncluded } from '../lib/core.mjs';
+import { q, ready, json, env, dbUrl, STORE, SITE, TZ, CUR, PRODUCTS, BY_SKU, BY_HANDLE, DEPTS, inventory, getSetting, setSetting, encrypt, decrypt, getSale, saleLive, salePct, applyPct, priceOf, orderNo, isEmail, money, business, ytunnusOk, taxIncluded } from '../lib/core.mjs';
 import { stripe, stripeKeys, accounts, saveAccount, removeAccount, modeOf, automaticTax, rotation, takenThisPeriod, checkoutAccount, PERIODS, PAY_METHODS, payMethodsSetting } from '../lib/stripe.mjs';
 import { notifyConfig, KINDS, KIND_LABEL, renderEmail, sampleData, sendEmail, sendTemplate, telegram, tgCall, tgEsc, tgOn, TG_ALERTS, adminLink } from '../lib/notify.mjs';
 import { orderAlert } from '../lib/orders.mjs';
@@ -246,15 +246,55 @@ const VIEWS = {
   },
 
   async live() {
-    const [k] = await q(`SELECT count(DISTINCT vid) FILTER (WHERE ts > now() - interval '5 minutes')::int AS now, count(DISTINCT vid)::int AS last30 FROM events WHERE ts > now() - interval '30 minutes'`);
-    const [c] = await q(`SELECT count(*)::int AS n, COALESCE(sum(value_cents), 0)::float8 AS value FROM carts WHERE ordered_at IS NULL AND value_cents > 0 AND updated_at > now() - interval '30 minutes'`);
-    const visitors = await q(`SELECT e.vid, max(e.ts) AS last, count(*) FILTER (WHERE e.type = 'pv')::int AS views,
-        (array_agg(e.path ORDER BY e.ts DESC))[1] AS path, (array_agg(e.ref ORDER BY e.ts) FILTER (WHERE e.ref IS NOT NULL))[1] AS ref,
-        max(e.device) AS device, max(e.country) AS country, max(ca.value_cents) AS cart
-      FROM events e LEFT JOIN carts ca ON ca.vid = e.vid AND ca.ordered_at IS NULL WHERE e.ts > now() - interval '30 minutes' GROUP BY e.vid ORDER BY last DESC LIMIT 100`);
-    const events = await q(`SELECT ts, vid, type, path, handle, sku FROM events ORDER BY ts DESC LIMIT 40`);
-    for (const e of events) { const p = e.sku ? BY_SKU.get(e.sku) : null; e.title = p ? p.name : (e.sku || e.handle || ''); }
-    return { kpi: { now: k.now, last30: k.last30, carts: c.n, carts_value: c.value }, visitors, events };
+    const day0 = `((now() AT TIME ZONE '${TZ}')::date::timestamp AT TIME ZONE '${TZ}')`;
+    const [[k], [c], [ck], [td], [sold], series, visitors, events, countries, pages, sources, [fn], paid] = await Promise.all([
+      q(`SELECT count(DISTINCT vid) FILTER (WHERE ts > now() - interval '5 minutes')::int AS now, count(DISTINCT vid)::int AS last30 FROM events WHERE ts > now() - interval '30 minutes'`),
+      q(`SELECT count(*)::int AS n, COALESCE(sum(value_cents), 0)::float8 AS value FROM carts WHERE ordered_at IS NULL AND value_cents > 0 AND updated_at > now() - interval '30 minutes'`),
+      q(`SELECT count(*)::int AS n, COALESCE(sum(value_cents), 0)::float8 AS value FROM carts WHERE ordered_at IS NULL AND value_cents > 0 AND checkout_at > now() - interval '30 minutes'`),
+      q(`SELECT count(DISTINCT vid)::int AS visitors, count(*) FILTER (WHERE type = 'pv')::int AS views FROM events WHERE ts >= ${day0}`),
+      q(`SELECT count(*)::int AS n, COALESCE(sum(total_cents), 0)::float8 AS value FROM orders WHERE ${REAL} AND paid AND created_at >= ${day0}`),
+      q(`WITH m AS (SELECT generate_series(date_trunc('minute', now()) - interval '59 minutes', date_trunc('minute', now()), interval '1 minute') AS t)
+         SELECT m.t, COALESCE(count(DISTINCT e.vid), 0)::int AS v FROM m LEFT JOIN events e ON date_trunc('minute', e.ts) = m.t AND e.ts > now() - interval '61 minutes' GROUP BY m.t ORDER BY m.t`),
+      q(`SELECT e.vid, max(e.ts) AS last, min(e.ts) AS first, count(*) FILTER (WHERE e.type = 'pv')::int AS views,
+          (array_agg(e.path ORDER BY e.ts DESC) FILTER (WHERE e.type = 'pv'))[1:6] AS trail,
+          (array_agg(e.ref ORDER BY e.ts) FILTER (WHERE e.ref IS NOT NULL))[1] AS ref, (array_agg(e.src ORDER BY e.ts) FILTER (WHERE e.src IS NOT NULL))[1] AS src,
+          max(e.device) AS device, max(e.country) AS country, bool_or(e.type = 'atc') AS added,
+          max(ca.value_cents) AS cart, max(ca.checkout_at) AS checkout_at, (array_agg(ca.items))[1] AS items,
+          (SELECT max(x.ordered_at) FROM carts x WHERE x.vid = e.vid AND x.ordered_at > now() - interval '2 hours') AS ordered
+        FROM events e LEFT JOIN carts ca ON ca.vid = e.vid AND ca.ordered_at IS NULL WHERE e.ts > now() - interval '30 minutes' GROUP BY e.vid ORDER BY last DESC LIMIT 100`),
+      q(`SELECT id, ts, vid, type, path, handle, sku, country, device, src FROM events WHERE type <> 'pv' OR ts > now() - interval '2 hours' ORDER BY ts DESC LIMIT 50`),
+      q(`SELECT COALESCE(country, '??') AS cc, count(DISTINCT vid)::int AS n FROM events WHERE ts > now() - interval '30 minutes' GROUP BY 1 ORDER BY 2 DESC LIMIT 8`),
+      q(`SELECT path, count(DISTINCT vid)::int AS n FROM events WHERE type = 'pv' AND ts > now() - interval '30 minutes' AND path IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 6`),
+      q(`SELECT COALESCE(src, 'direct') AS src, count(DISTINCT vid)::int AS n FROM events WHERE ts >= ${day0} AND type = 'pv' GROUP BY 1 ORDER BY 2 DESC LIMIT 6`),
+      q(`SELECT count(DISTINCT vid)::int AS visit, count(DISTINCT vid) FILTER (WHERE handle IS NOT NULL OR path LIKE '/tuote/%')::int AS product,
+          count(DISTINCT vid) FILTER (WHERE type = 'atc')::int AS cart, count(DISTINCT vid) FILTER (WHERE type = 'co')::int AS checkout FROM events WHERE ts >= ${day0}`),
+      q(`SELECT id, created_at, name, total_cents, livemode FROM orders WHERE paid AND created_at > now() - interval '24 hours' ORDER BY created_at DESC LIMIT 10`)
+    ]);
+    const page = path => {
+      if (!path || path === '/' || path === '/index.html') return { t: 'Home page', kind: 'home' };
+      const m = path.match(/^\/tuote\/(.+?)(\.html)?$/);
+      if (m) { const p = BY_HANDLE.get(decodeURIComponent(m[1])); return { t: p ? (p.variant ? p.name.slice(0, -(p.variant.length + 3)) : p.name) : m[1], kind: 'product', img: p?.img?.[0] ? '/' + p.img[0] : null, price: p?.price_cents ?? null }; }
+      if (/^\/(ostoskori|kassa)/.test(path)) return { t: 'Basket / checkout', kind: 'cart' };
+      if (/^\/tuotteet/.test(path)) return { t: 'Catalogue', kind: 'list' };
+      if (/^\/kiitos/.test(path)) return { t: 'Thank-you page', kind: 'done' };
+      return { t: path.replace(/^\/|\.html$/g, '').replace(/[-_]/g, ' ') || path, kind: 'page' };
+    };
+    for (const v of visitors) {
+      v.pages = (v.trail || []).filter(Boolean).map(x => ({ path: x, ...page(x) }));
+      delete v.trail;
+      v.stage = v.ordered ? 'paid' : v.checkout_at && Date.now() - new Date(v.checkout_at) < 1800000 ? 'checkout' : v.cart ? 'cart' : v.pages.some(x => x.kind === 'product') ? 'product' : 'browse';
+      v.items = (v.items || []).slice(0, 4).map(i => ({ name: i.name, qty: i.qty }));
+      let rh = null; try { rh = v.ref ? new URL(v.ref).hostname.replace(/^www\./, '') : null; } catch {}
+      v.src_label = (v.src && v.src !== 'direct' ? sourceLabel(v.src) : null) || rh || 'Direct';
+      v.ads = v.src === 'google_ads';
+    }
+    for (const e of events) { const p = e.sku ? BY_SKU.get(e.sku) : null; e.title = p ? p.name : (e.sku || e.handle || ''); e.page = page(e.path).t; }
+    for (const o of paid) { events.push({ id: 'o' + o.id, ts: o.created_at, type: 'order', title: orderNo(o.id), value: o.total_cents, test: !o.livemode }); }
+    events.sort((a, b) => new Date(b.ts) - new Date(a.ts));
+    for (const x of pages) Object.assign(x, page(x.path));
+    for (const x of sources) x.label = sourceLabel(x.src) || x.src;
+    return { kpi: { now: k.now, last30: k.last30, carts: c.n, carts_value: c.value, checkout: ck.n, checkout_value: ck.value, today_visitors: td.visitors, today_views: td.views, today_orders: sold.n, today_sales: sold.value },
+      series, visitors, events: events.slice(0, 50), countries, pages, sources, funnel: { ...fn, paid: sold.n } };
   },
 
   async orders() {
