@@ -76,7 +76,11 @@ const cms = v => (!v || /[–/]/.test(v) ? [] : v.split(/,\s+/).map(x => parseFl
 // outer dimensions in cm: { w, d, h, round: 'barrel' | 'tub' | '', more: other lengths }
 function dims(p) {
   const m = specOf(p, 'Mitat (L×S×K)').replace(/cm/g, '').split('x').map(x => parseFloat(x.trim().replace(',', '.')));
-  if (m.length === 3 && m.every(x => x > 0)) return { w: m[0], d: m[1], h: m[2], round: '', more: [] };
+  if (m.length === 3 && m.every(x => x > 0)) {
+    // the supplier lists QUADRA side first: its long side is the front with the door and windows
+    if (/^QUADRA /.test(p.n)) return { w: m[1], d: m[0], h: m[2], round: '', more: [] };
+    return { w: m[0], d: m[1], h: m[2], round: '', more: [] };
+  }
   const L = cms(specOf(p, 'Pituus')), W = cms(specOf(p, 'Leveys')), D = cms(specOf(p, 'Syvyys')), H = cms(specOf(p, 'Korkeus')), O = cms(specOf(p, 'Halkaisija'));
   if (O.length && L.length) return { w: O[0], d: L[0], h: O[0], round: 'barrel', more: L.slice(1) };
   if (O.length && H.length) return { w: O[0], d: O[0], h: H[0], round: 'tub', more: O.slice(1) };
@@ -180,7 +184,7 @@ function scaleDrawing(p) {
   const lab = t(mid, 356, `${round ? '⌀ ' : ''}${num(w)} cm`) + t(ox + person / 2 * k, 356, '180 cm') +
     (round === 'tub' ? t(ox + (X + w) * k + 10, oy - h * k / 2, `${num(h)} cm`, 'start') : t(ox + (X + w + dx / 2) * k + 14, oy - dy * k / 2 + 14, `${num(d)} cm`, 'start') + (round ? '' : t(ox + (X + w / 2 + dx) * k, oy - (h + dy) * k - 12, `korkeus ${num(h)} cm`)));
   const more = D.more.length ? (round === 'tub' ? `Kuvassa ⌀ ${num(w)} cm, muut koot ⌀ ${D.more.map(num).join(', ')} cm` : `Kuvassa pituus ${num(d)} cm, muut pituudet ${D.more.map(num).join(', ')} cm`) : 'Ulkomitat oikeassa mittakaavassa';
-  return `<figure class="scale"><svg viewBox="-24 0 560 372" role="img" aria-label="${E(`Mittapiirros: ${num(w)} × ${num(d)} × ${num(h)} cm, vieressä 180 cm pitkä henkilö`)}"><path class="g" d="M-4 330H516"/>${shape}${man}${lab}</svg><figcaption>${more}</figcaption></figure>`;
+  return `<figure class="scale"><svg viewBox="-24 0 560 372" role="img" aria-label="${E(`Mittapiirros: ${num(w)} × ${num(d)} × ${num(h)} cm, vieressä 180 cm pitkä henkilö`)}"><path class="g" d="M-4 330H516"/>${shape}${man}${lab}</svg><figcaption>${more}</figcaption>${inYard.has(p.h) ? `<a class="btn light" href="pihasuunnittelija.html?${round === 'tub' || p.c !== 'Saunat' ? 'allas' : 'sauna'}=${p.h}">Kokeile pihallasi 3D:nä</a>` : ''}</figure>`;
 }
 
 // saunas, hot tubs and pools: pictures and size first, then the choices next to a live summary
@@ -248,6 +252,25 @@ function page(title, descr, body, active, extraHead) {
 }
 
 // ---------- product pages ----------
+// ---------- piha.json (yard planner): outer dimensions + a simple model described after the product photos ----------
+const MODELS = [
+  [/CUBE MINI/, { t: 'tunnel', r: .16, wood: 'light' }], [/^CUBE 125 BLACK/, { t: 'tunnel', r: .2, front: 'wide', rim: 'black' }], [/^CUBE 385/, { t: 'tunnel', r: .2, porch: .45 }], [/^CUBE/, { t: 'tunnel', r: .2, front: 'wide' }],
+  [/^NORA/, { t: 'tunnel', r: .1, front: 'wide', porch: .5 }], [/^SOLA/, { t: 'tunnel', r: .1, front: 'wide' }],
+  [/^HALO.*BLACK/, { t: 'tunnel', wood: 'black', rim: 'warm' }], [/^HALO/, { t: 'tunnel' }], [/^LUMA.*BLACK/, { t: 'tunnel', porch: .4, wood: 'black', rim: 'warm' }], [/^LUMA/, { t: 'tunnel', porch: .4 }],
+  [/^QUADRA.*terassi/, { t: 'cabin', wood: 'oak', terrace: [.42, 1], glass: [[.04, .19], [.27, .38]] }], [/^QUADRA.*isolla/, { t: 'cabin', wood: 'oak', glass: [[.06, .3], [.4, .58], [.7, .94]], side: 1 }], [/^QUADRA.*pukuhuone/, { t: 'cabin', wood: 'oak', glass: [[.06, .34], [.56, .82]], side: 1 }], [/^QUADRA/, { t: 'cabin', wood: 'oak', glass: [[.14, .62]], side: 1 }],
+  [/^CHALET/, { t: 'cabin', wood: 'oak', gable: 1, frame: 1, glass: [[.12, .88]] }], [/^KATRI/, { t: 'cabin', wood: 'black', gable: 1, glass: [[.1, .9]] }], [/^JULIA/, { t: 'cabin', wood: 'black', glass: [[.06, .94]] }],
+  [/^ANNA/, { t: 'cabin', frame: 1, glass: [[.3, .94]], side: 1 }], [/^ANNIKA/, { t: 'cabin', frame: 1, glass: [[.08, .92]] }],
+  [/PATIO L PLUS/, { t: 'cabin', frame: 1, terrace: [.6, 1], glass: [[.13, .25], [.37, .57]] }], [/PATIO S PLUS/, { t: 'cabin', frame: 1, terrace: [.52, 1], glass: [[.2, .5]] }], [/PATIO L/, { t: 'cabin', frame: 1, glass: [[.14, .9]] }], [/PATIO M/, { t: 'cabin', frame: 1, glass: [[.1, .9]] }], [/PATIO S/, { t: 'cabin', frame: 1, glass: [[.24, .94]], side: 1 }], [/PATIO/, { t: 'cabin', frame: 1, glass: [[.08, .92]] }],
+  [/^KAIA/, { t: 'cabin', roof: 1, glass: [[.42, .74]], disc: 1 }], [/^KOPPI/, { t: 'cabin', wood: 'light', glass: [[.36, .72]] }], [/^EMMI.*pukuhuone/, { t: 'cabin', wood: 'black', glass: [[.12, .4], [.5, .95]] }], [/^EMMI.*terassi/, { t: 'cabin', wood: 'light', terrace: [0, .5], glass: [[.54, .96]] }], [/^EMMI/, { t: 'cabin', wood: 'light', glass: [[.1, .9]], side: 1 }],
+  [/^DROP ulkosauna/, { t: 'cabin', wood: 'grey', round: 1 }],
+  [/design-verhoilulla/, { t: 'tub', wood: 'black', rim: 'black', bowl: 1 }], [/VUOLLE/, { t: 'tub', wood: 'light', rim: 'black' }], [/^DROP/, { t: 'tub', wood: 'light', bowl: 1 }],
+  [/CLASSIC/, { t: 'tub', wood: 'red', r: 1, stove: 1 }], [/JACUZZI/, { t: 'tub', wood: 'black', r: .22, stove: 1 }], [/OFURO/, { t: 'tub', wood: 'red', r: 1, stove: 1 }], [/RUUT/, { t: 'tub', wood: 'red', r: .22, stove: 1 }],
+];
+const yard = prods.filter(p => ['Ulkosaunat', 'DROP-ympärivuotiset porealtaat', 'VESI-kylpytynnyrit'].includes(p.s) && dims(p) && p.a)
+  .map(p => { const D = dims(p), y = MODELS.find(([re]) => re.test(cardName(p)) || re.test(p.n)); return y && { h: p.h, k: p.sku, n: p.n, b: p.b, c: p.c, p: Number(p.p), f: !!p.f, w: D.w, d: D.d, l: D.more, z: D.h, m: seats(p), x: y[1] }; }).filter(Boolean);
+wr('piha.json', JSON.stringify(yard));
+const inYard = new Set(yard.map(p => p.h));
+
 const tdir = path.join(ROOT, 'tuote');
 fs.mkdirSync(tdir, { recursive: true });
 for (const f of fs.readdirSync(tdir)) fs.unlinkSync(path.join(tdir, f));
@@ -341,7 +364,7 @@ const items = prods.flatMap(p => (Array.isArray(p.v) && p.v.length ? p.v.map((v,
 wr('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Saunakeskus</title><link>${SITE}</link><description>Saunakeskus – tuotesyöte</description>\n${items.join('\n')}\n</channel></rss>\n`);
 
 // ---------- sitemap ----------
-const pages = ['', 'tuotteet.html', 'meista.html', 'ota-yhteytta.html', 'toimitus-ja-palautusehdot.html', 'maksutavat.html', 'tietosuojaseloste.html', 'kayttoehdot.html', 'takuu.html'];
+const pages = ['', 'tuotteet.html', 'meista.html', 'ota-yhteytta.html', 'toimitus-ja-palautusehdot.html', 'maksutavat.html', 'tietosuojaseloste.html', 'kayttoehdot.html', 'takuu.html', 'pihasuunnittelija.html'];
 const urls = pages.map(x => `${SITE}/${x}`).concat(prods.map(p => `${SITE}/tuote/${p.h}.html`));
 wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(u => `<url><loc>${u}</loc></url>`).join('') + '</urlset>\n');
 
