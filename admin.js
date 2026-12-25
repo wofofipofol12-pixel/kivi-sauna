@@ -120,6 +120,8 @@
   /* ---------------- icons ---------------- */
   function ic(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; }
   var I = {
+    health: ic('<path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/>'),
+    search: ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
     dashboard: ic('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
     live: ic('<path d="M2 12h4l3-8 4 16 3-8h6"/>'),
     orders: ic('<path d="M6 2h12l2 5H4z"/><path d="M4 7v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7"/><path d="M9 11h6"/>'),
@@ -137,7 +139,7 @@
     store: ic('<path d="M3 9 4.5 4h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'),
     out: ic('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>')
   };
-  var NAV = [['dashboard', 'Dashboard'], ['live', 'Live'], ['orders', 'Orders'], ['carts', 'Abandoned carts'], ['products', 'Products & stock'], ['sale', 'Sale & offers'], ['customers', 'Customers'],
+  var NAV = [['dashboard', 'Dashboard'], ['health', 'Store health'], ['live', 'Live'], ['orders', 'Orders'], ['carts', 'Abandoned carts'], ['products', 'Products & stock'], ['sale', 'Sale & offers'], ['customers', 'Customers'],
     ['messages', 'Messages'], ['newsletter', 'Newsletter'], ['notify', 'Email & alerts'], ['analytics', 'Analytics'], ['google', 'Google Ads & Merchant'], ['stripe', 'Stripe & payouts'], ['settings', 'Settings']];
 
   /* ---------------- login + shell ---------------- */
@@ -160,7 +162,38 @@
       '</nav><div class="foot"><a href="/" target="_blank" rel="noopener">' + I.store.replace('<svg', '<svg width="17" height="17"') + 'View store</a><button type="button" id="signout">' + I.out.replace('<svg', '<svg width="17" height="17"') + 'Sign out</button></div></aside>' +
       '<main class="main"><div class="head"><div><h1 id="ttl"></h1><div class="sub" id="sub"></div></div><div class="tools" id="tools"></div></div><div id="page"></div></main></div>';
     $('#signout').addEventListener('click', function () { sessionStorage.removeItem(KEY); login(); });
+    var nav = $('.side .nav'); nav.insertAdjacentHTML('beforebegin', '<button type="button" class="kbtn" id="kopen">' + I.search + '<span>Search</span><kbd>' + (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' K</kbd></button>');
+    $('#kopen').addEventListener('click', palette);
   }
+  /* ---------------- command palette: orders, products, messages and pages from one box ---------------- */
+  function palette() {
+    if ($('.kp')) return;
+    var wrap = document.createElement('div'); wrap.className = 'kp';
+    wrap.innerHTML = '<div class="kpbox" role="dialog" aria-label="Search"><div class="kpin">' + I.search + '<input id="kpq" placeholder="Search orders, customers, products, pages…" autocomplete="off"><kbd>Esc</kbd></div><div class="kpres" id="kpres"></div></div>';
+    document.body.appendChild(wrap);
+    var inp = $('#kpq'), res = $('#kpres'), items = [], sel = 0, t = 0, seq = 0;
+    function close() { wrap.remove(); }
+    function paint() {
+      res.innerHTML = items.length ? items.map(function (r, i) { return '<a href="' + esc(r.go) + '" class="kpi' + (i === sel ? ' on' : '') + '" data-i="' + i + '"><span class="kk">' + esc(r.kind) + '</span><span class="kt"><b>' + esc(r.title) + '</b><small>' + esc(r.sub || '') + '</small></span></a>'; }).join('')
+        : '<div class="kpe">' + (inp.value.trim().length < 2 ? 'Type a name, email, order number (SK1001), SKU or product.' : 'Nothing found.') + '</div>';
+      $$('.kpi', res).forEach(function (a) { a.addEventListener('click', close); a.addEventListener('mousemove', function () { sel = +a.getAttribute('data-i'); $$('.kpi', res).forEach(function (x, j) { x.classList.toggle('on', j === sel); }); }); });
+    }
+    function pages(v) { return NAV.filter(function (n) { return n[1].toLowerCase().indexOf(v) >= 0; }).map(function (n) { return { kind: 'Page', title: n[1], sub: '', go: '#' + n[0] }; }); }
+    function run() {
+      var v = inp.value.trim(), my = ++seq; items = pages(v.toLowerCase()); sel = 0; paint();
+      if (v.length < 2) return;
+      api('search', { q: v }).then(function (d) { if (my !== seq) return; items = items.concat(d.results); paint(); }).catch(fail);
+    }
+    inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 160); });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(items.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1))); paint(); }
+      if (e.key === 'Enter' && items[sel]) { location.hash = items[sel].go; close(); }
+      if (e.key === 'Escape') close();
+    });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    inp.focus(); run();
+  }
+  document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && $('.shell')) { e.preventDefault(); palette(); } });
   function counts(c) {
     if (!c) return;
     [['orders', c.to_ship], ['messages', c.messages], ['carts', c.carts]].forEach(function (x) { var el = $('[data-c="' + x[0] + '"]'); if (el) { el.textContent = x[1]; el.hidden = !x[1]; } });
@@ -172,6 +205,9 @@
     if (!PAGES[p]) p = 'dashboard';
     stopTimer();
     if (state.page !== p) state.ui = {};
+    var qs = new URLSearchParams((location.hash.split('?')[1]) || '');
+    if (qs.get('open')) state.ui.open = qs.get('open');
+    if (qs.get('q')) state.ui.q = qs.get('q');
     state.page = p;
     $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-p') === p); });
     var P = PAGES[p];
@@ -200,9 +236,10 @@
   var PAGES = {};
 
   PAGES.dashboard = {
-    title: 'Dashboard', sub: 'Times are store time (' + STORE.tz + '). Revenue excludes refunded and cancelled orders.',
+    title: 'Dashboard', sub: 'Times are store time (' + STORE.tz + '). Revenue counts real (live) orders only, without refunded, cancelled or test orders.',
     render: function (d) {
       var k = d.kpi, ch = k.rev_prev7 ? Math.round((k.rev7 - k.rev_prev7) / k.rev_prev7 * 1000) / 10 : null, s = d.sale, h = '';
+      h += focusPanel(d);
       if (s && s.live) h += '<div class="banner">' + esc(s.name) + ' is live — ' + s.pct + '% off everything, applied automatically on the site, in the cart and at checkout. Ends ' + esc(date(s.end)) + '.</div>';
       h += '<div class="kpis">' +
         kpi('Revenue today', money(k.rev_today), k.ord_today + ' order' + (k.ord_today === 1 ? '' : 's')) +
@@ -224,6 +261,52 @@
       return h;
     },
     bind: function () { $$('[data-f]').forEach(function (a) { a.addEventListener('click', function () { sessionStorage.setItem('sk_pf', a.getAttribute('data-f')); }); }); }
+  };
+
+
+  /* ---------------- dashboard: today's focus + health score ---------------- */
+  function ring(score, size) {
+    var r = 26, c = 2 * Math.PI * r, col = score >= 85 ? 'var(--ok,#1f7a4d)' : score >= 60 ? '#c98a12' : '#b8332a';
+    return '<svg class="ring" width="' + (size || 76) + '" height="' + (size || 76) + '" viewBox="0 0 64 64"><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="7"/>' +
+      '<circle class="rv" cx="32" cy="32" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - score / 100)).toFixed(1) + '" transform="rotate(-90 32 32)" style="--c:' + c.toFixed(1) + '"/>' +
+      '<text x="32" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">' + score + '</text></svg>';
+  }
+  function focusPanel(d) {
+    var f = d.focus || {}, hl = d.health, rows = [];
+    if (f.late_ship) rows.push(['bad', f.late_ship + ' order' + (f.late_ship === 1 ? '' : 's') + ' paid over 24 h ago and not shipped', '#orders', 'Ship now']);
+    if (f.late_msg) rows.push(['bad', f.late_msg + ' customer message' + (f.late_msg === 1 ? '' : 's') + ' waiting over 24 h', '#messages', 'Answer']);
+    if (d.counts.to_ship && !f.late_ship) rows.push(['warn', d.counts.to_ship + ' order' + (d.counts.to_ship === 1 ? '' : 's') + ' to ship', '#orders', 'Open']);
+    if (d.counts.messages && !f.late_msg) rows.push(['warn', d.counts.messages + ' new message' + (d.counts.messages === 1 ? '' : 's'), '#messages', 'Open']);
+    if (f.co_today) rows.push(['info', f.co_today + ' visitor' + (f.co_today === 1 ? '' : 's') + ' opened checkout today', '#live', 'Watch live']);
+    if (f.cart_emails) rows.push(['info', f.cart_emails + ' basket reminder' + (f.cart_emails === 1 ? '' : 's') + ' going out (last 48 h)', '#carts', 'See carts']);
+    rows.push(['info', (f.ads_today || 0) + ' visitor' + (f.ads_today === 1 ? '' : 's') + ' from Google Ads today', '#analytics', 'Sources']);
+    if (hl && hl.bad && hl.bad.length) hl.bad.forEach(function (b) { rows.push(['bad', b, '#health', 'Fix']); });
+    var left = '<div class="hscore">' + (hl ? ring(hl.score) : ring(0)) + '<div><b>Store health</b><small>' + (hl ? (hl.bad.length ? hl.bad.length + ' problem' + (hl.bad.length === 1 ? '' : 's') + (hl.warn ? ' · ' + hl.warn + ' to improve' : '') : hl.warn ? hl.warn + ' things to improve' : 'All checks pass') + ' · checked ' + ago(hl.at) : 'Not checked yet') + '</small><a class="btn sm" href="#health">' + (hl ? 'Open checklist' : 'Run the check') + '</a></div></div>';
+    var list = '<div class="focus">' + rows.map(function (r) { return '<a href="' + r[2] + '" class="fi ' + r[0] + '"><i></i><span>' + esc(r[1]) + '</span><em>' + esc(r[3]) + ' →</em></a>'; }).join('') + '</div>';
+    return '<section class="panel focuspanel"><div class="pb">' + left + '<div><h2 class="fh">Today’s focus</h2>' + list + '</div></div></section>';
+  }
+
+  PAGES.health = {
+    title: 'Store health', sub: 'Live checks of everything a buyer meets: payments, trust details, emails, tracking. Re-checked each time you open this page.',
+    tools: function () { return '<button class="btn" id="hre">Check again</button>'; },
+    render: function (d) {
+      var groups = {}, order = [];
+      d.checks.forEach(function (c) { if (!groups[c.area]) { groups[c.area] = []; order.push(c.area); } groups[c.area].push(c); });
+      var cnt = function (st) { return d.checks.filter(function (c) { return c.status === st; }).length; };
+      var h = '<section class="panel"><div class="pb hhead">' + ring(d.score, 112) + '<div><h2>' + (d.score >= 85 ? 'Ready to sell' : d.score >= 60 ? 'Almost there' : 'Fix these before spending on ads') + '</h2>' +
+        '<p class="hint">' + cnt('ok') + ' passed · ' + cnt('warn') + ' to improve · ' + cnt('bad') + ' problem' + (cnt('bad') === 1 ? '' : 's') + '. Problems in “Trust” and “Payments” cost the most sales.</p></div></div></section>';
+      h += '<div class="hgrid">' + order.map(function (a) {
+        return panel(a, '', '', '<div class="checks">' + groups[a].map(function (c) {
+          var fix = c.fix === 'webhook' ? '<button class="btn sm pri" id="mkhook">Create webhook</button>' : c.fix && c.status !== 'ok' ? '<a class="btn sm" href="' + c.fix + '">Fix</a>' : '';
+          return '<div class="ck ' + c.status + '"><i>' + (c.status === 'ok' ? '✓' : c.status === 'bad' ? '!' : c.status === 'warn' ? '•' : 'i') + '</i><div><b>' + esc(c.title) + '</b><small>' + esc(c.detail) + '</small></div>' + fix + '</div>';
+        }).join('') + '</div>');
+      }).join('') + '</div>';
+      return h;
+    },
+    bind: function () {
+      var b = $('#hre'); if (b) b.addEventListener('click', function () { b.disabled = true; load(false).then(function () { b.disabled = false; }); });
+      var m = $('#mkhook'); if (m) m.addEventListener('click', function () { if (confirm('Create the webhook in your active Stripe account? It points to ' + location.origin + '/api/stripe-webhook and only sends “payment finished” events.')) act(m, 'stripe_webhook_create', {}, function (r) { return r.updated ? 'Webhook updated in Stripe.' : 'Webhook created in Stripe.'; }); });
+    }
   };
 
   PAGES.live = {
@@ -301,7 +384,7 @@
       '<div class="row"><select class="in" data-k="status">' + ['paid', 'shipped', 'delivered', 'refunded', 'cancelled'].map(function (s) { return '<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + STATUS[s][0] + '</option>'; }).join('') + '</select><button class="btn" data-a="status">Save status</button></div>' +
       '<div class="hint" style="margin:-2px 0 10px">Changing the status here does not refund or charge in Stripe.</div>' +
       '<label class="hint" style="font-weight:600">Internal note</label><textarea class="in" data-k="note" rows="3">' + esc(o.notes || '') + '</textarea>' +
-      '<div class="row" style="margin-top:8px"><button class="btn" data-a="note">Save note</button><button class="btn" data-a="slip">Print packing slip</button></div></div></div>';
+      '<div class="row" style="margin-top:8px"><button class="btn" data-a="note">Save note</button><button class="btn" data-a="slip">Print packing slip</button><button class="btn" data-a="receipt">Receipt (kuitti)</button></div>' + refundBox(o) + '</div></div>';
   }
   function bindDetail() {
     $$('.detail[data-d]').forEach(function (el) {
@@ -311,7 +394,46 @@
       $('[data-a="status"]', el).addEventListener('click', function (e) { act(e.target, 'order_status', { id: id, status: v('status') }, function (r) { return 'Status saved.' + (r.email && r.email.ok ? ' Email sent to the customer.' : ''); }); });
       $('[data-a="note"]', el).addEventListener('click', function (e) { act(e.target, 'order_note', { id: id, note: v('note') }, 'Note saved.'); });
       $('[data-a="slip"]', el).addEventListener('click', function () { packingSlip(id); });
+      $('[data-a="receipt"]', el).addEventListener('click', function () { receipt(id); });
+      var rf = $('[data-a="refund"]', el);
+      if (rf) rf.addEventListener('click', function (e) {
+        var left = +rf.getAttribute('data-left'), raw = String(v('ramount') || '').replace(',', '.').trim(), amt = raw ? Math.round(parseFloat(raw) * 100) : left;
+        if (!(amt > 0) || amt > left) { toast('Enter an amount up to ' + money(left) + '.', false); return; }
+        if (!confirm('Refund ' + money(amt) + ' to the customer in Stripe? This cannot be undone.')) return;
+        act(e.target, 'order_refund', { id: id, amount_cents: amt, restock: $('[data-k="rstock"]', el).checked }, function (r) { return 'Refunded ' + money(r.amount) + (r.full ? ' (full refund, order marked refunded).' : '.'); });
+      });
     });
+  }
+
+  function refundBox(o) {
+    if (!o.paid || !o.payment_intent) return '';
+    var left = o.total_cents - (o.refunded_cents || 0);
+    if (left <= 0) return '<div class="refund"><h3>Refund</h3><p class="hint">Fully refunded (' + money(o.refunded_cents, o.currency) + ').</p></div>';
+    return '<div class="refund"><h3>Refund in Stripe</h3>' + (o.refunded_cents ? '<p class="hint">Already refunded ' + money(o.refunded_cents, o.currency) + '.</p>' : '') +
+      '<div class="row"><input class="in" data-k="ramount" inputmode="decimal" placeholder="' + (left / 100).toFixed(2) + ' (all)" style="width:130px"><button class="btn danger" data-a="refund" data-left="' + left + '">Refund</button></div>' +
+      '<label class="switch"><input type="checkbox" data-k="rstock" checked><i></i>Put the items back in stock (full refund)</label></div>';
+  }
+  function receipt(id) {
+    var w = window.open('', '_blank');
+    api('receipt', { id: id }).then(function (d) {
+      var o = d.order, b = d.biz, fi = function (c) { return new Intl.NumberFormat('fi-FI', { style: 'currency', currency: (o.currency || 'EUR').toUpperCase() }).format((c || 0) / 100); };
+      var dt = new Intl.DateTimeFormat('fi-FI', { timeZone: STORE.tz, day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(o.created_at));
+      var net = o.total_cents - o.tax_cents;
+      w.document.write('<!DOCTYPE html><html lang="fi"><head><meta charset="utf-8"><title>Kuitti ' + esc(o.number) + '</title><style>body{font-family:Helvetica,Arial,sans-serif;max-width:720px;margin:34px auto;color:#14100e;font-size:14px}' +
+        'header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #14100e;padding-bottom:14px}h1{font-size:28px;margin:0;letter-spacing:.02em}.s{color:#555;line-height:1.5}' +
+        'table{width:100%;border-collapse:collapse;margin:20px 0}td,th{padding:8px 6px;border-bottom:1px solid #ddd;text-align:left}th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#555}.r{text-align:right}' +
+        '.tot td{font-weight:700;font-size:16px;border-top:2px solid #14100e}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}.test{background:#ffe9a8;padding:6px 10px;display:inline-block;border-radius:4px;font-weight:700}' +
+        '@media print{button{display:none}}</style></head><body>' + (o.livemode ? '' : '<p class="test">TESTITILAUS – ei oikea myynti</p>') +
+        '<header><div><h1>KUITTI</h1><div class="s">Tilaus ' + esc(o.number) + '<br>' + esc(dt) + '</div></div><div class="s" style="text-align:right"><b>' + esc(b.legal || d.store.name) + '</b><br>' +
+        (b.ytunnus ? 'Y-tunnus ' + esc(b.ytunnus) + '<br>' : '') + esc(b.address || '') + '<br>' + esc(b.email || '') + (b.phone ? '<br>' + esc(b.phone) : '') + '</div></header>' +
+        '<div class="grid"><div class="s"><b>Asiakas</b><br>' + esc(o.name || '') + '<br>' + esc(o.email || '') + '</div><div class="s"><b>Toimitusosoite</b><br>' + (addr(o.shipping) || '—') + '</div></div>' +
+        '<table><thead><tr><th>Tuote</th><th class="r">Määrä</th><th class="r">Hinta</th></tr></thead><tbody>' + o.items.map(function (i) { return '<tr><td>' + esc(i.name) + '</td><td class="r">' + i.qty + '</td><td class="r">' + fi(i.total_cents) + '</td></tr>'; }).join('') +
+        '<tr><td>Toimitus</td><td></td><td class="r">' + fi(o.shipping_cents) + '</td></tr>' +
+        '<tr><td>Veroton hinta</td><td></td><td class="r">' + fi(net) + '</td></tr><tr><td>ALV ' + String(d.store.vat).replace('.', ',') + ' %</td><td></td><td class="r">' + fi(o.tax_cents) + '</td></tr>' +
+        '<tr class="tot"><td>Yhteensä</td><td></td><td class="r">' + fi(o.total_cents) + '</td></tr>' + (o.refunded_cents ? '<tr><td>Palautettu</td><td></td><td class="r">−' + fi(o.refunded_cents) + '</td></tr>' : '') + '</tbody></table>' +
+        '<p class="s">' + (o.paid ? 'Maksettu verkossa (Stripe).' : 'Ei maksettu verkossa.') + ' Kiitos tilauksestasi! · ' + esc(d.store.site.replace(/^https?:\/\//, '')) + '</p><button onclick="print()">Tulosta / tallenna PDF</button></body></html>');
+      w.document.close();
+    }).catch(function (e) { w.close(); fail(e); });
   }
   function packingSlip(id) {
     var w = window.open('', '_blank');
@@ -652,6 +774,10 @@
       h += panel('Funnel', 'Share of all visitors', '', top ? '<div class="hb">' + d.funnel.map(function (f) { return '<div class="nm">' + esc(f[0]) + '</div><div class="num">' + num(f[1]) + ' · ' + pct(f[1], top) + '</div><div class="bar"><i style="width:' + Math.max(1, f[1] / top * 100) + '%"></i></div>'; }).join('') + '</div>' : empty());
       h += '<div class="grid2">' + panel('Top pages', 'Views · visitors', '', table(['Page', '#Views', '#Visitors'], d.pages.map(function (p) { return '<tr>' + td('<a href="' + esc(p.path) + '" target="_blank" rel="noopener">' + esc(p.path) + '</a>') + td(num(p.views), 1) + td(num(p.visitors), 1) + '</tr>'; })), true) +
         panel('Top products', 'Product page views · cart adds', '', table(['Product', '#Views', '#Cart adds'], d.products.map(function (p) { return '<tr>' + td('<a href="/tuote/' + esc(p.handle) + '.html" target="_blank" rel="noopener">' + esc(p.name) + '</a>') + td(num(p.views), 1) + td(num(p.adds), 1) + '</tr>'; })), true) + '</div>';
+      if (d.sources && d.sources.length) h += panel('Sales funnel by source', 'Where each visitor first came from, and how far they got. Google Ads = visits with an ad click id.', '', table(['Source', '#Visitors', '#Viewed product', '#Added to basket', '#Checkout', '#Orders', '#Revenue', '#Visit → order'], d.sources.map(function (r) {
+        return '<tr>' + td('<b>' + esc(r.label) + '</b>') + td(num(r.visitors), 1) + td(num(r.viewers) + ' <span class="hint">' + pct(r.viewers, r.visitors) + '</span>', 1) + td(num(r.adders) + ' <span class="hint">' + pct(r.adders, r.visitors) + '</span>', 1) +
+          td(num(r.checkouts), 1) + td(num(r.orders), 1) + td(money(r.revenue), 1) + td(pct(r.orders, r.visitors), 1) + '</tr>';
+      }), { empty: 'No visits yet.' }), true);
       h += '<div class="grid3">' + panel('Where visitors come from', 'First referring site of each visitor', '', hbars(d.referrers.map(function (r) { return [r.site, r.visitors]; }))) +
         panel('Devices', '', '', hbars(d.devices.map(function (r) { return [r.name, r.n]; }))) + panel('Countries', 'Top 10', '', hbars(d.countries.map(function (r) { return [r.name, r.n]; }))) + '</div>';
       return h;
@@ -772,7 +898,11 @@
     title: 'Settings', sub: 'Store details come from the store config file. Secrets are encrypted and never shown again.',
     render: function (d) {
       var s = d.store, c = d.connections, r = d.restock, yes = function (b, t) { return b ? badge(t || 'Connected', 'ok') : badge('Not set'); };
-      var h = '<div class="cards">' + panel('Store', 'Read-only', '', '<div class="kv"><div>Name</div><div>' + esc(s.name) + '</div><div>Email</div><div>' + esc(s.email) + '</div><div>Phone</div><div>' + esc(s.phone || '—') + '</div><div>Address</div><div>' + esc(s.address) + '</div>' +
+      var b = d.business || {}, h = panel('Business details', 'Shown in the footer of every page, on the contact page, at checkout and on receipts. Finnish buyers check these before paying.', b.legal && b.ytunnus ? badge('On the site', 'ok') : badge('Missing', 'warn'),
+        '<form class="form bizf" id="bf"><div class="g2"><label>Company name<input class="in" name="legal" placeholder="Saunakeskus Oy" value="' + esc(b.legal) + '"></label><label>Y-tunnus<input class="in" name="ytunnus" placeholder="1234567-8" value="' + esc(b.ytunnus) + '"><small id="yt"></small></label>' +
+        '<label>Phone<input class="in" name="phone" placeholder="+358 40 123 4567" value="' + esc(b.phone) + '"></label><label>Address<input class="in" name="address" value="' + esc(b.address) + '"></label></div>' +
+        '<label class="switch"><input type="checkbox" name="show"' + (b.show !== false ? ' checked' : '') + '><i></i>Show on the site</label><div class="tools"><button class="btn pri">Save</button></div></form>');
+      h += '<div class="cards">' + panel('Store', 'Read-only', '', '<div class="kv"><div>Name</div><div>' + esc(s.name) + '</div><div>Email</div><div>' + esc(s.email) + '</div><div>Phone</div><div>' + esc(s.phone || '—') + '</div><div>Address</div><div>' + esc(s.address) + '</div>' +
         '<div>Site</div><div>' + esc(s.site) + '</div><div>Currency</div><div>' + esc(s.currency) + '</div><div>Locale</div><div>' + esc(s.locale) + '</div><div>Time zone</div><div>' + esc(s.tz) + '</div></div>') +
         panel('Connections', '', '', '<div class="kv"><div>Database</div><div>' + yes(c.database) + '</div><div>Stripe key</div><div>' + (c.stripe ? badge(c.stripe_mode === 'live' ? 'Live' : 'Test', c.stripe_mode === 'live' ? 'ok' : 'test') : badge('Not set')) + '</div>' +
           '<div>Automatic tax</div><div>' + (c.tax ? badge('On', 'ok') : badge('Off')) + '</div><div>SITE_URL</div><div>' + (c.site_url ? badge('Set', 'ok') : badge('Default')) + ' <span class="hint">' + esc(c.site) + '</span></div>' +
@@ -790,6 +920,12 @@
       return h;
     },
     bind: function () {
+      var bf = $('#bf'), yt = $('#yt');
+      function ycheck() { var v = bf.ytunnus.value.trim(), m = /^(\d{7})-(\d)$/.exec(v); if (!v) { yt.textContent = ''; return; }
+        var ok = false; if (m) { var W = [7, 9, 10, 5, 8, 4, 2], r = m[1].split('').reduce(function (a, x, i) { return a + (+x) * W[i]; }, 0) % 11; ok = r !== 1 && (r === 0 ? 0 : 11 - r) === +m[2]; }
+        yt.textContent = ok ? '✓ Valid Y-tunnus' : 'Format 1234567-8 with a valid check digit'; yt.className = ok ? 'okc' : 'badc'; }
+      bf.ytunnus.addEventListener('input', ycheck); ycheck();
+      bf.addEventListener('submit', function (e) { e.preventDefault(); act($('button', bf), 'business_save', { legal: bf.legal.value, ytunnus: bf.ytunnus.value, phone: bf.phone.value, address: bf.address.value, show: bf.show.checked }, 'Saved. The site shows it within a minute.'); });
       var lf = $('#lf'); lf.addEventListener('submit', function (e) { e.preventDefault(); act($('button', lf), 'settings_low', { value: +lf.v.value }, 'Saved.'); });
       var af = $('#af'); af.addEventListener('submit', function (e) { e.preventDefault(); act($('button', af), 'settings_restock', { on: af.on.checked, qty: +af.qty.value, tg: af.tg.checked }, 'Saved.'); });
       var hf = $('#hf'); hf.addEventListener('submit', function (e) { e.preventDefault(); act($('button', hf), 'deploy_hook_save', { url: hf.url.value }, 'Build hook saved.'); });

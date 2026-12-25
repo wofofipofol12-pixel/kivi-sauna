@@ -1,6 +1,6 @@
 // /api/admin — every admin page reads from here (GET ?view=) and every change goes through here (POST {action}).
 import crypto from 'node:crypto';
-import { q, ready, json, env, dbUrl, STORE, SITE, TZ, CUR, PRODUCTS, BY_SKU, DEPTS, inventory, getSetting, setSetting, encrypt, decrypt, getSale, saleLive, salePct, applyPct, priceOf, orderNo, isEmail, money } from '../lib/core.mjs';
+import { q, ready, json, env, dbUrl, STORE, SITE, TZ, CUR, PRODUCTS, BY_SKU, DEPTS, inventory, getSetting, setSetting, encrypt, decrypt, getSale, saleLive, salePct, applyPct, priceOf, orderNo, isEmail, money, business, ytunnusOk, taxIncluded } from '../lib/core.mjs';
 import { stripe, stripeKeys, accounts, saveAccount, removeAccount, modeOf, automaticTax, rotation, takenThisPeriod, checkoutAccount, PERIODS, PAY_METHODS, payMethodsSetting } from '../lib/stripe.mjs';
 import { notifyConfig, KINDS, KIND_LABEL, renderEmail, sampleData, sendEmail, sendTemplate, telegram, tgCall, tgEsc, tgOn, TG_ALERTS, adminLink } from '../lib/notify.mjs';
 import { orderAlert } from '../lib/orders.mjs';
@@ -10,7 +10,7 @@ export const config = { path: '/api/admin' };
 const H = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
 const out = (data, status = 200) => json(data, status, H);
 const err = (status, message) => out({ error: message }, status);
-const REAL = `status NOT IN ('cancelled','refunded')`;
+const REAL = `status NOT IN ('cancelled','refunded') AND livemode`; // test-mode orders never count as sales
 const STATUSES = ['paid', 'shipped', 'delivered', 'refunded', 'cancelled'];
 const sha = s => crypto.createHash('sha256').update(String(s)).digest();
 const last4 = s => s ? String(s).slice(-4) : '';
@@ -129,8 +129,96 @@ function bySource(orders) {
 }
 async function deployHook() { const h = await getSetting('deploy_hook'); return h ? decrypt(h.url) : null; }
 
+
+// ---------------------------------------------------------------- store health
+// Every check: { id, area, title, status: ok | warn | bad | info, detail, fix: '#page' }
+const WEBHOOK_EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'];
+async function healthChecks() {
+  const C = [], add = (id, area, title, status, detail, fix) => C.push({ id, area, title, status, detail: detail || '', fix: fix || '' });
+  const accs = await accounts(), act = accs.find(a => a.active);
+  const safe = async p => { try { return await p; } catch (e) { return { error: e.message }; } };
+  const hook = `${SITE}/api/stripe-webhook`;
+  if (!act) add('stripe', 'Payments', 'Stripe is connected', 'bad', 'No Stripe account yet: customers can only send the order form, nobody can pay online.', '#stripe');
+  else {
+    const live = /^(sk|rk)_live_/.test(act.secret);
+    add('stripe_live', 'Payments', 'Stripe takes real payments (live key)', live ? 'ok' : 'bad', live ? `${act.label} uses a live key.` : `${act.label} uses a TEST key: real customers cannot pay.`, '#stripe');
+    add('stripe_pk', 'Payments', 'Payment form on our own page', act.publishable ? 'ok' : 'warn', act.publishable ? 'Publishable key saved: customers pay on saunakeskus.com.' : 'No publishable key: customers are sent to Stripe’s own page.', '#stripe');
+    const [account, hooks, dom] = await Promise.all([safe(stripe('account', { key: act.secret })), safe(stripe('webhook_endpoints', { params: { limit: 100 }, key: act.secret })),
+      safe(stripe('payment_method_domains', { params: { domain_name: new URL(SITE).hostname, limit: 5 }, key: act.secret }))]);
+    if (account.error) add('stripe_account', 'Payments', 'Stripe account can be read', 'bad', account.error, '#stripe');
+    else {
+      const name = account.settings?.dashboard?.display_name || account.business_profile?.name || '';
+      const desc = account.settings?.payments?.statement_descriptor || '';
+      const ours = s => /sauna/i.test(s || '');
+      add('stripe_name', 'Trust', 'Customers see your store name at payment', ours(name) && (!desc || ours(desc)) ? 'ok' : 'bad',
+        `Stripe shows the business as “${name || '—'}”${desc ? ` and card statements say “${desc}”` : ''}. ${ours(name) ? '' : 'A different name at payment looks like a scam. Change it in Stripe › Settings › Business › Public details.'}`, '#stripe');
+      const due = [...(account.requirements?.currently_due || []), ...(account.requirements?.past_due || [])];
+      add('stripe_enabled', 'Payments', 'Stripe can charge and pay out', account.charges_enabled && account.payouts_enabled && !due.length ? 'ok' : 'bad',
+        `Charges ${account.charges_enabled ? 'on' : 'OFF'}, payouts ${account.payouts_enabled ? 'on' : 'OFF'}${due.length ? `. Stripe still needs: ${due.slice(0, 4).join(', ')}` : ''}.`, '#stripe');
+    }
+    if (hooks.error) add('stripe_webhook', 'Payments', 'Stripe tells the store about payments (webhook)', 'warn', hooks.error, '#health');
+    else {
+      const h = (hooks.data || []).find(w => w.url === hook && w.status === 'enabled' && (w.enabled_events.includes('*') || WEBHOOK_EVENTS.every(e => w.enabled_events.includes(e))));
+      add('stripe_webhook', 'Payments', 'Stripe tells the store about payments (webhook)', h ? 'ok' : 'bad',
+        h ? 'Webhook is set: bank payments that finish later still become orders.' : 'No webhook: a bank (Verkkopankki) payment that finishes after the customer closes the page never becomes an order here. Press “Create webhook”.', h ? '' : 'webhook');
+    }
+    add('stripe_wallet', 'Payments', 'Apple Pay / Google Pay domain', !dom.error && (dom.data || [])[0]?.enabled ? 'ok' : 'warn', !dom.error && (dom.data || [])[0] ? 'Domain registered in Stripe.' : 'Domain not registered: Apple Pay can’t show.', '#stripe');
+  }
+  const [o] = await q(`SELECT count(*) FILTER (WHERE livemode AND paid)::int AS live, max(created_at) FILTER (WHERE livemode AND paid) AS last FROM orders`);
+  add('first_order', 'Payments', 'A real paid order has gone through', o.live ? 'ok' : 'warn', o.live ? `${o.live} real paid order${o.live === 1 ? '' : 's'}, last ${new Date(o.last).toISOString().slice(0, 10)}.` : 'No real paid order yet. Buy something cheap yourself (e.g. a sauna scent), check the email and this panel, then refund it here.', '#orders');
+  const b = await business();
+  add('biz_name', 'Trust', 'Company name on the site', b.legal ? 'ok' : 'bad', b.legal ? b.legal : 'Finnish buyers look for the company name (Oy / Tmi). Without it the shop looks fake.', '#settings');
+  add('biz_ytunnus', 'Trust', 'Y-tunnus on the site', b.ytunnus && ytunnusOk(b.ytunnus) ? 'ok' : 'bad', b.ytunnus ? (ytunnusOk(b.ytunnus) ? b.ytunnus : `${b.ytunnus} is not a valid Y-tunnus.`) : 'Missing. Finnish consumer advice tells buyers to check the Y-tunnus before paying.', '#settings');
+  add('biz_phone', 'Trust', 'Phone number on the site', b.phone ? 'ok' : 'warn', b.phone || 'Missing. Big purchases (saunas, hot tubs) are rarely made without a number to call.', '#settings');
+  add('biz_show', 'Trust', 'Company details shown in the footer', b.show && (b.legal || b.ytunnus) ? 'ok' : 'warn', b.show ? (b.legal || b.ytunnus ? 'Shown on every page, on the contact page and at checkout.' : 'Nothing to show yet.') : 'Hidden by you.', '#settings');
+  const cfg = await notifyConfig();
+  add('email', 'Customers', 'Order emails are sent', cfg.resend ? (cfg.resend.domain_status === 'verified' ? 'ok' : 'warn') : 'bad', cfg.resend ? `From ${cfg.resend.from_email}, domain ${cfg.resend.domain_status || 'not checked'}.` : 'Resend is not connected: customers get no order confirmation.', '#notify');
+  add('telegram', 'Customers', 'You get order alerts on Telegram', cfg.telegram ? 'ok' : 'warn', cfg.telegram ? `To ${cfg.telegram.chat_title || cfg.telegram.chat_id}.` : 'Not connected.', '#notify');
+  const [ads] = await q(`SELECT count(DISTINCT vid)::int AS v FROM events WHERE src = 'google_ads' AND ts > now() - interval '7 days'`);
+  add('ads_tag', 'Marketing', 'Google Ads purchase tracking', STORE.google_ads_id && STORE.google_ads_label ? 'ok' : 'warn', STORE.google_ads_id ? `Conversion ${STORE.google_ads_id} fires on every paid order.` : 'No conversion tag.', '#google');
+  add('ads_traffic', 'Marketing', 'Visitors from Google Ads (7 days)', ads.v >= 50 ? 'ok' : ads.v ? 'warn' : 'info', `${ads.v} visitor${ads.v === 1 ? '' : 's'} came from an ad.${ads.v < 50 ? ' Expensive products need a few hundred visits per sale.' : ''}`, '#analytics');
+  let noImg = 0, noDesc = 0; for (const p of PRODUCTS) { if (!p.img.length) noImg++; if (!p.desc) noDesc++; }
+  add('catalog', 'Catalogue', 'Every product has a photo and description', noImg + noDesc ? 'warn' : 'ok', noImg + noDesc ? `${noImg} without photo, ${noDesc} without description.` : `${PRODUCTS.length} products, all with photos and texts.`, '#google');
+  const pw = env('ADMIN_PASSWORD') || '';
+  add('pw', 'Security', 'Strong admin password', pw.length >= 12 ? 'ok' : 'warn', pw.length >= 12 ? 'At least 12 characters.' : 'Shorter than 12 characters. Change ADMIN_PASSWORD in Netlify.', '');
+  const W = { ok: 1, info: 1, warn: 0.5, bad: 0 }, scored = C.filter(c => c.status !== 'info');
+  const score = Math.round(scored.reduce((a, c) => a + W[c.status], 0) / scored.length * 100);
+  const res = { score, checks: C, at: new Date().toISOString() };
+  await setSetting('health_cache', { score, bad: C.filter(c => c.status === 'bad').map(c => c.title).slice(0, 4), warn: C.filter(c => c.status === 'warn').length, at: res.at });
+  return res;
+}
+
 // ---------------------------------------------------------------- views
 const VIEWS = {
+
+  async health() { return healthChecks(); },
+
+  async search(range, url) {
+    const t = String(url.searchParams.get('q') || '').trim().slice(0, 80), lc = t.toLowerCase();
+    if (t.length < 2) return { results: [] };
+    const num = /^(sk)?\s*(\d{4,})$/i.exec(t.replace(/\s/g, ''));
+    const like = '%' + lc.replace(/[%_\\]/g, '') + '%';
+    const orders = await q(`SELECT id, created_at, name, email, total_cents, status FROM orders WHERE lower(coalesce(name,'')||' '||coalesce(email,'')||' '||coalesce(phone,'')||' '||coalesce(tracking_number,'')) LIKE $1 ${num ? 'OR id = $2' : ''} ORDER BY created_at DESC LIMIT 8`,
+      num ? [like, Number(num[2]) - 1000] : [like]);
+    const msgs = await q(`SELECT id, created_at, name, email, left(message, 90) AS message FROM messages WHERE lower(coalesce(name,'')||' '||coalesce(email,'')||' '||coalesce(message,'')) LIKE $1 ORDER BY created_at DESC LIMIT 5`, [like]);
+    const words = lc.split(/\s+/).filter(Boolean);
+    const prods = PRODUCTS.filter(p => { const h = (p.name + ' ' + p.sku + ' ' + (p.brand || '')).toLowerCase(); return words.every(w => h.includes(w)); }).slice(0, 8);
+    return { results: [
+      ...orders.map(o => ({ kind: 'Order', title: `${orderNo(o.id)} · ${o.name || o.email || ''}`, sub: `${money(o.total_cents)} · ${o.status}`, go: `#orders?open=${o.id}` })),
+      ...prods.map(p => ({ kind: 'Product', title: p.name, sub: `${p.sku} · ${money(p.price_cents)}`, go: `#products?q=${encodeURIComponent(p.sku)}`, url: `/tuote/${p.handle}.html` })),
+      ...msgs.map(m => ({ kind: 'Message', title: `${m.name || m.email || ''}`, sub: m.message, go: '#messages' })) ] };
+  },
+
+  async receipt(range, url) {
+    const o = (await q(`SELECT * FROM orders WHERE id = $1`, [n(url.searchParams.get('id'))]))[0];
+    if (!o) throw Object.assign(new Error('Not found.'), { status: 404 });
+    const tax = o.tax_cents || taxIncluded(o.total_cents);
+    return { order: { number: orderNo(o.id), created_at: o.created_at, name: o.name, email: o.email, shipping: o.shipping, items: o.items || [], subtotal_cents: o.subtotal_cents, shipping_cents: o.shipping_cents,
+      total_cents: o.total_cents, tax_cents: tax, refunded_cents: o.refunded_cents, currency: o.currency, paid: o.paid, livemode: o.livemode, status: o.status },
+      biz: await business(), store: { name: STORE.name, site: SITE, vat: STORE.vat_rate } };
+  },
+
+  async business() { const b = await business(); return { business: b, valid: !b.ytunnus || ytunnusOk(b.ytunnus) }; },
   async dashboard() {
     const [k] = await q(`SELECT
       COALESCE(sum(total_cents) FILTER (WHERE created_at >= ${todayStart}), 0)::float8 AS rev_today, count(*) FILTER (WHERE created_at >= ${todayStart})::int AS ord_today,
@@ -146,7 +234,13 @@ const VIEWS = {
     const [st] = await q(`SELECT count(*) FILTER (WHERE stock = 0)::int AS out, count(*) FILTER (WHERE stock > 0 AND stock <= $1)::int AS low FROM inventory`, [low]);
     const [subs] = await q(`SELECT count(*)::int AS n FROM subscribers WHERE unsubscribed_at IS NULL`);
     const recent = await q(`SELECT id, created_at, name, email, total_cents, status, livemode, paid FROM orders ORDER BY created_at DESC LIMIT 6`);
-    return { kpi: { ...k, visitors_now: v.now, visitors_today: v.today, visitors7: v.v7, abandoned: ab.n, abandoned_value: ab.value },
+    const [f] = await q(`SELECT (SELECT count(*) FROM orders WHERE status = 'paid' AND created_at < now() - interval '24 hours')::int AS late_ship,
+      (SELECT count(*) FROM messages WHERE NOT handled AND created_at < now() - interval '24 hours')::int AS late_msg,
+      (SELECT count(*) FROM reminders WHERE email IS NOT NULL AND created_at > now() - interval '48 hours')::int AS cart_emails,
+      (SELECT count(DISTINCT vid) FROM events WHERE src = 'google_ads' AND ts >= ${todayStart})::int AS ads_today,
+      (SELECT count(DISTINCT vid) FROM events WHERE type = 'co' AND ts >= ${todayStart})::int AS co_today`);
+    const health = await getSetting('health_cache');
+    return { focus: f, health, kpi: { ...k, visitors_now: v.now, visitors_today: v.today, visitors7: v.v7, abandoned: ab.n, abandoned_value: ab.value },
       revenue: await revenueSeries(30), visitors: await visitorSeries(30), todo: { out: st.out, low: st.low, low_n: low, subscribers: subs.n },
       recent: recent.map(o => ({ ...o, number: orderNo(o.id) })), top: await topProducts(30, 8), sale: saleInfo(await getSale()) };
   },
@@ -278,7 +372,15 @@ const VIEWS = {
     const direct = k.visitors - referrers.reduce((a, r) => a + r.visitors, 0);
     const devices = await q(`SELECT COALESCE(device, 'unknown') AS name, count(DISTINCT vid)::int AS n FROM events WHERE ${R} GROUP BY 1 ORDER BY n DESC`);
     const countries = await q(`SELECT COALESCE(country, '??') AS name, count(DISTINCT vid)::int AS n FROM events WHERE ${R} GROUP BY 1 ORDER BY n DESC LIMIT 10`);
-    return { range, kpi: { visitors: k.visitors, views: k.views, orders: o.n, revenue: o.revenue },
+    const srcs = await q(`WITH f AS (SELECT DISTINCT ON (vid) vid, COALESCE(src, 'direct') AS src FROM events WHERE ${R} ORDER BY vid, ts)
+      SELECT f.src, count(DISTINCT f.vid)::int AS visitors, count(DISTINCT e.vid) FILTER (WHERE e.type = 'pv' AND e.handle IS NOT NULL)::int AS viewers,
+        count(DISTINCT e.vid) FILTER (WHERE e.type = 'atc')::int AS adders, count(DISTINCT e.vid) FILTER (WHERE e.type = 'co')::int AS checkouts
+      FROM f JOIN events e ON e.vid = f.vid AND e.${R} GROUP BY 1 ORDER BY visitors DESC LIMIT 12`);
+    const so = await q(`SELECT COALESCE(source, 'direct') AS src, count(*)::int AS n, COALESCE(sum(total_cents), 0)::float8 AS revenue FROM orders WHERE ${REAL} AND livemode AND created_at > now() - interval '${range} days' GROUP BY 1`);
+    const SO = new Map(so.map(r => [r.src, r]));
+    const sources = srcs.map(r => ({ ...r, label: sourceLabel(r.src) || 'Direct', orders: SO.get(r.src)?.n || 0, revenue: SO.get(r.src)?.revenue || 0 }));
+    for (const r of so) if (!sources.find(x => x.src === r.src)) sources.push({ src: r.src, label: sourceLabel(r.src) || 'Direct', visitors: 0, viewers: 0, adders: 0, checkouts: 0, orders: r.n, revenue: r.revenue });
+    return { range, sources, kpi: { visitors: k.visitors, views: k.views, orders: o.n, revenue: o.revenue },
       revenue: await revenueSeries(range), visitors: await visitorSeries(range),
       funnel: [['Visitors', k.visitors], ['Viewed a product', k.product_viewers], ['Added to basket', k.adders], ['Started checkout', k.checkouts], ['Orders', o.n]],
       pages, products, referrers: direct > 0 ? [...referrers, { site: 'Direct / unknown', visitors: direct }] : referrers, devices, countries };
@@ -336,7 +438,7 @@ const VIEWS = {
     const [c] = await q(`SELECT (SELECT count(*) FROM events)::int AS events, (SELECT count(*) FROM orders)::int AS orders, (SELECT count(*) FROM inventory)::int AS skus, (SELECT min(ts) FROM events) AS since`);
     const { admin_key_salt, colors, ...store } = STORE;
     return { store: { ...store, site: SITE }, connections: { database: true, stripe: !!keys.secret, stripe_mode: modeOf(keys.secret), tax: tax.on, site_url: !!env('SITE_URL'), site: SITE, telegram: !!cfg.telegram, resend: !!cfg.resend },
-      low: (await getSetting('low_stock')) ?? 5, restock: (await getSetting('auto_restock')) || { on: false, qty: 2, tg: false }, deploy_hook: !!(await getSetting('deploy_hook')), counts: c };
+      business: await business(), low: (await getSetting('low_stock')) ?? 5, restock: (await getSetting('auto_restock')) || { on: false, qty: 2, tg: false }, deploy_hook: !!(await getSetting('deploy_hook')), counts: c };
   },
 
   async packing(range, url) {
@@ -364,6 +466,43 @@ async function getOrder(id) {
   return r[0];
 }
 const ACTIONS = {
+
+  async business_save({ legal, ytunnus, phone, address, show }) {
+    const b = { legal: String(legal || '').trim().slice(0, 120), ytunnus: String(ytunnus || '').trim().slice(0, 12), phone: String(phone || '').trim().slice(0, 30), address: String(address || '').trim().slice(0, 160), show: show !== false };
+    if (b.ytunnus && !ytunnusOk(b.ytunnus)) throw Object.assign(new Error(`${b.ytunnus} is not a valid Y-tunnus (format 1234567-8, the last digit is a check digit).`), { status: 400 });
+    if (b.phone && !/^\+?[0-9 ()-]{6,20}$/.test(b.phone)) throw Object.assign(new Error('Phone: use digits, spaces and an optional + (e.g. +358 40 123 4567).'), { status: 400 });
+    await setSetting('business', b);
+    return { ok: true };
+  },
+  async stripe_webhook_create() {
+    const act = (await accounts()).find(a => a.active);
+    if (!act) throw Object.assign(new Error('Connect Stripe first.'), { status: 400 });
+    const url = `${SITE}/api/stripe-webhook`;
+    const list = await stripe('webhook_endpoints', { params: { limit: 100 }, key: act.secret });
+    const old = (list.data || []).find(w => w.url === url);
+    const params = { url, description: `${STORE.name} orders` }; WEBHOOK_EVENTS.forEach((e, i) => { params[`enabled_events[${i}]`] = e; });
+    const w = old ? await stripe(`webhook_endpoints/${old.id}`, { method: 'POST', key: act.secret, params: { ...params, disabled: 'false' } }) : await stripe('webhook_endpoints', { method: 'POST', key: act.secret, params });
+    return { ok: true, id: w.id, updated: !!old };
+  },
+  async order_refund({ id, amount_cents, restock, reason }) {
+    const o = await getOrder(id);
+    if (!o.paid || !o.payment_intent) throw Object.assign(new Error('This order was not paid online, so there is nothing to refund in Stripe.'), { status: 400 });
+    const left = o.total_cents - n(o.refunded_cents), amt = Math.round(n(amount_cents) || left);
+    if (amt <= 0 || amt > left) throw Object.assign(new Error(`You can refund at most ${money(left)}.`), { status: 400 });
+    const accs = await accounts();
+    const order = accs.find(a => a.id === o.stripe_account_id) ? [accs.find(a => a.id === o.stripe_account_id), ...accs.filter(a => a.id !== o.stripe_account_id)] : accs;
+    let r = null, last = null;
+    for (const a of order) {
+      try { r = await stripe('refunds', { method: 'POST', key: a.secret, params: { payment_intent: o.payment_intent, amount: amt, reason: reason === 'fraud' ? 'fraudulent' : 'requested_by_customer', 'metadata[order]': orderNo(o.id) } }); break; }
+      catch (e) { last = e; if (e.stripeStatus !== 404 && !/No such payment_intent/i.test(e.message)) throw e; }
+    }
+    if (!r) throw last || new Error('Refund failed.');
+    const total = n(o.refunded_cents) + amt, full = total >= o.total_cents;
+    const note = `${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC: refunded ${money(amt)} (${r.id}, ${r.status})`;
+    await q(`UPDATE orders SET refunded_cents = $2, status = CASE WHEN $3 THEN 'refunded' ELSE status END, notes = trim(both E'\n' from coalesce(notes, '') || E'\n' || $4) WHERE id = $1`, [o.id, total, full, note]);
+    if (full && restock) for (const it of o.items || []) { const sku = String(it.sku || '').split('~')[0]; if (sku && BY_SKU.has(sku)) await q(`UPDATE inventory SET stock = stock + $2, updated_at = now() WHERE sku = $1`, [sku, Math.max(1, n(it.qty))]); }
+    return { ok: true, refund: r.id, status: r.status, amount: amt, full };
+  },
   async products_save({ items }) {
     if (!Array.isArray(items) || !items.length) throw Object.assign(new Error('Nothing to save.'), { status: 400 });
     if (items.length > 2000) throw Object.assign(new Error('Too many products in one save (max 2000).'), { status: 400 });
