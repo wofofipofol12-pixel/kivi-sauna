@@ -35,6 +35,7 @@
     ORDER.forEach(function(c){if(slug(c)===k)cat=c});
     if(cat)P.forEach(function(p){if(p.c===cat&&p.s&&slug(p.s)===s)sub=p.s});
     $('q').value=q;if(min)$('pmin').value=min;if(max)$('pmax').value=max;
+    $('chead').dataset.mood=cat?slug(cat):'';$('toyard').hidden=!(cat==='Saunat'&&(!sub||sub==='Ulkosaunat')||/^(DROP|VESI)-/.test(sub||''));
     var t=$('ttl'),d=$('tdesc'),cr=$('crumb');
     if(cat){t.textContent=sub||cat;d.textContent=CATS[cat].d;document.title=(sub||cat)+' · Saunakeskus';$('cimg').src='img/ui/k-'+slug(cat)+'.webp';
       cr.textContent=' / ';var a=el('a',null,cat);a.href='tuotteet.html?k='+slug(cat);cr.appendChild(a);if(sub)cr.appendChild(document.createTextNode(' / '+sub));
