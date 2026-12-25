@@ -18,6 +18,18 @@ const catlink = (c, s) => `tuotteet.html?k=${slug(c)}` + (s ? `&amp;s=${slug(s)}
 
 const catalog = JSON.parse(rd('data/catalog.json'));
 const all = catalog.products;
+// which pictures are real photos (1 = near square, 2 = tall/wide) and which are cut-outs on white; photos fill their frame.
+// Pictures added later in /admin are simply treated as cut-outs until they are listed here.
+const FIT = JSON.parse(rd('data/image-fit.json'));
+const fitClass = im => ({ 1: 'photo', 2: 'fit' })[FIT[im]] || '';
+// heater powers in kW: from the product name when it lists them, otherwise from the spec row
+const heaterKw = p => {
+  const spec = (p.spec.find(([k]) => k === 'Kiukaan teho (kW)') || [])[1];
+  if (!spec) return null;
+  const m = p.n.match(/((?:\d+(?:,\d+)?(?: kW)?(?:\s*\/\s*|\s+ja\s+))*\d+(?:,\d+)?) kW/);
+  const nums = (m ? m[1].split(/\/|\bja\b/) : spec.split(/,\s+/)).map(x => parseFloat(x.trim().replace(',', '.'))).filter(x => x > 0 && x < 60);
+  return [...new Set(nums)].sort((a, b) => a - b);
+};
 
 // Bake prices and stock saved in /admin into the static pages (the site also updates them live via /api/stock).
 const DB = process.env.DATABASE_URL || process.env.NETLIFY_DB_URL || process.env.NETLIFY_DATABASE_URL;
@@ -56,7 +68,8 @@ function card(p, cls = 'pcard', pre = '') {
   if (p.i) tag += '<span class="tag ins">Sis. asennus · 10 v takuu</span>';
   const from = p.f ? '<small>alkaen </small>' : '';
   const im = p.img[0] || 'favicon.svg';
-  return `<a class="${cls}" href="${pre}tuote/${p.h}.html"><div class="ph"><img loading="lazy" src="${pre}${im}" alt="${E(p.n)}" width="400" height="400">${tag}</div><p class="pb">${E(p.b)}</p><h3>${E(p.n)}</h3><p class="pp">${from}${fmt(p.p)}</p></a>`;
+  const alt = p.img[1] ? ` data-alt="${FIT[p.img[1]] ? 2 : 1}"` : '';
+  return `<a class="${cls}" href="${pre}tuote/${p.h}.html"${alt}><div class="ph${FIT[im] ? ' photo' : ''}"><img loading="lazy" src="${pre}${im}" alt="${E(p.n)}" width="400" height="400">${tag}</div><p class="pb">${E(p.b)}</p><h3>${E(p.n)}</h3><p class="pp">${from}${fmt(p.p)}</p></a>`;
 }
 
 const ICON_TOOL = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
@@ -77,27 +90,6 @@ const SERVICE = `<section class="svp" aria-label="Asennus ja takuu">
 
 // size / power picker: each option has its own SKU and price (sk-live.js switches price, stock and the cart line)
 // configurator (supplier customizations): component = pick one, addon = optional extras; groups can depend on earlier choices
-const CZCSS = '<style>.cfg{margin:22px 0 8px;display:grid;gap:14px;counter-reset:cstep}.cfg .ch{font-size:16px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px}.cfg .ch:before{content:"";width:8px;height:8px;border-radius:50%;background:#2e4a3c;box-shadow:0 0 0 0 rgba(46,74,60,.5);animation:czping 2s infinite}' +
-  '.cg{border:0;border-radius:16px;padding:16px;margin:0;min-width:0;background:linear-gradient(180deg,#fbfaf7,#f6f4ef);box-shadow:inset 0 0 0 1.5px #ebe8e1;counter-increment:cstep;animation:czin .5s cubic-bezier(.2,.7,.2,1) both}.cg[hidden]{display:none}' +
-  '.cg legend{float:left;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:800;font-size:15px;padding:0;margin:0 0 12px}.cg legend:before{content:counter(cstep);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2e4a3c;color:#fff;font-size:13px;font-weight:800}' +
-  '.cg legend em{font-style:normal;font-weight:500;color:#6a6f6c;font-size:12.5px;background:#fff;border:1px solid #e6e4df;border-radius:20px;padding:2px 9px}.cg .cn{clear:both;margin:0 0 10px;color:#6a6f6c;font-size:13px;line-height:1.45}' +
-  '.copts{clear:both;display:grid;gap:8px}.co{position:relative;display:flex;align-items:center;gap:12px;border:1.5px solid #e6e4df;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:14px;line-height:1.35;background:#fff;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s;animation:czin .45s cubic-bezier(.2,.7,.2,1) both}' +
-  '.co:nth-child(2){animation-delay:.04s}.co:nth-child(3){animation-delay:.08s}.co:nth-child(4){animation-delay:.12s}.co:nth-child(5){animation-delay:.16s}.co:nth-child(n+6){animation-delay:.2s}' +
-  '.co:hover{transform:translateY(-2px);box-shadow:0 8px 22px -12px rgba(23,25,26,.35);border-color:#b9c4bd}.co input[type=radio],.co input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0}' +
-  '.co .mk{flex:none;width:22px;height:22px;border:2px solid #c9cfcb;background:#fff;display:grid;place-items:center;transition:all .2s}.co input[type=radio]+.mk{border-radius:50%}.co input[type=checkbox]+.mk{border-radius:7px}' +
-  '.co .mk:after{content:"";transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.co input[type=radio]+.mk:after{width:10px;height:10px;border-radius:50%;background:#fff}' +
-  '.co input[type=checkbox]+.mk:after{width:11px;height:6px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);margin-top:-3px}' +
-  '.co input:checked+.mk{background:#2e4a3c;border-color:#2e4a3c}.co input[type=radio]:checked+.mk:after{transform:scale(1)}.co input[type=checkbox]:checked+.mk:after{transform:rotate(-45deg) scale(1)}' +
-  '.co:has(input:checked){border-color:#2e4a3c;background:#f3f7f4;box-shadow:0 0 0 3px rgba(46,74,60,.12)}.co:has(input:focus-visible){outline:2px solid #2e4a3c;outline-offset:2px}.co .cl{flex:1}' +
-  '.co .cd{font-weight:700;white-space:nowrap;color:#2e4a3c;background:#eef3ef;border-radius:20px;padding:3px 10px;font-size:13px;transition:background .2s,color .2s}.co .cd:empty{display:none}.co:has(input:checked) .cd{background:#2e4a3c;color:#fff}' +
-  '.co .cq{width:58px;padding:6px 8px;border:1.5px solid #e6e4df;border-radius:8px;font:inherit}' +
-  '.csumbox{border-radius:16px;padding:16px 18px;background:#17191a;color:#fff;display:grid;gap:8px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}.csumbox .sh{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c4bd;font-weight:700;margin:0}' +
-  '.csumbox ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}.csumbox li{display:flex;justify-content:space-between;gap:12px;animation:czin .35s both}.csumbox li span:last-child{white-space:nowrap;color:#dfe8e2}' +
-  '.csumbox .st{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;margin-top:2px}.csumbox .st b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.csumbox .csave{font-size:13px;color:#ffb3ba;font-weight:700;margin:0;background:none;padding:0}.csumbox .csave:empty{display:none}.csumbox .cbuy{margin-top:6px;width:100%;justify-content:center;background:#fff;color:#17191a;border:0;transition:transform .15s,box-shadow .15s}.csumbox .cbuy:hover{transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(255,255,255,.5)}' +
-  '.cfg .csum{font-size:12.5px;color:#6a6f6c;margin:0}.info .price.bump{animation:czbump .5s}' +
-  '@keyframes czin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes czbump{0%{transform:scale(1)}35%{transform:scale(1.045);color:#2e4a3c}100%{transform:scale(1)}}@keyframes czping{0%{box-shadow:0 0 0 0 rgba(46,74,60,.45)}80%,100%{box-shadow:0 0 0 9px rgba(46,74,60,0)}}' +
-  '@media (min-width:901px){.pd2:has(.cfg) .info{position:static}.pd2:has(.cfg) .gal{position:sticky;top:150px}}.info .price{transform-origin:left center}' +
-  '@media (prefers-reduced-motion:reduce){.cfg *,.cfg *:after,.cfg *:before{animation:none!important;transition:none!important}}</style>';
 const czfmt = d => d ? `${d > 0 ? '+' : '−'}${String(Math.abs(d)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0€` : '';
 function czDefault(e) { return e.o.find(o => o.d === 0) || e.o[0]; }
 function cfgBox(p) {
@@ -110,14 +102,17 @@ function cfgBox(p) {
   });
   return `<section class="cfg" aria-label="Valitse mallit ja varusteet"><p class="ch">Valitse malli ja varusteet</p>${out.join('')}<div class="csumbox" aria-live="polite"><p class="sh">Sinun kokoonpanosi</p><ul></ul><div class="st"><span>Yhteensä</span><b></b></div><p class="csave"></p><button type="button" class="btn cbuy">Lisää ostoskoriin</button></div><p class="csum">Hinta päivittyy valintojesi mukaan. Lisävarusteiden hinnat sisältävät ALV:n.</p></section>`;
 }
-const VCSS = '<style>.vsel{margin:18px 0 4px}.vsel .vl{font-size:14px;font-weight:600;margin:0 0 8px}.vsel .vl b{font-weight:800}.vopts{display:flex;flex-wrap:wrap;gap:8px}' +
-  '.vopts button{font:600 14px Manrope,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line,#e6e4df);background:#fff;color:var(--ink,#17191a);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25;min-width:84px}' +
-  '.vopts button small{font-weight:500;color:var(--muted,#6a6f6c);font-size:12px}.vopts button:hover{border-color:var(--ink,#17191a)}' +
-  '.vopts button.on{border-color:var(--green,#2e4a3c);box-shadow:0 0 0 1px var(--green,#2e4a3c);background:#f3f7f4}</style>';
 function vsel(p, V) {
   return `<div class="vsel" data-o="${E(p.vo || 'Malli')}"><p class="vl">${E(p.vo || 'Malli')}: <b>${E(V[0].o)}</b></p><div class="vopts" role="radiogroup" aria-label="${E(p.vo || 'Malli')}">` +
     V.map((v, k) => `<button type="button" role="radio" aria-checked="${k === 0}" class="${k === 0 ? 'on' : ''}" data-s="${E(v.sku)}" data-p="${Number(v.p).toFixed(2)}" data-o="${E(v.o)}">${E(v.o)}<small>${fmt(v.p)}</small></button>`).join('') + '</div></div>';
 }
+
+const ACC = p => [
+  ['Toimitus', p.i ? 'Sovimme toimitus- ja asennusajan kanssasi tilauksen vahvistuksen jälkeen. Tuote toimitetaan rahtina kotiovelle ja asennetaan paikan päällä. Toimitus Manner-Suomeen 0,00 €.' : 'Käsittelemme tilauksen 1–2 arkipäivässä, ja kuljetus kestää 2–5 arkipäivää. Toimitus Manner-Suomeen 0,00 €.'],
+  ['Palautus', 'Sinulla on 14 vuorokauden palautusoikeus kuluttajansuojalain mukaan. <a class="lnk" href="toimitus-ja-palautusehdot.html">Lue ehdot</a>'],
+  ...(p.i ? [['Asennus ja takuu', 'Asennus sisältyy hintaan, ja saat Saunakeskuksen oman 10 vuoden takuun. <a class="lnk" href="takuu.html">Lue takuuehdot</a>']] : []),
+  ['Kysyttävää?', `Vastaamme arkisin 24 tunnin kuluessa. <a class="lnk" href="ota-yhteytta.html?tuote=${E(p.sku)}">Kysy tästä tuotteesta</a>`],
+].map(([q, a], k) => `<details${k ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 function page(title, descr, body, active, extraHead) {
   let head = HEAD.replace(/<title>.*?<\/title>/, `<title>${E(title)}</title>`)
@@ -137,7 +132,7 @@ for (const f of fs.readdirSync(tdir)) fs.unlinkSync(path.join(tdir, f));
 for (const p of prods) {
   const url = `${SITE}/tuote/${p.h}.html`;
   const imgs = p.img.length ? p.img : ['favicon.svg'];
-  const thumbs = imgs.length > 1 ? imgs.map((im, k) => `<button class="th${k === 0 ? ' on' : ''}" data-src="${im}" aria-label="Kuva ${k + 1}"><img src="${im}" alt="" loading="lazy" width="84" height="84"></button>`).join('') : '';
+  const thumbs = imgs.length > 1 ? imgs.map((im, k) => `<button type="button" class="th${k === 0 ? ' on' : ''}" data-fit="${fitClass(im)}" data-src="${im}" aria-label="Kuva ${k + 1}"><img src="${im}" alt="" loading="lazy" width="84" height="84"></button>`).join('') : '';
   const spec = (p.b ? `<tr><th>Merkki</th><td>${E(p.b)}</td></tr>` : '') + p.spec.map(([k, v]) => `<tr><th>${E(k)}</th><td>${E(v)}</td></tr>`).join('') +
     `<tr><th>Tuotekoodi</th><td class="sku">${E(p.v && p.v.length ? p.v[0].sku : p.sku)}</td></tr>` + (p.ean ? `<tr><th>EAN</th><td>${E(p.ean)}</td></tr>` : '');
   const avail = p.i
@@ -160,7 +155,7 @@ for (const p of prods) {
   const body = `<main class="in pd">
  <nav class="crumbs"><a href="index.html">Etusivu</a> / <a href="${catlink(p.c)}">${E(p.c)}</a>${sub}</nav>
  <div class="pd2">
-  <div class="gal"><div class="main"><img id="pimg" src="${imgs[0]}" alt="${E(p.n)}" width="1000" height="1000"></div><div class="thumbs">${thumbs}</div></div>
+  <div class="gal"><button type="button" class="main ${fitClass(imgs[0])}" style="view-transition-name:pimg" aria-label="Suurenna kuva"><img id="pimg" src="${imgs[0]}" alt="${E(p.n)}" width="1000" height="1000" fetchpriority="high"><span class="zm" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button><div class="thumbs">${thumbs}</div></div>
   <div class="info">
    <p class="bn">${E(p.b)}</p><h1>${E(p.n)}</h1>
    <p class="price">${pre}${fmt(p.p)}</p><p class="vat">sis. ALV 25,5 % · Toimitus Manner-Suomeen 0,00 €</p>${note}${V ? vsel(p, V) : ''}${CZ ? cfgBox(p) : ''}
@@ -171,16 +166,16 @@ for (const p of prods) {
    <ul class="perks">${p.i ? '<li>Toimitus- ja asennusaika sovitaan kanssasi tilauksen vahvistuksen jälkeen</li><li>Toimitus rahtina kotiovelle ja asennus paikan päällä</li>' : '<li>Käsittely 1–2 arkipäivää, kuljetus 2–5 arkipäivää</li>'}<li>Toimitus Manner-Suomeen 0,00 €</li><li>14 vuorokauden palautusoikeus</li></ul>
   </div>
  </div>
- <div class="pdsec"><div><h2>Tekniset tiedot</h2><table class="spec">${spec}</table></div><div></div></div>
- <div style="margin-top:70px"><div class="shead"><h2>Samankaltaisia tuotteita</h2><a href="${catlink(p.c, p.s)}">Näytä kaikki</a></div><div class="prow">${rel.map(x => card(x)).join('')}</div></div>
+ <div class="pdsec"><div><h2>Tekniset tiedot</h2><table class="spec">${spec}</table></div><div class="acc"><h2>Toimitus ja palautus</h2>${ACC(p)}</div></div>
+ <div class="rel"><div class="shead"><h2>Samankaltaisia tuotteita</h2><a class="lnk" href="${catlink(p.c, p.s)}">Näytä kaikki</a></div><div class="prow">${rel.map(x => card(x)).join('')}</div></div>
 </main>
 `;
-  const extra = (V ? VCSS + '\n' : '') + (CZ ? CZCSS + '\n' : '') + `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
+  const extra = `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
   wr(`tuote/${p.h}.html`, page(`${p.n} · Saunakeskus`, p.d, body, p.c, extra));
 }
 
 // ---------- products.json (storefront catalogue) ----------
-wr('products.json', JSON.stringify(prods.map(p => ({ h: p.h, k: p.sku, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, ...(p.v ? { v: p.v.map(v => [v.sku, Number(v.p)]) } : {}), a: !!p.a, i: p.i ? 1 : 0 }))));
+wr('products.json', JSON.stringify(prods.map(p => ({ h: p.h, k: p.sku, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, ...(FIT[p.img[0]] ? { x: 1 } : {}), ...(p.img[1] ? { g: FIT[p.img[1]] ? 2 : 1 } : {}), ...(heaterKw(p) ? { kw: heaterKw(p) } : {}), ...(p.v ? { v: p.v.map(v => [v.sku, Number(v.p)]) } : {}), a: !!p.a, i: p.i ? 1 : 0 }))));
 
 // ---------- Google Merchant feed ----------
 // Google product taxonomy ids (https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt)
@@ -222,12 +217,20 @@ const cats = {};
 for (const c of ORDER) { cats[slug(c)] = c; }
 const subOf = {};
 for (const p of prods) if (p.s) subOf[slug(p.c) + '|' + slug(p.s)] = p.s;
+// header, footer and head assets of every static page come from tuotteet.html, like the product pages
+const SKIN = base.slice(base.indexOf('<!--skin-->'), base.indexOf('<!--/skin-->') + 12);
+function syncShell(html) {
+  const cut = (s, a, z, by) => { const i = s.indexOf(a), j = s.indexOf(z, i); return i < 0 || j < 0 ? s : s.slice(0, i) + by + s.slice(j + z.length); };
+  html = cut(html, '<!--skin-->', '<!--/skin-->', SKIN);
+  html = cut(html, '<div class="topbar">', '</aside></div>', HEADER.trimEnd());
+  return cut(html, '<footer class="foot">', '</footer>', FOOT.slice(0, FOOT.indexOf('</footer>') + 9));
+}
 function refresh(html, pre) {
-  html = html.replace(/<a class="(pcard[^"]*)" href="((?:\.\.\/)?)tuote\/([^"]+)\.html">.*?<\/a>(?=<a class="pcard|<\/div>)/gs, (m, cls, pr, h) => {
+  html = html.replace(/<a class="(pcard[^"]*)" href="((?:\.\.\/)?)tuote\/([^"]+)\.html"(?: data-alt="\d")?>.*?<\/a>(?=<a class="pcard|<\/div>)/gs, (m, cls, pr, h) => {
     const p = byH.get(h);
     return p ? card(p, cls, pr) : '';
   });
-  html = html.replace(/href="((?:\.\.\/)?)tuotteet\.html\?k=([a-z0-9-]+)(?:&amp;s=([a-z0-9-]+))?">(.*?)<\/a> <small>\d+<\/small>/g, (m, pr, k, s, inner) => {
+  html = html.replace(/href="((?:\.\.\/)?)tuotteet\.html\?k=([a-z0-9-]+)(?:&amp;s=([a-z0-9-]+))?">([^<]*)<\/a> <small>\d+<\/small>/g, (m, pr, k, s, inner) => {
     const c = cats[k]; if (!c) return m;
     const sub = s ? subOf[k + '|' + s] : '';
     if (s && !sub) return m;
@@ -246,7 +249,7 @@ function inject(html) {
   return html;
 }
 for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'admin.html')) {
-  const s = rd(f), t = inject(refresh(s, ''));
+  const s = rd(f), t = inject(refresh(f === 'tuotteet.html' ? s : syncShell(s), ''));
   if (t !== s) wr(f, t);
 }
 for (const f of fs.readdirSync(tdir)) {

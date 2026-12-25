@@ -1,66 +1,58 @@
+/* Catalogue: category from ?k= &s=, search ?q=, filters ?min= &max= &b= &kw= (kept in the address so a filtered list can be shared) */
 (function(){
-  var P=[],cat='',sub='',q='',sort='',only=false,shown=0,STEP=36,list=[];
-  var $=function(id){return document.getElementById(id)};
-  var grid=$('grid'),more=$('more'),cnt=$('count');
+  var P=[],cat='',sub='',q='',sort='',only=false,min=0,max=0,brands=[],kw=0,shown=0,STEP=36,list=[];
+  var $=function(id){return document.getElementById(id)},grid=$('grid'),more=$('more');
+  var SHORT={'Porealtaat ja kylpytynnyrit':'Porealtaat'};
   function slug(s){return s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/å/g,'a').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function card(p){
-    var a=el('a','pcard');a.href='tuote/'+encodeURIComponent(p.h)+'.html';
-    var f=el('div','ph'),im=el('img');im.loading='lazy';im.src='img/p/'+encodeURIComponent(p.h)+'/1.webp';im.alt=p.n;im.width=400;im.height=400;f.appendChild(im);
-    if(!p.a)f.appendChild(el('span','tag no','Tilapäisesti loppu'));if(p.i)f.appendChild(el('span','tag ins','Sis. asennus · 10 v takuu'));
-    a.appendChild(f);a.appendChild(el('p','pb',p.b));a.appendChild(el('h3',null,p.n));
-    var pr=el('p','pp');if(p.f)pr.appendChild(el('small',null,'alkaen '));pr.appendChild(document.createTextNode(SK.fmt(p.p)));a.appendChild(pr);return a}
-
-  // search: Finnish word forms, compounds and intent ranking
-  var HEADS=['kiuas','sauna','allas','amme','tynnyri','tuoksu','pyyhe','kivet','takki','hattu','kiulu','kauha','tuoli','peitto','tyyny','lakana','mittari','kello','valaisin','ohjauskeskus'];
-  var ALIAS={kiuas:['kiuas','kiuka'],kiukaat:['kiuas','kiuka'],kiukaan:['kiuas','kiuka'],kiuasta:['kiuas','kiuka'],kiukaita:['kiuas','kiuka'],allas:['allas','alta'],altaat:['allas','alta'],poreallas:['poreal'],porealtaat:['poreal'],pyyhe:['pyyhe','pyyhk'],pyyhkeet:['pyyhe','pyyhk'],kivet:['kivet','kiviä'],kiuaskivet:['kiuaskiv']};
-  var HEAT=['Sähkökiukaat','Puukiukaat','BIO-saunan kiukaat'];
-  var INTENT=[[['kiuas','kiuka'],HEAT],[['sauna'],['Ulkosaunat','Sisäsaunat']],[['poreal','tynnyri'],['DROP-ympärivuotiset porealtaat','VESI-kylpytynnyrit']],[['allas','alta'],['Maanpäälliset ja puoliupotettavat altaat','Maanpäälliset minialtaat','DROP-ympärivuotiset porealtaat']],[['kiuaskiv'],['Kiuaskivet ja kiuastarvikkeet']]];
-  function tok(t){
-    var o={t:t,a:ALIAS[t]||(t.length>5?[t,t.slice(0,t.length-2)]:[t]),pre:null,head:null};
-    if(!ALIAS[t])for(var i=0;i<HEADS.length;i++){var h=HEADS[i],j=t.indexOf(h);if(j>2&&t.length-j-h.length<=3){o.pre=t.slice(0,j);o.head=ALIAS[h]||[h];break}}
-    return o}
-  function qtoks(q){return q.toLowerCase().replace(/[^a-z0-9åäöé\s-]/g,' ').split(/[\s-]+/).filter(function(t){return t.length>1}).map(tok)}
-  function wscore(name,x){var i=name.indexOf(x);if(i<0)return 0;var st=name.charAt(i-1)===' ',nx=name.charAt(i+x.length),end=!/[a-zåäö]/.test(nx)||x.length>=5&&!/[a-zåäö]/.test(name.charAt(i+x.length+2)||' ');return st&&end?8:st?5:end?6:3}
-  function score(p,toks){
-    var name=' '+p.n.toLowerCase()+' ',hay=name+(p.b+' '+p.c+' '+p.s+' '+(p.k||'')).toLowerCase(),sc=0;
-    for(var i=0;i<toks.length;i++){
-      var o=toks[i],best=0,keys=o.a.slice();
-      o.a.forEach(function(x){best=Math.max(best,wscore(name,x)||(hay.indexOf(x)>=0?2:0))});
-      if(o.head){var hb=0;o.head.forEach(function(x){hb=Math.max(hb,wscore(name,x)||(hay.indexOf(x)>=0?2:0))});
-        if(hb&&hay.indexOf(o.pre)>=0)best=Math.max(best,hb+2);else if(hb&&o.pre==='sauna')best=Math.max(best,hb);keys=keys.concat(o.head)}
-      if(!best)return 0;sc+=best;
-      INTENT.forEach(function(it){if(it[0].some(function(k){return keys.indexOf(k)>=0}))if(it[1].indexOf(p.s)>=0)sc+=6})}
-    return sc}
+  function price(p){return window.SK_PRICE?window.SK_PRICE(p):p.p}
+  function fits(p,k){return p.kw&&p.kw.some(function(x){return x>=k*.95&&x<=k*1.3})}
+  function inCat(p){return(!cat||p.c===cat)&&(!sub||p.s===sub)}
   function apply(){
-    var toks=qtoks(q);
-    list=P.filter(function(p){if((cat&&p.c!==cat)||(sub&&p.s!==sub)||(only&&!p.a))return false;if(!toks.length)return true;p._sc=score(p,toks);return p._sc>0});
-    if(toks.length&&!sort)list.sort(function(a,b){return(b._sc-a._sc)||(b.a-a.a)});else if(sort==='pa')list.sort(function(a,b){return a.p-b.p});else if(sort==='pd')list.sort(function(a,b){return b.p-a.p});else if(sort==='n')list.sort(function(a,b){return a.n.localeCompare(b.n,'fi')});
-    else list.sort(function(a,b){return(b.a-a.a)||(ORDER.indexOf(a.c)-ORDER.indexOf(b.c))});
-    grid.textContent='';shown=0;page();cnt.textContent=list.length+' tuotetta'+(q?' haulla ”'+q+'”':'')}
-  function page(){var fr=document.createDocumentFragment();list.slice(shown,shown+STEP).forEach(function(p){fr.appendChild(card(p))});grid.appendChild(fr);shown+=STEP;more.style.display=shown<list.length?'':'none'}
+    list=(q?SK.search(P,q):P).filter(function(p){var c=price(p);return inCat(p)&&(!only||p.a)&&(!min||c>=min)&&(!max||c<=max)&&(!brands.length||brands.indexOf(p.b)>=0)&&(!kw||fits(p,kw))});
+    if(sort==='pa')list.sort(function(a,b){return price(a)-price(b)});else if(sort==='pd')list.sort(function(a,b){return price(b)-price(a)});else if(sort==='n')list.sort(function(a,b){return a.n.localeCompare(b.n,'fi')});
+    else if(!q)list=list.map(function(p,i){return[p,i]}).sort(function(a,b){return(b[0].a-a[0].a)||(ORDER.indexOf(a[0].c)-ORDER.indexOf(b[0].c))||(a[1]-b[1])}).map(function(x){return x[0]});
+    grid.textContent='';shown=0;page();$('count').textContent=list.length+(list.length===1?' tuote':' tuotetta')+(q?' haulla ”'+q+'”':'');
+    if(!list.length){var n=el('div','nores','Näillä rajauksilla ei löytynyt tuotteita.'),b=el('button','btn line','Poista rajaukset');b.type='button';b.addEventListener('click',reset);n.appendChild(el('br'));n.appendChild(b);grid.appendChild(n)}
+    chips();url()}
+  function page(){var fr=document.createDocumentFragment();list.slice(shown,shown+STEP).forEach(function(p){fr.appendChild(SK.card(p))});grid.appendChild(fr);shown+=STEP;more.style.display=shown<list.length?'':'none'}
+  function reset(){min=max=kw=0;brands=[];only=false;q='';$('q').value=$('pmin').value=$('pmax').value='';$('instock').checked=false;facets();apply()}
+  function chips(){var a=$('active');a.textContent='';function add(t,f){var b=el('button',null,t);b.type='button';b.setAttribute('aria-label','Poista rajaus: '+t);b.addEventListener('click',function(){f();facets();apply()});a.appendChild(b)}
+    if(min)add('Vähintään '+min+' €',function(){min=0;$('pmin').value=''});if(max)add('Enintään '+max+' €',function(){max=0;$('pmax').value=''});if(kw)add('Teho noin '+String(kw).replace('.',',')+' kW',function(){kw=0});
+    brands.slice().forEach(function(x){add(x,function(){brands.splice(brands.indexOf(x),1)})});if(only)add('Varastossa',function(){only=false;$('instock').checked=false})}
+  function url(){var u=new URL(location.href),s=u.searchParams;function st(k,v){if(v)s.set(k,v);else s.delete(k)}st('q',q);st('min',min);st('max',max);st('kw',kw);st('b',brands.join('|'));try{history.replaceState(null,'',u)}catch(e){}}
+  function facets(){
+    var n={},pool=(q?SK.search(P,q):P).filter(inCat);pool.forEach(function(p){if(p.b)n[p.b]=(n[p.b]||0)+1});var bx=$('brands');bx.textContent='';var ks=Object.keys(n).sort(function(a,b){return a.localeCompare(b,'fi')});$('brandbox').hidden=ks.length<2;
+    ks.forEach(function(x){var l=el('label'),i=el('input');i.type='checkbox';i.checked=brands.indexOf(x)>=0;i.addEventListener('change',function(){if(i.checked)brands.push(x);else brands.splice(brands.indexOf(x),1);apply()});l.appendChild(i);l.appendChild(el('span',null,x));l.appendChild(el('small',null,n[x]));bx.appendChild(l)});
+    var hot=pool.filter(function(p){return p.kw}).length>3;$('kwbox').hidden=!(hot&&cat==='Kiukaat');var kb=$('kws');kb.textContent='';
+    [3.5,4.5,6,7.5,9,10.5,13,17].forEach(function(k){var b=el('button',null,String(k).replace('.',',')+' kW');b.type='button';b.setAttribute('aria-pressed',kw===k);b.addEventListener('click',function(){kw=kw===k?0:k;facets();apply()});kb.appendChild(b)})}
   function setup(){
-    var u=new URLSearchParams(location.search),k=u.get('k')||'',s=u.get('s')||'';q=u.get('q')||'';
+    var u=new URLSearchParams(location.search),k=u.get('k')||'',s=u.get('s')||'';q=u.get('q')||'';min=+u.get('min')||0;max=+u.get('max')||0;kw=+u.get('kw')||0;brands=(u.get('b')||'').split('|').filter(Boolean);
     ORDER.forEach(function(c){if(slug(c)===k)cat=c});
     if(cat)P.forEach(function(p){if(p.c===cat&&p.s&&slug(p.s)===s)sub=p.s});
-    $('q').value=q;
+    $('q').value=q;if(min)$('pmin').value=min;if(max)$('pmax').value=max;
     var t=$('ttl'),d=$('tdesc'),cr=$('crumb');
-    if(cat){t.textContent=sub||cat;d.textContent=sub?cat+' · '+CATS[cat].d:CATS[cat].d;document.title=(sub||cat)+' · Saunakeskus';
-      cr.textContent=' / ';var a=el('a',null,cat);a.href='tuotteet.html?k='+slug(cat);cr.appendChild(a);if(sub)cr.appendChild(document.createTextNode(' / '+sub))}
+    if(cat){t.textContent=sub||cat;d.textContent=CATS[cat].d;document.title=(sub||cat)+' · Saunakeskus';$('cimg').src='img/ui/k-'+slug(cat)+'.webp';
+      cr.textContent=' / ';var a=el('a',null,cat);a.href='tuotteet.html?k='+slug(cat);cr.appendChild(a);if(sub)cr.appendChild(document.createTextNode(' / '+sub));
+      document.querySelectorAll('.cnav .it>a').forEach(function(x){if(x.getAttribute('href')==='tuotteet.html?k='+slug(cat))x.classList.add('on')})}
     else if(q){t.textContent='Hakutulokset';d.textContent='Haku: ”'+q+'”'}
-    $('ctiles').style.display=(!cat&&!q)?'':'none';
-    document.querySelectorAll('.side a[data-c]').forEach(function(a){if(a.dataset.c===cat&&!sub)a.classList.add('on')});
+    document.querySelectorAll('.side a[data-c]').forEach(function(a){if(a.dataset.c===cat&&!sub){a.classList.add('on');a.setAttribute('aria-current','page')}});
     document.querySelectorAll('.side ul[data-sub]').forEach(function(ul){if(ul.dataset.sub===cat)ul.hidden=false});
     document.querySelectorAll('.side a[data-s]').forEach(function(a){if(sub&&a.dataset.s===sub)a.classList.add('on')});
-    var pills=$('pills');
-    if(cat){var subs={};P.forEach(function(p){if(p.c===cat&&p.s)subs[p.s]=1});
-      var all=el('a','pill'+(sub?'':' on'),'Kaikki');all.href='tuotteet.html?k='+slug(cat);pills.appendChild(all);
-      Object.keys(subs).sort().forEach(function(x){var a=el('a','pill'+(x===sub?' on':''),x);a.href='tuotteet.html?k='+slug(cat)+'&s='+slug(x);pills.appendChild(a)})}
-    else{ORDER.forEach(function(c){var a=el('a','pill',c);a.href='tuotteet.html?k='+slug(c);pills.appendChild(a)})}
-    apply()}
-  $('q').addEventListener('input',function(e){q=e.target.value;apply()});
+    var pills=$('pills');function pill(t,h,on){var a=el('a','pill'+(on?' on':''),t);a.href=h;pills.appendChild(a);if(on)requestAnimationFrame(function(){pills.scrollLeft=a.offsetLeft-pills.offsetLeft-20})}
+    if(cat){var subs={};P.forEach(function(p){if(p.c===cat&&p.s)subs[p.s]=1});pill('Kaikki','tuotteet.html?k='+slug(cat),!sub);
+      Object.keys(subs).sort(function(a,b){return a.localeCompare(b,'fi')}).forEach(function(x){pill(x,'tuotteet.html?k='+slug(cat)+'&s='+slug(x),x===sub)})}
+    else ORDER.forEach(function(c){pill(SHORT[c]||c,'tuotteet.html?k='+slug(c),false)});
+    facets();apply()}
+  var tm;function later(f){return function(e){clearTimeout(tm);var v=e.target.value;tm=setTimeout(function(){f(v);apply()},180)}}
+  $('q').addEventListener('input',later(function(v){q=v.trim();facets()}));
+  $('pmin').addEventListener('input',later(function(v){min=parseInt(v.replace(/\s/g,''),10)||0}));$('pmax').addEventListener('input',later(function(v){max=parseInt(v.replace(/\s/g,''),10)||0}));
   $('sort').addEventListener('change',function(e){sort=e.target.value;apply()});
   $('instock').addEventListener('change',function(e){only=e.target.checked;apply()});
   more.addEventListener('click',page);
-  fetch('products.json').then(function(r){return r.json()}).then(function(d){P=d;setup()});
+  document.addEventListener('sk-live',function(){if(P.length&&(min||max))apply()});
+  var side=$('side');function sheet(o){side.classList.toggle('on',o);document.body.style.overflow=o?'hidden':'';if(o)side.querySelector('.x').focus();else $('fopen').focus({preventScroll:true})}
+  $('fopen').addEventListener('click',function(){sheet(true)});side.querySelectorAll('[data-fclose]').forEach(function(b){b.addEventListener('click',function(){sheet(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&side.classList.contains('on'))sheet(false)});
+  SK.products().then(function(d){P=d;setup()});
 })();
