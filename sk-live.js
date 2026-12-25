@@ -216,7 +216,8 @@
     card: pmImg('visa', 'Visa') + pmImg('mastercard', 'Mastercard'),
     klarna: pmImg('klarna', 'Klarna'),
     pay_by_bank: pmImg('verkkopankki', 'Verkkopankki', 83),
-    paypal: '<i class="pm pm-pp">PayPal</i>',
+    mobilepay: pmImg('mobilepay', 'MobilePay'),
+    paypal: pmImg('paypal', 'PayPal'),
     wallets: pmImg('applepay', 'Apple Pay') + pmImg('googlepay', 'Google Pay')
   };
   function payMarks(S) {
@@ -229,7 +230,7 @@
   var CHAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
   var LOCK2 = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var TRUST_CSS =
-    'img.pm{display:block;height:26px;width:auto;border-radius:5px}i.pm{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:6px;border:1px solid #c4cec8;background:#fff;font:800 11.5px/1 Sofia Sans,system-ui,sans-serif;font-style:normal;color:#003087}' +
+    'img.pm{display:block;height:26px;width:auto}i.pm{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:6px;border:1px solid #c4cec8;background:#fff;font:800 11.5px/1 Sofia Sans,system-ui,sans-serif;font-style:normal;color:#003087}' +
     '.pmrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
     '.tbox{margin:18px 0 0;border:1.5px solid #c4cec8;border-radius:6px;padding:16px 18px;display:grid;gap:12px;background:#fff}' +
     '.tbox .tbh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#17201c}.tbox .tbh svg{color:#1f3d31}' +

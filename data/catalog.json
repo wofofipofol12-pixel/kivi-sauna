@@ -1748,7 +1748,20 @@
      "10 L, 3 L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Paino",
+   "v": [
+    {
+     "sku": "BAZ-CHEMOFORM-WINTER-3",
+     "o": "3 L",
+     "p": 40.9
+    },
+    {
+     "sku": "BAZ-CHEMOFORM-WINTER-10",
+     "o": "10 L",
+     "p": 145.9
+    }
+   ]
   },
   {
    "h": "chemoform-aquablanc-kyslikove-tablety-mini-1-kg",
@@ -1864,7 +1877,30 @@
      "1 kg, 10 kg, 3 kg, 5 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Paino",
+   "v": [
+    {
+     "sku": "BAZ-CHEMOFORM-BSTMAXI-1",
+     "o": "1 kg",
+     "p": 22.9
+    },
+    {
+     "sku": "BAZ-CHEMOFORM-BSTMAXI-3",
+     "o": "3 kg",
+     "p": 70.9
+    },
+    {
+     "sku": "BAZ-CHEMOFORM-BSTMAXI-5",
+     "o": "5 kg",
+     "p": 116.9
+    },
+    {
+     "sku": "BAZ-CHEMOFORM-BSTMAXI-10",
+     "o": "10 kg",
+     "p": 240.9
+    }
+   ]
   },
   {
    "h": "chemoform-bst-bazenove-super-tablety-mini-1-3-kg",
@@ -1893,7 +1929,20 @@
      "1 kg, 3 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Paino",
+   "v": [
+    {
+     "sku": "BAZ-CHEMOFORM-BSTMINI-1",
+     "o": "1 kg",
+     "p": 21.9
+    },
+    {
+     "sku": "BAZ-CHEMOFORM-BSTMINI-3",
+     "o": "3 kg",
+     "p": 65.9
+    }
+   ]
   },
   {
    "h": "chemoform-chemoclor-ch-granulat-70-1-5-kg",
@@ -2008,7 +2057,20 @@
      "1 kg, 3 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Paino",
+   "v": [
+    {
+     "sku": "BAZ-CHEMOFORM-CHLOGRAN-1",
+     "o": "1 kg",
+     "p": 17.9
+    },
+    {
+     "sku": "BAZ-CHEMOFORM-CHLOGRAN-3",
+     "o": "3 kg",
+     "p": 50.9
+    }
+   ]
   },
   {
    "h": "chemoform-oxi-chlor-shock-granulat-1-kg",
@@ -2095,7 +2157,20 @@
      "15 kg, 5 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Paino",
+   "v": [
+    {
+     "sku": "BAZ-CHEMOFORM-PHMIN-5",
+     "o": "5 kg",
+     "p": 24.9
+    },
+    {
+     "sku": "BAZ-CHEMOFORM-PHMIN-15",
+     "o": "15 kg",
+     "p": 78.9
+    }
+   ]
   },
   {
    "h": "chemoform-ph-minus-tekuty-3-10-l-28-kg",
@@ -2123,7 +2198,20 @@
      "10 L, 28 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Paino",
+   "v": [
+    {
+     "sku": "BAZ-CHEMOFORM-PHMINTEK-10",
+     "o": "10 L",
+     "p": 38.9
+    },
+    {
+     "sku": "BAZ-CHEMOFORM-PHMINTEK-28",
+     "o": "28 kg",
+     "p": 73.9
+    }
+   ]
   },
   {
    "h": "chemoform-ph-plus-tekuty-25-kg",
@@ -2152,7 +2240,20 @@
      "3 kg, 5 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Paino",
+   "v": [
+    {
+     "sku": "BAZ-CHEMOFORM-PHPLUS-3",
+     "o": "3 kg",
+     "p": 21.9
+    },
+    {
+     "sku": "BAZ-CHEMOFORM-PHPLUS-5",
+     "o": "5 kg",
+     "p": 31.9
+    }
+   ]
   },
   {
    "h": "chemoform-ph-plus-tekuty-25-kg-2",
@@ -2244,7 +2345,20 @@
      "1,4 kg, 2,8 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Paino",
+   "v": [
+    {
+     "sku": "VIR-GUAa-pHminus-1-4",
+     "o": "1,4 kg",
+     "p": 12.9
+    },
+    {
+     "sku": "VIR-GUAa-pHminus-2-8",
+     "o": "2,8 kg",
+     "p": 18.9
+    }
+   ]
   },
   {
    "h": "pripravek-na-zvyseni-ph-vody-guaa-ph-plus-1-4-kg",
@@ -4771,7 +4885,25 @@
      "setri"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "AROM-EO-CedrH-11",
+     "o": "11 ml",
+     "p": 9.9
+    },
+    {
+     "sku": "AROM-EO-CedrH-50",
+     "o": "50 ml",
+     "p": 24.9
+    },
+    {
+     "sku": "AROM-EO-CedrH-100",
+     "o": "100 ml",
+     "p": 36.9
+    }
+   ]
   },
   {
    "h": "esencialni-olej-doterra-air-15-ml",
@@ -5845,7 +5977,20 @@
      "arktinen mänty"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "REN-SG-AB-3",
+     "o": "3 L",
+     "p": 48.9
+    },
+    {
+     "sku": "REN-SG-AB-400",
+     "o": "400 ml",
+     "p": 12.9
+    }
+   ]
   },
   {
    "h": "sprchovy-gel-rento-s-prirodni-vuni-arktickych-bobuli-400-ml",
@@ -6027,7 +6172,20 @@
      "arktinen mänty"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "REN-TM-AB-3",
+     "o": "3 L",
+     "p": 48.9
+    },
+    {
+     "sku": "REN-TM-AB-400",
+     "o": "400 ml",
+     "p": 13.9
+    }
+   ]
   },
   {
    "h": "tekute-mydlo-rento-s-prirodni-vuni-arktickych-bobuli-400-ml",
@@ -6750,7 +6908,20 @@
      "arktinen mänty"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "REN-SAM-AB-3",
+     "o": "3 L",
+     "p": 48.9
+    },
+    {
+     "sku": "REN-SAM-AB-400",
+     "o": "400 ml",
+     "p": 13.9
+    }
+   ]
   },
   {
    "h": "sampon-na-vlasy-rento-s-prirodni-vuni-arktickych-bobuli-400-ml",
@@ -7383,7 +7554,20 @@
      "kamomilla ja kataja"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-HERMANJAL-1",
+     "o": "1L",
+     "p": 55.9
+    },
+    {
+     "sku": "CAM-SE-HERMANJAL-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-leciva-medunka",
@@ -7419,7 +7603,20 @@
      "sitruunamelissa"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-LECIVMED-1",
+     "o": "1L",
+     "p": 57.9
+    },
+    {
+     "sku": "CAM-SE-LECIVMED-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-magicky-ledovec",
@@ -7455,7 +7652,20 @@
      "tähtianis, kuivattu omena, sitruksenkuori"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-MAGLED-1",
+     "o": "1L",
+     "p": 51.9
+    },
+    {
+     "sku": "CAM-SE-MAGLED-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-mlady-smrk",
@@ -7491,7 +7701,20 @@
      "nuori kuusi"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-MLSMRK-1",
+     "o": "1L",
+     "p": 48.9
+    },
+    {
+     "sku": "CAM-SE-MLSMRK-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-nepalsky-santal",
@@ -7527,7 +7750,20 @@
      "santelipuu"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-NEPSANT-1",
+     "o": "1L",
+     "p": 48.9
+    },
+    {
+     "sku": "CAM-SE-NEPSANT-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-passion-fruit",
@@ -7563,7 +7799,20 @@
      "passionhedelmä"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-PASFRU-1",
+     "o": "1L",
+     "p": 51.9
+    },
+    {
+     "sku": "CAM-SE-PASFRU-250",
+     "o": "250 ml",
+     "p": 27.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-provensalska-levandule",
@@ -7599,7 +7848,20 @@
      "laventeli"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-PROVELEVAN-1",
+     "o": "1L",
+     "p": 81.9
+    },
+    {
+     "sku": "CAM-SE-PROVELEVAN-250",
+     "o": "250 ml",
+     "p": 30.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-sicilsky-pomeranc",
@@ -7635,7 +7897,20 @@
      "appelsiini"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-SICILPOM-1",
+     "o": "1L",
+     "p": 48.9
+    },
+    {
+     "sku": "CAM-SE-SICILPOM-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-stredomorska-pinie",
@@ -7671,7 +7946,20 @@
      "välimerenmänty"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-STREDPIN-1",
+     "o": "1L",
+     "p": 48.9
+    },
+    {
+     "sku": "CAM-SE-STREDPIN-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-tasmansky-eukalyptus",
@@ -7707,7 +7995,20 @@
      "eukalyptus"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-TASEUKAL-1",
+     "o": "1L",
+     "p": 55.9
+    },
+    {
+     "sku": "CAM-SE-TASEUKAL-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-vonne-bylinky",
@@ -7743,7 +8044,20 @@
      "timjami, salvia, vuoriyrtit"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-VONBYL-1",
+     "o": "1L",
+     "p": 48.9
+    },
+    {
+     "sku": "CAM-SE-VONBYL-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-cerstva-mata",
@@ -7779,7 +8093,20 @@
      "minttu"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SE-CERMAT-1",
+     "o": "1L",
+     "p": 55.9
+    },
+    {
+     "sku": "CAM-SE-CERMAT-250",
+     "o": "250 ml",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "darkove-baleni-saunovych-esenci-prirodnich-rento-4x100ml",
@@ -9068,7 +9395,25 @@
      "alppiyrtit"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-ALPLOUK-1",
+     "o": "1L",
+     "p": 40.9
+    },
+    {
+     "sku": "CAM-SEPAR-ALPLOUK-5",
+     "o": "5L",
+     "p": 202.9
+    },
+    {
+     "sku": "CAM-SEPAR-ALPLOUK-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-pro-parni-lazne-australsky-eukalyptus",
@@ -9104,7 +9449,25 @@
      "eukalyptus"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-AUSEKAL-1",
+     "o": "1L",
+     "p": 51.9
+    },
+    {
+     "sku": "CAM-SEPAR-AUSEKAL-5",
+     "o": "5L",
+     "p": 234.9
+    },
+    {
+     "sku": "CAM-SEPAR-AUSEKAL-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-pro-parni-lazne-citrusove-kvety",
@@ -9140,7 +9503,25 @@
      "sitruksenkukat"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-CITKVET-1",
+     "o": "1L",
+     "p": 51.9
+    },
+    {
+     "sku": "CAM-SEPAR-CITKVET-5",
+     "o": "5L",
+     "p": 234.9
+    },
+    {
+     "sku": "CAM-SEPAR-CITKVET-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-pro-parni-lazne-limetka",
@@ -9176,7 +9557,25 @@
      "lime"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-LIMET-1",
+     "o": "1L",
+     "p": 40.9
+    },
+    {
+     "sku": "CAM-SEPAR-LIMET-5",
+     "o": "5L",
+     "p": 202.9
+    },
+    {
+     "sku": "CAM-SEPAR-LIMET-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-pro-parni-lazne-magie-ledu",
@@ -9212,7 +9611,25 @@
      "neilikka, tähtianis, kuivattu omena"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-MAGLED-1",
+     "o": "1L",
+     "p": 51.9
+    },
+    {
+     "sku": "CAM-SEPAR-MAGLED-5",
+     "o": "5L",
+     "p": 234.9
+    },
+    {
+     "sku": "CAM-SEPAR-MAGLED-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-pro-parni-lazne-mlada-smrcina",
@@ -9248,7 +9665,25 @@
      "nuori kuusi"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-MLSMR-1",
+     "o": "1L",
+     "p": 40.9
+    },
+    {
+     "sku": "CAM-SEPAR-MLSMR-5",
+     "o": "5L",
+     "p": 202.9
+    },
+    {
+     "sku": "CAM-SEPAR-MLSMR-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-pro-parni-lazne-pomeranc",
@@ -9284,7 +9719,25 @@
      "appelsiini"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-POMER-1",
+     "o": "1L",
+     "p": 44.9
+    },
+    {
+     "sku": "CAM-SEPAR-POMER-5",
+     "o": "5L",
+     "p": 218.9
+    },
+    {
+     "sku": "CAM-SEPAR-POMER-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-pro-parni-lazne-ruze-z-istanbulu",
@@ -9320,7 +9773,25 @@
      "ruusu"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-RUZISTAN-1",
+     "o": "1L",
+     "p": 44.9
+    },
+    {
+     "sku": "CAM-SEPAR-RUZISTAN-5",
+     "o": "5L",
+     "p": 218.9
+    },
+    {
+     "sku": "CAM-SEPAR-RUZISTAN-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-pro-parni-lazne-cerny-rybiz",
@@ -9356,7 +9827,25 @@
      "mustaherukka"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-CERRYB-1",
+     "o": "1L",
+     "p": 51.9
+    },
+    {
+     "sku": "CAM-SEPAR-CERRYB-5",
+     "o": "5L",
+     "p": 234.9
+    },
+    {
+     "sku": "CAM-SEPAR-CERRYB-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "saunova-esence-camena-spa-pro-parni-lazne-cerstva-mata",
@@ -9392,7 +9881,25 @@
      "minttu"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "CAM-SEPAR-CERMAT-1",
+     "o": "1L",
+     "p": 40.9
+    },
+    {
+     "sku": "CAM-SEPAR-CERMAT-5",
+     "o": "5L",
+     "p": 202.9
+    },
+    {
+     "sku": "CAM-SEPAR-CERMAT-250",
+     "o": "250 ml",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "moravska-venkovni-wellness-lavicka",
@@ -10774,7 +11281,20 @@
      "Valkoinen, Musta"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "TULIKIVI-LEMCTVERCOVY-BILY",
+     "o": "Valkoinen",
+     "p": 304.9
+    },
+    {
+     "sku": "TULIKIVI-LEMCTVERCOVY-CERNY",
+     "o": "Musta",
+     "p": 304.9
+    }
+   ]
   },
   {
    "h": "glt-knx-modul-eos-pro-integraci-ovladani-sauny-pomoci-nadrazeneho-systemu-chytre-domacnosti",
@@ -11141,7 +11661,20 @@
      "Lattialle"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-HIVE-FLOW-9-8",
+     "o": "9,8 kW",
+     "p": 1860
+    },
+    {
+     "sku": "HUUM-HIVE-FLOW-9-8LS",
+     "o": "9,8 kW LS",
+     "p": 2020
+    }
+   ]
   },
   {
    "h": "saunova-kamna-na-drevo-huum-hive-flow-mini-8-5-kw-elegantni-saunova-kamna-s-moznosti-prikladani-z-jine-mistnosti",
@@ -11184,7 +11717,20 @@
      "Lattialle"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-HIVE-FLOWMINI-8-5",
+     "o": "8,5 kW",
+     "p": 1720
+    },
+    {
+     "sku": "HUUM-HIVE-FLOWMINI-8-5LS",
+     "o": "8,5 kW LS",
+     "p": 1800
+    }
+   ]
   },
   {
    "h": "saunova-kamna-na-drevo-huum-hive-wood-13-kw-a-17-kw-elegantni-saunova-kamna-i-s-moznosti-prikladani-z-jine-mistnosti",
@@ -11284,7 +11830,20 @@
      "1000mm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "SEN-WHP1000-CER",
+     "o": "Musta",
+     "p": 431.9
+    },
+    {
+     "sku": "SEN-WHP1000-NER",
+     "o": "Hopea",
+     "p": 370.9
+    }
+   ]
   },
   {
    "h": "dvouplastovy-komin-z-nerezove-oceli-harvia-austria-whp500-ve-stribrne-cerne-barve",
@@ -11323,7 +11882,20 @@
      "500mm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "SEN-WHP500-CER",
+     "o": "Musta",
+     "p": 294.9
+    },
+    {
+     "sku": "SEN-WHP500-NER",
+     "o": "Hopea",
+     "p": 254.9
+    }
+   ]
   },
   {
    "h": "dvouplastovy-kominovy-set-z-nerezove-oceli-harvia-austria-whp1500-pro-sikme-strechy-ve-stribrne-cerne-barve",
@@ -11358,7 +11930,20 @@
      "Musta, Hopea"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "SEN-WHP1500-CER",
+     "o": "Musta",
+     "p": 897.9
+    },
+    {
+     "sku": "SEN-WHP1500-NER",
+     "o": "Hopea",
+     "p": 782.9
+    }
+   ]
   },
   {
    "h": "dvouplastovy-kominovy-set-z-nerezove-oceli-harvia-austria-whp1500bs-pro-sudove-sauny-ve-stribrne-cerne-barve",
@@ -11393,7 +11978,20 @@
      "Musta, Hopea"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "SEN-WHP1500BS-CER",
+     "o": "Musta",
+     "p": 922.9
+    },
+    {
+     "sku": "SEN-WHP1500BS-NER",
+     "o": "Hopea",
+     "p": 770.9
+    }
+   ]
   },
   {
    "h": "jednoplastovy-komin-delky-0,5m-z-nerezove-oceli-harvia-austria-ve-stribrne-cerne-barve",
@@ -11434,7 +12032,20 @@
      "115 mm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "HA-WZ050M",
+     "o": "Musta",
+     "p": 84.9
+    },
+    {
+     "sku": "HA-WZ11550",
+     "o": "Hopea",
+     "p": 101.9
+    }
+   ]
   },
   {
    "h": "kourovod-z-nerezove-oceli-harvia-austria-ve-stribrne-cerne-barve",
@@ -11475,7 +12086,20 @@
      "115 mm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "HA-WZ100M",
+     "o": "Musta",
+     "p": 144.9
+    },
+    {
+     "sku": "HA-WZ115100",
+     "o": "Hopea",
+     "p": 152.9
+    }
+   ]
   },
   {
    "h": "ochranny-stit-harvia-austria-wl400",
@@ -11583,7 +12207,20 @@
      "säädettävä alk. 56mm–65 mm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "HUUM-PODLOZKA-LS-S",
+     "o": "S",
+     "p": 285.9
+    },
+    {
+     "sku": "HUUM-PODLOZKA-LS-L",
+     "o": "L",
+     "p": 311.9
+    }
+   ]
   },
   {
    "h": "podlozka-pod-kamna-huum-hive-wood-a-hive-flow",
@@ -11625,7 +12262,20 @@
      "säädettävä alk. 56mm–65 mm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "HUUM-PODLOZKA-S",
+     "o": "S",
+     "p": 203.9
+    },
+    {
+     "sku": "HUUM-PODLOZKA-L",
+     "o": "L",
+     "p": 254.9
+    }
+   ]
   },
   {
    "h": "stojan-na-palivove-drivi-rento-z-leskle-oceli",
@@ -11756,7 +12406,25 @@
      "415x410/485x810"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-VIRTAFLOORCOM-7-HL700400S",
+     "o": "7 kW",
+     "p": 1780
+    },
+    {
+     "sku": "HA-VIRTAFLOORCOM-9-HL900400S",
+     "o": "9 kW",
+     "p": 1930
+    },
+    {
+     "sku": "HA-VIRTAFLOORCOM-11-HL110400S",
+     "o": "11 kW",
+     "p": 2260
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-harvia-austria-virta-wall-combi-6-kw-a-9kw-moderniho-vzhledu-s-vyparnikem-vody",
@@ -11811,7 +12479,20 @@
      "390x405x530"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-VIRTAWALLCOM6-HLW60SM",
+     "o": "6 kW",
+     "p": 1270
+    },
+    {
+     "sku": "HA-VIRTAWALLCOM9-HLW90SM",
+     "o": "9 kW",
+     "p": 1310
+    }
+   ]
   },
   {
    "h": "drevene-pouzdro-pro-cidlo-fts2-harvia-austria-z-cedru",
@@ -12049,7 +12730,20 @@
      "135x25x135"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "EOS-EMOSTYLE-H-B-94-6315",
+     "o": "Valkoinen",
+     "p": 1540
+    },
+    {
+     "sku": "EOS-EMOSTYLE-H-C-94-6319",
+     "o": "Musta",
+     "p": 1540
+    }
+   ]
   },
   {
    "h": "ridici-jednotka-eos-emotec-h-pokrocila-digitalni-ridici-jednotka-pro-bio-saunu",
@@ -12083,7 +12777,20 @@
      "130x25x127"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "EOS-EMOTEC-H-A-C-94-7257",
+     "o": "Antrasiitti/musta",
+     "p": 863.9
+    },
+    {
+     "sku": "EOS-EMOTEC-H-B-S-94-6054",
+     "o": "Valkoinen/hopea",
+     "p": 863.9
+    }
+   ]
   },
   {
    "h": "ridici-jednotka-s-dotykovym-displejem-eos-emotouch-3-k-sofistikovanemu-systemu-rizeni-wellness",
@@ -12118,7 +12825,20 @@
      "200x35x140"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "EOS-EMOTOUCH3-WHITE-94-6505",
+     "o": "Valkoinen",
+     "p": 3040
+    },
+    {
+     "sku": "EOS-EMOTOUCH3-BLCK-94-6505",
+     "o": "Musta",
+     "p": 3040
+    }
+   ]
   },
   {
    "h": "ridici-jednotka-s-vykonovym-modulem-harvia-austria-pro-d3i-pro-d-ip-65-kombi-10-5kw",
@@ -12205,7 +12925,20 @@
      "450x450x745-755"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-QUBE9-HQU904M",
+     "o": "9 kW",
+     "p": 1700
+    },
+    {
+     "sku": "HA-QUBE10-5-HQU1054M",
+     "o": "10,5 kW",
+     "p": 1750
+    }
+   ]
   },
   {
    "h": "elegantni-saunove-elektricke-topidlo-tulikivi-huure-6-8-9-10-5kw-z-finskeho-liteho-kamene",
@@ -12256,7 +12989,25 @@
      "380x380x950"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "TULIKIVI-HUURE-6-8-DBody",
+     "o": "6,8 kW",
+     "p": 3480
+    },
+    {
+     "sku": "TULIKIVI-HUURE-9-DBody",
+     "o": "9 kW",
+     "p": 3510
+    },
+    {
+     "sku": "TULIKIVI-HUURE-10-5-DBody",
+     "o": "10,5 kW",
+     "p": 3560
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-harvia-austria-100e-delta-3-6kw-kompaktni-s-cistym-designem",
@@ -12480,7 +13231,30 @@
      "390x380x530"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-VIRTAWALL4-5-HLWE454M",
+     "o": "4,5 kW",
+     "p": 718.9
+    },
+    {
+     "sku": "HA-VIRTAWALL6-HLWE604M",
+     "o": "6 kW",
+     "p": 735.9
+    },
+    {
+     "sku": "HA-VIRTAWALL7-5-HLWE754M",
+     "o": "7,5 kW",
+     "p": 750.9
+    },
+    {
+     "sku": "HA-VIRTAWALL9-HLWE904M",
+     "o": "9 kW",
+     "p": 770.9
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-huum-cliff-mini-3-5-kw-elegantni-hranateho-tvaru-montaz-na-podlahu",
@@ -12973,7 +13747,25 @@
      "750xØ560"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-HIVE-12",
+     "o": "12 kW",
+     "p": 1370
+    },
+    {
+     "sku": "HUUM-HIVE-15",
+     "o": "15 kW",
+     "p": 1500
+    },
+    {
+     "sku": "HUUM-HIVE-18",
+     "o": "18 kW",
+     "p": 1660
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-huum-steel-mini-3-5-kw-elegantni-hranateho-tvaru-montaz-na-podlahu",
@@ -13084,7 +13876,25 @@
      "325x325x975"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HUUM-STEEL-6",
+     "o": "6 kW",
+     "p": 909.9
+    },
+    {
+     "sku": "HUUM-STEEL-9",
+     "o": "9 kW",
+     "p": 985.9
+    },
+    {
+     "sku": "HUUM-STEEL-10-5",
+     "o": "10,5 kW",
+     "p": 1040
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-iki-float-13-8-kw-vysoce-kvalitni-finske-topidlo-s-futuristickym-tvarem-a-podsvicenim",
@@ -13202,7 +14012,30 @@
      "Kiinteä ohjaus"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "IKI-PILLAR-FC-4-5",
+     "o": "4,5 kW",
+     "p": 1370
+    },
+    {
+     "sku": "IKI-PILLAR-FC-6",
+     "o": "6 kW",
+     "p": 1420
+    },
+    {
+     "sku": "IKI-PILLAR-FC-7-5",
+     "o": "7,5 kW",
+     "p": 1520
+    },
+    {
+     "sku": "IKI-PILLAR-FC-9",
+     "o": "9 kW",
+     "p": 1630
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-tulikivi-kuura-2-6-8-9-10-5kw-elegantni-z-finskeho-liteho-kamene",
@@ -13251,7 +14084,25 @@
      "380x380x950"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "TULIKIVI-KUURA-2-6-8-DBody",
+     "o": "6,8 kW",
+     "p": 3440
+    },
+    {
+     "sku": "TULIKIVI-KUURA-2-9-DBody",
+     "o": "9 kW",
+     "p": 3460
+    },
+    {
+     "sku": "TULIKIVI-KUURA-2-10-5-DBody",
+     "o": "10,5 kW",
+     "p": 3510
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-tulikivi-rae-granite-6-8-9-10-5kw-elegantni-z-finske-zuly",
@@ -13306,7 +14157,25 @@
      "400x400x950"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "TULIKIVI-RAE-GRANITE-6-8-DBody",
+     "o": "6,8 kW",
+     "p": 4810
+    },
+    {
+     "sku": "TULIKIVI-RAE-GRANITE-9-DBody",
+     "o": "9 kW",
+     "p": 4830
+    },
+    {
+     "sku": "TULIKIVI-RAE-GRANITE-10-5-DBody",
+     "o": "10,5 kW",
+     "p": 4880
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-tulikivi-riite-6-8-9-10-5kw-elegantni-z-finskeho-liteho-kamene",
@@ -13356,7 +14225,25 @@
      "halk. 400x950"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "TULIKIVI-RIITE-6-8-DBody",
+     "o": "6,8 kW",
+     "p": 3480
+    },
+    {
+     "sku": "TULIKIVI-RIITE-9-DBody",
+     "o": "9 kW",
+     "p": 3510
+    },
+    {
+     "sku": "TULIKIVI-RIITE-10-5-DBody",
+     "o": "10,5 kW",
+     "p": 3560
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-tulikivi-routa-rigata-6-8-9-10-5kw-elegantni-z-finskeho-mastkoveho-kamene",
@@ -13410,7 +14297,25 @@
      "500x300x603"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "TULIKIVI-ROUTA-RIGATA-4-5D",
+     "o": "4,5 kW",
+     "p": 2170
+    },
+    {
+     "sku": "TULIKIVI-ROUTA-RIGATA-6D",
+     "o": "6 kW",
+     "p": 2270
+    },
+    {
+     "sku": "TULIKIVI-ROUTA-RIGATA-9D",
+     "o": "9 kW",
+     "p": 2300
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-tulikivi-tuisku-grafia-6-8-9-10-5kw-elegantni-z-finskeho-mastkoveho-kamene",
@@ -13465,7 +14370,25 @@
      "430x430x950"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "TULIKIVI-TUISKU-GRAFIA-6-8-DBody",
+     "o": "6,8 kW",
+     "p": 2660
+    },
+    {
+     "sku": "TULIKIVI-TUISKU-GRAFIA-9-DBody",
+     "o": "9 kW",
+     "p": 2680
+    },
+    {
+     "sku": "TULIKIVI-TUISKU-GRAFIA-10-5-DBody",
+     "o": "10,5 kW",
+     "p": 2740
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-tulikivi-tuisku-nobile-6-8-9-10-5kw-elegantni-z-finskeho-mastkoveho-kamene",
@@ -13519,7 +14442,25 @@
      "430x430x950"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "TULIKIVI-TUISKU-NOBILE-6-8-DBody",
+     "o": "6,8 kW",
+     "p": 2590
+    },
+    {
+     "sku": "TULIKIVI-TUISKU-NOBILE-9-DBody",
+     "o": "9 kW",
+     "p": 2610
+    },
+    {
+     "sku": "TULIKIVI-TUISKU-NOBILE-10-5-DBody",
+     "o": "10,5 kW",
+     "p": 2670
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-tulikivi-tuisku-rigata-6-8-9-10-5kw-elegantni-z-finskeho-mastkoveho-kamene",
@@ -13574,7 +14515,25 @@
      "430x430x950"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "TULIKIVI-TUISKU-RIGATA-6-8-DBody",
+     "o": "6,8 kW",
+     "p": 2560
+    },
+    {
+     "sku": "TULIKIVI-TUISKU-RIGATA-9-DBody",
+     "o": "9 kW",
+     "p": 2590
+    },
+    {
+     "sku": "TULIKIVI-TUISKU-RIGATA-10-5-DBody",
+     "o": "10,5 kW",
+     "p": 2640
+    }
+   ]
   },
   {
    "h": "elektricke-saunove-topidlo-tulikivi-tuisku-tbh-6-8-9-10-5kw-elegantni-z-finskeho-mastkoveho-kamene",
@@ -13626,7 +14585,25 @@
      "430x430x950"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "TULIKIVI-TUISKU-TBH-6-8-DBody",
+     "o": "6,8 kW",
+     "p": 2570
+    },
+    {
+     "sku": "TULIKIVI-TUISKU-TBH-9-DBody",
+     "o": "9 kW",
+     "p": 2590
+    },
+    {
+     "sku": "TULIKIVI-TUISKU-TBH-10-5-DBody",
+     "o": "10,5 kW",
+     "p": 2640
+    }
+   ]
   },
   {
    "h": "kompaktni-designove-elektricke-saunove-topidlo-harvia-austria-concept-r-mini-3-5-4-5-6-7-5-kw-moderniho-vzhledu",
@@ -13684,7 +14661,30 @@
      "450x220x692"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-CONCEPTRMINI-3-5-CP-RM-35",
+     "o": "3,5 kW",
+     "p": 1230
+    },
+    {
+     "sku": "HA-CONCEPTRMINI-4-5-CP-RM-45",
+     "o": "4,5 kW",
+     "p": 1280
+    },
+    {
+     "sku": "HA-CONCEPTRMINI-6-CP-RM-60",
+     "o": "6 kW",
+     "p": 1320
+    },
+    {
+     "sku": "HA-CONCEPTRMINI-7-5-CP-RM-75",
+     "o": "7,5 kW",
+     "p": 1360
+    }
+   ]
   },
   {
    "h": "kompaktni-elektricke-saunove-topidlo-s-cistym-designem-a-ovladanim-na-plasti-harvia-austria-100-delta-3-6-kw",
@@ -13887,7 +14887,20 @@
      "446x450x715-725"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Teho",
+   "v": [
+    {
+     "sku": "HA-CONCEPTR9-HCR904M",
+     "o": "9 kW",
+     "p": 1910
+    },
+    {
+     "sku": "HA-CONCEPTR10-5-HCR1054M",
+     "o": "10,5 kW",
+     "p": 2010
+    }
+   ]
   },
   {
    "h": "drevene-pouzdro-pro-cidlo-f1-nebo-f2-harvia-austria-z-cedru",
@@ -13977,7 +14990,25 @@
      "220x67x250"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Malli",
+   "v": [
+    {
+     "sku": "EOS-ECON-D2-94-6138",
+     "o": "ECON D2",
+     "p": 330.9
+    },
+    {
+     "sku": "EOS-ECON-D3-94-6140",
+     "o": "ECON D3",
+     "p": 624.9
+    },
+    {
+     "sku": "EOS-ECON-D4-94-5842",
+     "o": "ECON D4",
+     "p": 558.9
+    }
+   ]
   },
   {
    "h": "elektronicka-ridici-jednotka-pro-finskou-saunu-harvia-austria-next-k1-k2-k4",
@@ -14012,7 +15043,25 @@
      "238 x 195 x 90mm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Malli",
+   "v": [
+    {
+     "sku": "HA-K1-9-N",
+     "o": "K1",
+     "p": 259.9
+    },
+    {
+     "sku": "HA-K2-9-N",
+     "o": "K2",
+     "p": 239.9
+    },
+    {
+     "sku": "HA-K4-9-N",
+     "o": "K4",
+     "p": 370.9
+    }
+   ]
   },
   {
    "h": "inteligentni-ridici-jednotka-pro-finskou-saunu-v-modernim-cernem-provedeni-harvia-austria-pro-d2",
@@ -14330,7 +15379,20 @@
      "135x25x135"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "EOS-EMOSTYLE-D-B-94-6316",
+     "o": "Valkoinen",
+     "p": 1450
+    },
+    {
+     "sku": "EOS-EMOSTYLE-D-C-94-6314",
+     "o": "Musta",
+     "p": 1450
+    }
+   ]
   },
   {
    "h": "ridici-jednotka-eos-emotec-d-pokrocila-digitalni-ridici-jednotka-pro-finskou-saunu",
@@ -14364,7 +15426,20 @@
      "130x25x127"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "EOS-EMOTEC-D-A-C-94-7256",
+     "o": "Antrasiitti/musta",
+     "p": 761.9
+    },
+    {
+     "sku": "EOS-EMOTEC-D-B-S-94-6053",
+     "o": "Valkoinen/hopea",
+     "p": 762.9
+    }
+   ]
   },
   {
    "h": "ridici-jednotka-huum-uku-local-classic-pro-finskou-saunu-v-modernim-cernem-provedeni",
@@ -16715,7 +17790,20 @@
      "6 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Logo",
+   "v": [
+    {
+     "sku": "SEN-ZAOB-ERGPODHL-OSIKA-1-028-668",
+     "o": "Ilman logoa",
+     "p": 70.9
+    },
+    {
+     "sku": "HALU-ZAOB-ERGPODHL-OSIKA-512-A",
+     "o": "HALU/SAWO-logolla",
+     "p": 70.9
+    }
+   ]
   },
   {
    "h": "nastavitelna-operka-hlavy-a-zad-do-sauny-halu-z-cedru",
@@ -16817,7 +17905,20 @@
      "6 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Logo",
+   "v": [
+    {
+     "sku": "SEN-ZAOB-ERGPODHL-CEDR-1-027-932",
+     "o": "Ilman logoa",
+     "p": 73.9
+    },
+    {
+     "sku": "HALU-ZAOB-ERGPODHL-CEDR-512-D",
+     "o": "HALU-logolla",
+     "p": 73.9
+    }
+   ]
   },
   {
    "h": "4living-saunove-piskove-presypaci-hodiny-cerne-s-bilym-piskem",
@@ -25073,7 +26174,25 @@
      "Seinälle"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "GREUS-POLVEDRO-DUB-10l",
+     "o": "10 l",
+     "p": 235.9
+    },
+    {
+     "sku": "GREUS-POLVEDRO-DUB-23l",
+     "o": "23 l",
+     "p": 295.9
+    },
+    {
+     "sku": "GREUS-POLVEDRO-DUB-35l",
+     "o": "35 l",
+     "p": 318.9
+    }
+   ]
   },
   {
    "h": "polevaci-vedro-harvia-austria-z-osiky-o-objemu-18l",
@@ -26760,7 +27879,20 @@
      "90x80x80"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Väri",
+   "v": [
+    {
+     "sku": "HAR-BTREP-CER-SAC80501",
+     "o": "Musta",
+     "p": 61.9
+    },
+    {
+     "sku": "HAR-BTREP-CERV-SAC80500",
+     "o": "Punainen",
+     "p": 62.9
+    }
+   ]
   },
   {
    "h": "elektromagneticky-budic-reproduktor-sentiotec-ex-60s",
@@ -27004,7 +28136,25 @@
      "21,5 x 17 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Materiaali",
+   "v": [
+    {
+     "sku": "HA-POSVEN-BOR-SAS24620P",
+     "o": "Mänty",
+     "p": 22.9
+    },
+    {
+     "sku": "HA-POSVEN-CED-SAS24620D",
+     "o": "Setri",
+     "p": 25.9
+    },
+    {
+     "sku": "HA-POSVEN-OS-SAS24620A",
+     "o": "Haapa",
+     "p": 23.9
+    }
+   ]
   },
   {
    "h": "posuvna-ventilace-do-sauny-eliga-obdelnikoveho-tvaru-s-regulaci-prutoku-vzduchu",
@@ -27080,7 +28230,25 @@
      "14 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Materiaali",
+   "v": [
+    {
+     "sku": "HA-VENDISK-BOR-SAC24631P",
+     "o": "Mänty",
+     "p": 22.9
+    },
+    {
+     "sku": "HA-VENDISK-CED-SAC24631D",
+     "o": "Setri",
+     "p": 24.9
+    },
+    {
+     "sku": "HA-VENDISK-OS-SAC24631A",
+     "o": "Haapa",
+     "p": 24.9
+    }
+   ]
   },
   {
    "h": "elegantni-kruhova-ventilacni-mrizka-z-smrku",
@@ -33744,7 +34912,20 @@
      "1 L, 10 l"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "LACAFORM-CHEMOSAN-1L",
+     "o": "1 L",
+     "p": 25.9
+    },
+    {
+     "sku": "LACAFORM-CHEMOSAN-10L",
+     "o": "10 l",
+     "p": 197.9
+    }
+   ]
   },
   {
    "h": "profesionalni-cistic-parnich-kabin-lacaform-dampfbadreiniger-obsah-baleni-1-10-l",
@@ -33775,7 +34956,20 @@
      "1 L, 10 l"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "LACAFORM-DAMPFBADREINIGER-1L",
+     "o": "1 L",
+     "p": 14.9
+    },
+    {
+     "sku": "LACAFORM-DAMPFBADREINIGER-10L",
+     "o": "10 l",
+     "p": 120.9
+    }
+   ]
   },
   {
    "h": "profesionalni-cistic-sauny-lacaform-saunareiniger-obsah-baleni-1-10-l",
@@ -33806,7 +35000,20 @@
      "1 L, 10 l"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "LACAFORM-SAUNAREINIGER-1L",
+     "o": "1 L",
+     "p": 14.9
+    },
+    {
+     "sku": "LACAFORM-SAUNAREINIGER-10L",
+     "o": "10 l",
+     "p": 99.9
+    }
+   ]
   },
   {
    "h": "detska-osuska-luin-0-5-let-granitove-sed",
@@ -33947,7 +35154,20 @@
      "1–5 v, 5-10 let"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-PONDET-GRASE-1-5",
+     "o": "1–5 v",
+     "p": 91.9
+    },
+    {
+     "sku": "LUI-PONDET-GRASE-5-10",
+     "o": "5–10 v",
+     "p": 91.9
+    }
+   ]
   },
   {
    "h": "detska-poncho-osuska-luin-pastelove-ruzova",
@@ -33994,7 +35214,20 @@
      "1–5 v, 5-10 let"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-PONDET-PASTRUZ-1-5",
+     "o": "1–5 v",
+     "p": 91.9
+    },
+    {
+     "sku": "LUI-PONDET-PASTRUZ-5-10",
+     "o": "5–10 v",
+     "p": 91.9
+    }
+   ]
   },
   {
    "h": "detska-poncho-osuska-luin-perlove-seda",
@@ -34041,7 +35274,20 @@
      "1–5 v, 5-10 let"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-PONDET-PESED-1-5",
+     "o": "1–5 v",
+     "p": 77.9
+    },
+    {
+     "sku": "LUI-PONDET-PESED-5-10",
+     "o": "5–10 v",
+     "p": 77.9
+    }
+   ]
   },
   {
    "h": "detska-poncho-osuska-luin-piskova",
@@ -34088,7 +35334,20 @@
      "1–5 v, 5-10 let"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-PONDET-PIS-1-5",
+     "o": "1–5 v",
+     "p": 91.9
+    },
+    {
+     "sku": "LUI-PONDET-PIS-5-10",
+     "o": "5–10 v",
+     "p": 91.9
+    }
+   ]
   },
   {
    "h": "detska-poncho-osuska-luin-snehove-bila",
@@ -34135,7 +35394,20 @@
      "1–5 v, 5-10 let"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-PONDET-SNEBIL-1-5",
+     "o": "1–5 v",
+     "p": 77.9
+    },
+    {
+     "sku": "LUI-PONDET-SNEBIL-5-10",
+     "o": "5–10 v",
+     "p": 77.9
+    }
+   ]
   },
   {
    "h": "detsky-rucnik-luin-0-5-let-piskovy",
@@ -34229,7 +35501,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "REN-ZUPDET-KENNO-BEZCER-S-M",
+     "o": "S/M",
+     "p": 31.9
+    },
+    {
+     "sku": "REN-ZUPDET-KENNO-BEZCER-L-XL",
+     "o": "L/XL",
+     "p": 35.9
+    }
+   ]
   },
   {
    "h": "detsky-zupan-luin-3-12-let-granitove-sedy",
@@ -34275,7 +35560,25 @@
      "110, 130, 150"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-DETZUP-GRASE-110",
+     "o": "110",
+     "p": 96.9
+    },
+    {
+     "sku": "LUI-DETZUP-GRASE-130",
+     "o": "130",
+     "p": 96.9
+    },
+    {
+     "sku": "LUI-DETZUP-GRASE-150",
+     "o": "150",
+     "p": 96.9
+    }
+   ]
   },
   {
    "h": "detsky-zupan-luin-3-12-let-pastelove-ruzovy",
@@ -34321,7 +35624,25 @@
      "110, 130, 150"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-DETZUP-PASTRUZ-110",
+     "o": "110",
+     "p": 96.9
+    },
+    {
+     "sku": "LUI-DETZUP-PASTRUZ-130",
+     "o": "130",
+     "p": 96.9
+    },
+    {
+     "sku": "LUI-DETZUP-PASTRUZ-150",
+     "o": "150",
+     "p": 96.9
+    }
+   ]
   },
   {
    "h": "detsky-zupan-luin-3-12-let-piskovy",
@@ -34367,7 +35688,25 @@
      "110, 130, 150"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-DETZUP-PIS-110",
+     "o": "110",
+     "p": 96.9
+    },
+    {
+     "sku": "LUI-DETZUP-PIS-130",
+     "o": "130",
+     "p": 96.9
+    },
+    {
+     "sku": "LUI-DETZUP-PIS-150",
+     "o": "150",
+     "p": 96.9
+    }
+   ]
   },
   {
    "h": "detsky-zupan-luin-3-12-let-snehove-bily",
@@ -34413,7 +35752,25 @@
      "110, 130, 150"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-DETZUP-SNEBIL-110",
+     "o": "110",
+     "p": 82.9
+    },
+    {
+     "sku": "LUI-DETZUP-SNEBIL-130",
+     "o": "130",
+     "p": 82.9
+    },
+    {
+     "sku": "LUI-DETZUP-SNEBIL-150",
+     "o": "150",
+     "p": 82.9
+    }
+   ]
   },
   {
    "h": "damsky-saunovaci-kilt-rento-kenno-bezovo-cerny",
@@ -34632,7 +35989,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-KILTDAM-GRASE-S-M",
+     "o": "S/M",
+     "p": 95.9
+    },
+    {
+     "sku": "LUI-KILTDAM-GRASE-L-XL",
+     "o": "L/XL",
+     "p": 95.9
+    }
+   ]
   },
   {
    "h": "luxusni-damske-saunove-saty-luin-pastelove-ruzove",
@@ -34679,7 +36049,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-KILTDAM-PASTRUZ-S-M",
+     "o": "S/M",
+     "p": 110.9
+    },
+    {
+     "sku": "LUI-KILTDAM-PASTRUZ-L-XL",
+     "o": "L/XL",
+     "p": 110.9
+    }
+   ]
   },
   {
    "h": "luxusni-damske-saunove-saty-luin-piskove",
@@ -34726,7 +36109,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-KILTDAM-PIS-S-M",
+     "o": "S/M",
+     "p": 110.9
+    },
+    {
+     "sku": "LUI-KILTDAM-PIS-L-XL",
+     "o": "L/XL",
+     "p": 110.9
+    }
+   ]
   },
   {
    "h": "luxusni-damske-saunove-saty-luin-snehove-bile",
@@ -34773,7 +36169,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-KILTDAM-SNEBIL-S-M",
+     "o": "S/M",
+     "p": 94.9
+    },
+    {
+     "sku": "LUI-KILTDAM-SNEBIL-L-XL",
+     "o": "L/XL",
+     "p": 94.9
+    }
+   ]
   },
   {
    "h": "luxusni-pansky-saunovaci-kilt-luin-granitove-sedy",
@@ -34912,7 +36321,20 @@
      "230 g/m2"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "HUUM-KIMO-CER-S-M",
+     "o": "S/M",
+     "p": 152.9
+    },
+    {
+     "sku": "HUUM-KIMO-CER-L-XL",
+     "o": "L/XL",
+     "p": 152.9
+    }
+   ]
   },
   {
    "h": "moderni-damsky-vaflovy-kilt-veba-ze-100-bavlny-bily",
@@ -34957,7 +36379,25 @@
      "S, M, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-KILTDAM-RUMBA-BILA-S",
+     "o": "S",
+     "p": 29.9
+    },
+    {
+     "sku": "VEBA-KILTDAM-RUMBA-BILA-M",
+     "o": "M",
+     "p": 30.9
+    },
+    {
+     "sku": "VEBA-KILTDAM-RUMBA-BILA-L",
+     "o": "L",
+     "p": 33.9
+    }
+   ]
   },
   {
    "h": "moderni-damsky-vaflovy-kilt-veba-ze-100-bavlny-smetanovy",
@@ -35002,7 +36442,25 @@
      "S, M, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-KILTDAM-RUMBA-SMET-S",
+     "o": "S",
+     "p": 29.9
+    },
+    {
+     "sku": "VEBA-KILTDAM-RUMBA-SMET-M",
+     "o": "M",
+     "p": 30.9
+    },
+    {
+     "sku": "VEBA-KILTDAM-RUMBA-SMET-L",
+     "o": "L",
+     "p": 33.9
+    }
+   ]
   },
   {
    "h": "moderni-damsky-vaflovy-kilt-veba-ze-100-bavlny-sedy",
@@ -35049,7 +36507,25 @@
      "S, M, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-KILTDAM-RUMBA-SEDA-S",
+     "o": "S",
+     "p": 29.9
+    },
+    {
+     "sku": "VEBA-KILTDAM-RUMBA-SEDA-M",
+     "o": "M",
+     "p": 30.9
+    },
+    {
+     "sku": "VEBA-KILTDAM-RUMBA-SEDA-L",
+     "o": "L",
+     "p": 33.9
+    }
+   ]
   },
   {
    "h": "moderni-pansky-vaflovy-kilt-veba-ze-100-bavlny-bily",
@@ -35096,7 +36572,25 @@
      "M, L, XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-KILTPAN-RUMBA-BILA-M",
+     "o": "M",
+     "p": 28.9
+    },
+    {
+     "sku": "VEBA-KILTPAN-RUMBA-BILA-L",
+     "o": "L",
+     "p": 28.9
+    },
+    {
+     "sku": "VEBA-KILTPAN-RUMBA-BILA-XL",
+     "o": "XL",
+     "p": 28.9
+    }
+   ]
   },
   {
    "h": "moderni-pansky-vaflovy-kilt-veba-ze-100-bavlny-smetanovy",
@@ -35143,7 +36637,25 @@
      "M, L, XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-KILTPAN-RUMBA-SMET-M",
+     "o": "M",
+     "p": 28.9
+    },
+    {
+     "sku": "VEBA-KILTPAN-RUMBA-SMET-L",
+     "o": "L",
+     "p": 28.9
+    },
+    {
+     "sku": "VEBA-KILTPAN-RUMBA-SMET-XL",
+     "o": "XL",
+     "p": 28.9
+    }
+   ]
   },
   {
    "h": "moderni-pansky-vaflovy-kilt-veba-ze-100-bavlny-sedy",
@@ -35189,7 +36701,25 @@
      "M, L, XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-KILTPAN-RUMBA-SEDY-M",
+     "o": "M",
+     "p": 28.9
+    },
+    {
+     "sku": "VEBA-KILTPAN-RUMBA-SEDY-L",
+     "o": "L",
+     "p": 28.9
+    },
+    {
+     "sku": "VEBA-KILTPAN-RUMBA-SEDY-XL",
+     "o": "XL",
+     "p": 28.9
+    }
+   ]
   },
   {
    "h": "premiovy-damsky-saunovy-kilt-liebenstein-antracitovy",
@@ -35235,7 +36765,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LB-KILTD-ANTRACIT-S-M",
+     "o": "S/M",
+     "p": 44.9
+    },
+    {
+     "sku": "LB-KILTD-ANTRACIT-L-XL",
+     "o": "L/XL",
+     "p": 44.9
+    }
+   ]
   },
   {
    "h": "premiovy-damsky-saunovy-kilt-liebenstein-piskovy",
@@ -35282,7 +36825,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LB-KILTD-ANTRACIT-S-M-1",
+     "o": "S/M",
+     "p": 44.9
+    },
+    {
+     "sku": "LB-KILTD-ANTRACIT-L-XL-1",
+     "o": "L/XL",
+     "p": 44.9
+    }
+   ]
   },
   {
    "h": "premiovy-pansky-saunovy-kilt-liebenstein-antracitovy",
@@ -35587,7 +37143,30 @@
      "640 g/m2"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "VEBA-OSUSKA-GRAND-640-BILA-50x100",
+     "o": "50 x 100 cm",
+     "p": 17.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-GRAND-640-BILA-70x140",
+     "o": "70 x 140 cm",
+     "p": 35.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-GRAND-640-BILA-104x150",
+     "o": "104 x 150 cm",
+     "p": 50.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-GRAND-640-BILA-104x180",
+     "o": "104 x 180 cm",
+     "p": 64.9
+    }
+   ]
   },
   {
    "h": "kvalitni-frote-rucniky-osusky-veba-ze-100-bavlny-bile-450-g-m2",
@@ -35633,7 +37212,35 @@
      "450 g/m2"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "VEBA-RUCNIK-FORTE-BILA-30x50",
+     "o": "30 x 50 cm",
+     "p": 7.9
+    },
+    {
+     "sku": "VEBA-RUCNIK-FORTE-BILA-32x32",
+     "o": "32 x 32 cm",
+     "p": 6.9
+    },
+    {
+     "sku": "VEBA-RUCNIK-FORTE-BILA-50x100",
+     "o": "50 x 100 cm",
+     "p": 13.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-FORTE-BILA-70x140",
+     "o": "70 x 140 cm",
+     "p": 22.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-FORTE-BILA-104x150cm",
+     "o": "104 x 150 cm",
+     "p": 33.9
+    }
+   ]
   },
   {
    "h": "kvalitni-funkcni-rucnik-osuska-veba-prowell-bile",
@@ -35679,7 +37286,20 @@
      "500 g/m2"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "VEBA-RUCNIK-PROWELL-BILY-70x140",
+     "o": "70 x 140 cm",
+     "p": 20.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-PROWELL-BILA-70x180",
+     "o": "70 x 180 cm",
+     "p": 26.9
+    }
+   ]
   },
   {
    "h": "lneny-saunovy-rucnik-osuska-lapuan-kankurit-meri-svetle-bezove",
@@ -35719,7 +37339,20 @@
      "75x150 cm, 47x63 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "LAKA-RUCNIK-MERI-SVBEZ",
+     "o": "47x63 cm",
+     "p": 44.9
+    },
+    {
+     "sku": "LAKA-OSUSKA-MERI-SVBEZ",
+     "o": "75x150 cm",
+     "p": 104.9
+    }
+   ]
   },
   {
    "h": "lneny-saunovy-rucnik-osuska-lapuan-kankurit-meri-tmave-bezove",
@@ -35759,7 +37392,20 @@
      "75x150 cm, 47x63 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "LAKA-RUCNIK-MERI-TMBEZ",
+     "o": "47x63 cm",
+     "p": 44.9
+    },
+    {
+     "sku": "LAKA-OSUSKA-MERI-TMBEZ",
+     "o": "75x150 cm",
+     "p": 104.9
+    }
+   ]
   },
   {
    "h": "lneny-saunovy-rucnik-osuska-lapuan-kankurit-meri-tmave-sede",
@@ -35800,7 +37446,20 @@
      "75x150 cm, 47x63 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "LAKA-RUCNIK-MERI-TMSED",
+     "o": "47x63 cm",
+     "p": 44.9
+    },
+    {
+     "sku": "LAKA-OSUSKA-MERI-TMSED",
+     "o": "75x150 cm",
+     "p": 104.9
+    }
+   ]
   },
   {
    "h": "lneny-saunovy-rucnik-osuska-lapuan-kankurit-ruusu-sedozelena",
@@ -35843,7 +37502,20 @@
      "48x70 cm, 95x180 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "LAKA-RUCNIK-RUUSU-SEDOZEL-48x70",
+     "o": "48x70 cm",
+     "p": 31.9
+    },
+    {
+     "sku": "LAKA-OSUSKA-RUUSU-SEDOZEL-95x180",
+     "o": "95x180 cm",
+     "p": 105.9
+    }
+   ]
   },
   {
    "h": "lneny-saunovy-rucnik-osuska-lapuan-kankurit-ruusu-seda",
@@ -35886,7 +37558,20 @@
      "48x70 cm, 95x180 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "LAKA-RUCNIK-RUUSU-SEDA-48x70",
+     "o": "48x70 cm",
+     "p": 31.9
+    },
+    {
+     "sku": "LAKA-OSUSKA-RUUSU-SEDA-95x180",
+     "o": "95x180 cm",
+     "p": 105.9
+    }
+   ]
   },
   {
    "h": "luxusni-poncho-osuska-luin-granitove-seda",
@@ -35933,7 +37618,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-PONUNI-GRASE-S-M",
+     "o": "S/M",
+     "p": 124.9
+    },
+    {
+     "sku": "LUI-PONUNI-GRASE-L-XL",
+     "o": "L/XL",
+     "p": 144.9
+    }
+   ]
   },
   {
    "h": "luxusni-poncho-osuska-luin-pastelove-ruzova",
@@ -35979,7 +37677,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-PONUNI-PASTRUZ-S-M",
+     "o": "S/M",
+     "p": 124.9
+    },
+    {
+     "sku": "LUI-PONUNI-PASTRUZ-L-XL",
+     "o": "L/XL",
+     "p": 144.9
+    }
+   ]
   },
   {
    "h": "luxusni-poncho-osuska-luin-piskova",
@@ -36026,7 +37737,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-PONUNI-PIS-S-M",
+     "o": "S/M",
+     "p": 124.9
+    },
+    {
+     "sku": "LUI-PONUNI-PIS-L-XL",
+     "o": "L/XL",
+     "p": 144.9
+    }
+   ]
   },
   {
    "h": "luxusni-poncho-osuska-luin-snehove-bila",
@@ -36072,7 +37796,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-PONUNI-SNEBIL-S-M",
+     "o": "S/M",
+     "p": 105.9
+    },
+    {
+     "sku": "LUI-PONUNI-SNEBIL-L-XL",
+     "o": "L/XL",
+     "p": 123.9
+    }
+   ]
   },
   {
    "h": "luxusni-rucniky-osusky-luin-granitove-sede",
@@ -36119,7 +37856,40 @@
      "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-RUC-GRASE-30x30",
+     "o": "30x30cm",
+     "p": 13.9
+    },
+    {
+     "sku": "LUI-RUC-GRASE-30x50",
+     "o": "30x50cm",
+     "p": 16.9
+    },
+    {
+     "sku": "LUI-RUC-GRASE-50x80",
+     "o": "50x80cm",
+     "p": 30.9
+    },
+    {
+     "sku": "LUI-OSUS-GRASE-70x140",
+     "o": "70x140cm",
+     "p": 66.9
+    },
+    {
+     "sku": "LUI-OSUS-GRASE-100x150",
+     "o": "100x150cm",
+     "p": 76.9
+    },
+    {
+     "sku": "LUI-OSUS-GRASE-100x180",
+     "o": "100x180cm",
+     "p": 91.9
+    }
+   ]
   },
   {
    "h": "luxusni-rucniky-osusky-luin-pastelove-ruzove",
@@ -36166,7 +37936,40 @@
      "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-RUC-PASTRUZ-30x30",
+     "o": "30x30cm",
+     "p": 13.9
+    },
+    {
+     "sku": "LUI-RUC-PASTRUZ-30x50",
+     "o": "30x50cm",
+     "p": 16.9
+    },
+    {
+     "sku": "LUI-RUC-PASTRUZ-50x80",
+     "o": "50x80cm",
+     "p": 30.9
+    },
+    {
+     "sku": "LUI-OSUS-PASTRUZ-70x140",
+     "o": "70x140cm",
+     "p": 66.9
+    },
+    {
+     "sku": "LUI-OSUS-PASTRUZ-100x150",
+     "o": "100x150cm",
+     "p": 76.9
+    },
+    {
+     "sku": "LUI-OSUS-PASTRUZ-100x180",
+     "o": "100x180cm",
+     "p": 91.9
+    }
+   ]
   },
   {
    "h": "luxusni-rucniky-osusky-luin-perlove-sede",
@@ -36213,7 +38016,40 @@
      "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-RUC-PESED-30x30",
+     "o": "30x30cm",
+     "p": 13.9
+    },
+    {
+     "sku": "LUI-RUC-PESED-30x50",
+     "o": "30x50cm",
+     "p": 16.9
+    },
+    {
+     "sku": "LUI-RUC-PESED-50x80",
+     "o": "50x80cm",
+     "p": 30.9
+    },
+    {
+     "sku": "LUI-OSUS-PESED-70x140",
+     "o": "70x140cm",
+     "p": 66.9
+    },
+    {
+     "sku": "LUI-OSUS-PESED-100x150",
+     "o": "100x150cm",
+     "p": 76.9
+    },
+    {
+     "sku": "LUI-OSUS-PESED-100x180",
+     "o": "100x180cm",
+     "p": 91.9
+    }
+   ]
   },
   {
    "h": "luxusni-rucniky-osusky-luin-piskove",
@@ -36260,7 +38096,40 @@
      "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-RUC-PIS-30x30",
+     "o": "30x30cm",
+     "p": 13.9
+    },
+    {
+     "sku": "LUI-RUC-PIS-30x50",
+     "o": "30x50cm",
+     "p": 16.9
+    },
+    {
+     "sku": "LUI-RUC-PIS-50x80",
+     "o": "50x80cm",
+     "p": 30.9
+    },
+    {
+     "sku": "LUI-OSUS-PIS-70x140",
+     "o": "70x140cm",
+     "p": 66.9
+    },
+    {
+     "sku": "LUI-OSUS-PIS-100x150",
+     "o": "100x150cm",
+     "p": 76.9
+    },
+    {
+     "sku": "LUI-OSUS-PIS-100x180",
+     "o": "100x180cm",
+     "p": 91.9
+    }
+   ]
   },
   {
    "h": "luxusni-rucniky-osusky-luin-snehove-bile",
@@ -36307,7 +38176,40 @@
      "30x30cm, 30x50cm, 50x80cm, 70x140cm, 100x150cm, 100x180cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-RUC-SNEBIL-30x30",
+     "o": "30x30cm",
+     "p": 13.9
+    },
+    {
+     "sku": "LUI-RUC-SNEBIL-30x50",
+     "o": "30x50cm",
+     "p": 16.9
+    },
+    {
+     "sku": "LUI-RUC-SNEBIL-50x80",
+     "o": "50x80cm",
+     "p": 30.9
+    },
+    {
+     "sku": "LUI-OSUS-SNEBIL-70x140",
+     "o": "70x140cm",
+     "p": 66.9
+    },
+    {
+     "sku": "LUI-OSUS-SNEBIL-100x150",
+     "o": "100x150cm",
+     "p": 76.9
+    },
+    {
+     "sku": "LUI-OSUS-SNEBIL-100x180",
+     "o": "100x180cm",
+     "p": 91.9
+    }
+   ]
   },
   {
    "h": "luxusni-rucniky-osusky-luin-cerne",
@@ -36394,7 +38296,20 @@
      "210 g/m2"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "8756",
+     "o": "46 x 100 cm",
+     "p": 10.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-RUMBA-BILA-100x146",
+     "o": "100 x 146 cm",
+     "p": 23.9
+    }
+   ]
   },
   {
    "h": "moderni-vaflovy-rucnik-osuska-veba-ze-100-bavlny-smetanova",
@@ -36438,7 +38353,20 @@
      "210 g/m2"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "VEBA-RUCNIK-RUMBA-SMETAN-46x100",
+     "o": "46 x 100 cm",
+     "p": 10.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-RUMBA-SMETAN-100x146",
+     "o": "100 x 146 cm",
+     "p": 23.9
+    }
+   ]
   },
   {
    "h": "moderni-vaflovy-rucnik-osuska-veba-ze-100-bavlny-tmave-hneda",
@@ -36483,7 +38411,20 @@
      "210 g/m2"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "VEBA-RUCNIK-RUMBA-SMETAN-46x100-1",
+     "o": "46 x 100 cm",
+     "p": 10.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-RUMBA-SMETAN-100x146-1",
+     "o": "100 x 146 cm",
+     "p": 23.9
+    }
+   ]
   },
   {
    "h": "moderni-vaflovy-rucnik-osuska-veba-ze-100-bavlny-seda",
@@ -36527,7 +38468,20 @@
      "210 g/m2"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "VEBA-RUCNIK-RUMBA-SEDA-46x100",
+     "o": "46 x 100 cm",
+     "p": 10.9
+    },
+    {
+     "sku": "VEBA-OSUSKA-RUMBA-SEDA-100x146",
+     "o": "100 x 146 cm",
+     "p": 23.9
+    }
+   ]
   },
   {
    "h": "plazova-osuska-liebenstein-100x180-cm",
@@ -36731,7 +38685,20 @@
      "50x100cm, 70x200cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LB-RUCOSU-PISK-5ex100",
+     "o": "50x100cm",
+     "p": 21.9
+    },
+    {
+     "sku": "LB-RUCOSU-PISK-70x200",
+     "o": "70x200cm",
+     "p": 61.9
+    }
+   ]
   },
   {
    "h": "rucnik-osuska-z-organicke-bavlny-luin-pastelove-ruzovy",
@@ -36774,7 +38741,25 @@
      "50 x 70 cm, 70 x 140 cm, 100 x 180 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "LUI-ORGANRUCOSU-PASTRUZ-50x70",
+     "o": "50 x 70 cm",
+     "p": 25.9
+    },
+    {
+     "sku": "LUI-ORGANRUCOSU-PASTRUZ-70x140",
+     "o": "70 x 140 cm",
+     "p": 53.9
+    },
+    {
+     "sku": "LUI-ORGANRUCOSU-PASTRUZ-100x180",
+     "o": "100 x 180 cm",
+     "p": 76.9
+    }
+   ]
   },
   {
    "h": "rucnik-osuska-z-organicke-bavlny-luin-perlove-sedy",
@@ -36817,7 +38802,25 @@
      "50 x 70 cm, 70 x 140 cm, 100 x 180 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "LUI-ORGANRUCOSU-PESED-50x70",
+     "o": "50 x 70 cm",
+     "p": 25.9
+    },
+    {
+     "sku": "LUI-ORGANRUCOSU-PESED-70x140",
+     "o": "70 x 140 cm",
+     "p": 53.9
+    },
+    {
+     "sku": "LUI-ORGANRUCOSU-PESED-100x180",
+     "o": "100 x 180 cm",
+     "p": 76.9
+    }
+   ]
   },
   {
    "h": "sada-elegantnich-vaflovych-rucniku-huum-ovo-ze-100-bavlny-cerna",
@@ -37046,7 +39049,20 @@
      "0,15 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-RUCNIK-KENNO-BEZBIL-50x70",
+     "o": "50 x 70 cm",
+     "p": 19.9
+    },
+    {
+     "sku": "REN-RUCNIK-KENNO-BEZBIL-90x180",
+     "o": "90 x 180 cm",
+     "p": 32.9
+    }
+   ]
   },
   {
    "h": "saunovy-rucnik-osuska-rento-kenno-bezovo-cerne",
@@ -37093,7 +39109,20 @@
      "0,15 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-RUCNIK-KENNO-BEZCER-50x70",
+     "o": "50 x 70 cm",
+     "p": 19.9
+    },
+    {
+     "sku": "REN-RUCNIK-KENNO-BEZCER-90x180",
+     "o": "90 x 180 cm",
+     "p": 32.9
+    }
+   ]
   },
   {
    "h": "saunovy-rucnik-osuska-rento-kenno-tmave-hnede",
@@ -37139,7 +39168,20 @@
      "0,15 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-RUCNIK-KENNO-TMHNED-50x70",
+     "o": "50 x 70 cm",
+     "p": 19.9
+    },
+    {
+     "sku": "REN-RUCNIK-KENNO-TMHNED-90x180",
+     "o": "90 x 180 cm",
+     "p": 32.9
+    }
+   ]
   },
   {
    "h": "saunovy-rucnik-osuska-rento-kenno-tmave-modre",
@@ -37185,7 +39227,20 @@
      "0,15 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-RUCNIK-KENNO-TMMOD-50x70",
+     "o": "50 x 70 cm",
+     "p": 19.9
+    },
+    {
+     "sku": "REN-RUCNIK-KENNO-TMMOD-90x180",
+     "o": "90 x 180 cm",
+     "p": 32.9
+    }
+   ]
   },
   {
    "h": "saunovy-rucnik-osuska-rento-kenno-cerno-tmave-zelene",
@@ -37232,7 +39287,20 @@
      "0,15 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-RUCNIK-KENNO-CERTMZEL-50x70",
+     "o": "50 x 70 cm",
+     "p": 19.9
+    },
+    {
+     "sku": "REN-RUCNIK-KENNO-CERSED-90x180-1",
+     "o": "90 x 180 cm",
+     "p": 32.9
+    }
+   ]
   },
   {
    "h": "saunovy-rucnik-osuska-rento-kenno-cerno-sede",
@@ -37279,7 +39347,20 @@
      "0,15 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-RUCNIK-KENNO-CERSED-50x70",
+     "o": "50 x 70 cm",
+     "p": 19.9
+    },
+    {
+     "sku": "REN-RUCNIK-KENNO-CERSED-90x180",
+     "o": "90 x 180 cm",
+     "p": 32.9
+    }
+   ]
   },
   {
    "h": "saunove-pantofle-lapuan-kankurit-onni-bezove",
@@ -37321,7 +39402,20 @@
      "S, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LAKA-SAUNPANTONNI-BEZ-S",
+     "o": "S",
+     "p": 61.9
+    },
+    {
+     "sku": "LAKA-SAUNPANTONNI-BEZ-L",
+     "o": "L",
+     "p": 61.9
+    }
+   ]
   },
   {
    "h": "saunove-pantofle-lapuan-kankurit-onni-sede",
@@ -37363,7 +39457,20 @@
      "S, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LAKA-SAUNPANTONNI-SED-S",
+     "o": "S",
+     "p": 61.9
+    },
+    {
+     "sku": "LAKA-SAUNPANTONNI-SED-L",
+     "o": "L",
+     "p": 61.9
+    }
+   ]
   },
   {
    "h": "saunove-pantofle-luin-granitove-sede",
@@ -37405,7 +39512,25 @@
      "XS, S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-SAUNPANT-GRASE-XS",
+     "o": "XS",
+     "p": 50.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-GRASE-S-M",
+     "o": "S/M",
+     "p": 50.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-GRASE-L-XL",
+     "o": "L/XL",
+     "p": 50.9
+    }
+   ]
   },
   {
    "h": "saunove-pantofle-luin-pastelove-ruzove",
@@ -37447,7 +39572,25 @@
      "XS, S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-SAUNPANT-PASTRUZ-XS",
+     "o": "XS",
+     "p": 50.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-PASTRUZ-S-M",
+     "o": "S/M",
+     "p": 50.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-PASTRUZ-L-XL",
+     "o": "L/XL",
+     "p": 50.9
+    }
+   ]
   },
   {
    "h": "saunove-pantofle-luin-perlove-sede",
@@ -37489,7 +39632,25 @@
      "XS, S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-SAUNPANT-PESED-XS",
+     "o": "XS",
+     "p": 43.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-PESED-S-M",
+     "o": "S/M",
+     "p": 43.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-PESED-L-XL",
+     "o": "L/XL",
+     "p": 43.9
+    }
+   ]
   },
   {
    "h": "saunove-pantofle-luin-piskove",
@@ -37531,7 +39692,25 @@
      "XS, S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-SAUNPANT-PIS-XS",
+     "o": "XS",
+     "p": 50.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-PIS-S-M",
+     "o": "S/M",
+     "p": 50.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-PIS-L-XL",
+     "o": "L/XL",
+     "p": 50.9
+    }
+   ]
   },
   {
    "h": "saunove-pantofle-luin-snehove-bile",
@@ -37573,7 +39752,25 @@
      "XS, S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-SAUNPANT-SNEBIL-XS",
+     "o": "XS",
+     "p": 43.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-SNEBIL-S-M",
+     "o": "S/M",
+     "p": 43.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-SNEBIL-L-XL",
+     "o": "L/XL",
+     "p": 43.9
+    }
+   ]
   },
   {
    "h": "saunove-pantofle-luin-cerne",
@@ -37615,7 +39812,25 @@
      "XS, S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-SAUNPANT-CERN-XS",
+     "o": "XS",
+     "p": 43.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-CERN-S-M",
+     "o": "S/M",
+     "p": 43.9
+    },
+    {
+     "sku": "LUI-SAUNPANT-CERN-L-XL",
+     "o": "L/XL",
+     "p": 43.9
+    }
+   ]
   },
   {
    "h": "saunova-podlozka-lapuan-kankurit-metsa",
@@ -37652,7 +39867,20 @@
      "46x60 cm, 46x150 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "LAKA-SAUNSEDPODMETSA",
+     "o": "46 x 60 cm",
+     "p": 27.9
+    },
+    {
+     "sku": "LAKA-SAUNPODLEHMETSA",
+     "o": "46x150 cm",
+     "p": 52.9
+    }
+   ]
   },
   {
    "h": "saunova-podlozka-lapuan-kankurit-ruusu-seda",
@@ -37694,7 +39922,20 @@
      "60x150 cm, 60x60cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "LAKA-SAUNPODSEDRUUSU-SEDA",
+     "o": "60x60cm",
+     "p": 27.9
+    },
+    {
+     "sku": "LAKA-SAUNPODnLEZRUUSU-SEDA",
+     "o": "60x150 cm",
+     "p": 65.9
+    }
+   ]
   },
   {
    "h": "saunova-podlozka-rento-kenno-bezovo-bila",
@@ -37736,7 +39977,20 @@
      "50x60 cm, 60x160 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-SAUNSEDPOD-KENNO-BEZBIL",
+     "o": "50x60 cm",
+     "p": 13.9
+    },
+    {
+     "sku": "REN-SAUNPODnLEZ-KENNO-BEZBIL",
+     "o": "60x160 cm",
+     "p": 30.9
+    }
+   ]
   },
   {
    "h": "saunova-podlozka-rento-kenno-bezovo-cerna",
@@ -37778,7 +40032,20 @@
      "50x60 cm, 60x160 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-SAUNSEDPOD-KENNO-BEZCER",
+     "o": "50x60 cm",
+     "p": 13.9
+    },
+    {
+     "sku": "REN-SAUNPODnLEZ-KENNO-BEZCER",
+     "o": "60x160 cm",
+     "p": 30.9
+    }
+   ]
   },
   {
    "h": "saunova-podlozka-rento-kenno-tmave-hneda",
@@ -37820,7 +40087,20 @@
      "50x60 cm, 60x160 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-SAUNSEDPOD-KENNO-TMHNED",
+     "o": "50x60 cm",
+     "p": 13.9
+    },
+    {
+     "sku": "REN-SAUNPODnLEZ-KENNO-TMHNED",
+     "o": "60x160 cm",
+     "p": 30.9
+    }
+   ]
   },
   {
    "h": "saunova-podlozka-rento-kenno-tmave-modra",
@@ -37862,7 +40142,20 @@
      "50x60 cm, 60x160 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-SAUNSEDPOD-KENNO-TMMOD",
+     "o": "50x60 cm",
+     "p": 13.9
+    },
+    {
+     "sku": "REN-SAUNPODnLEZ-KENNO-TMMOD",
+     "o": "60x160 cm",
+     "p": 30.9
+    }
+   ]
   },
   {
    "h": "saunova-podlozka-rento-kenno-cerno-tmave-zelena",
@@ -37904,7 +40197,20 @@
      "50x60 cm, 60x160 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-SAUNSEDPOD-KENNO-CERTMZEL",
+     "o": "50x60 cm",
+     "p": 13.9
+    },
+    {
+     "sku": "REN-SAUNPODnLEZ-KENNO-CERTMZEL",
+     "o": "60x160 cm",
+     "p": 30.9
+    }
+   ]
   },
   {
    "h": "saunova-podlozka-rento-kenno-cerno-seda",
@@ -37946,7 +40252,20 @@
      "50x60 cm, 60x160 cm"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Mitat",
+   "v": [
+    {
+     "sku": "REN-SAUNSEDPOD-KENNO-CERSED",
+     "o": "50x60 cm",
+     "p": 13.9
+    },
+    {
+     "sku": "REN-SAUNPODnLEZ-KENNO-CERSED",
+     "o": "60x160 cm",
+     "p": 30.9
+    }
+   ]
   },
   {
    "h": "polstar-do-sauny-rento-xl-bezovo-cerny",
@@ -40160,7 +42479,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-BAMZUP-PESED-S-M",
+     "o": "S/M",
+     "p": 84.9
+    },
+    {
+     "sku": "LUI-BAMZUP-PESED-L-XL",
+     "o": "L/XL",
+     "p": 85.9
+    }
+   ]
   },
   {
    "h": "bambusovy-zupan-luin-piskovy",
@@ -40290,7 +42622,25 @@
      "XS, S, M, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-ZUP-NARVIKEVA14-BILA-S",
+     "o": "S",
+     "p": 89.9
+    },
+    {
+     "sku": "VEBA-ZUP-NARVIKEVA14-BILA-M",
+     "o": "M",
+     "p": 89.9
+    },
+    {
+     "sku": "VEBA-ZUP-NARVIKEVA14-BILA-L",
+     "o": "L",
+     "p": 95.9
+    }
+   ]
   },
   {
    "h": "kvalitni-damsky-frote-zupan-veba-ze-100-bavlny-bily",
@@ -40334,7 +42684,30 @@
      "XS, S, M, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-ZUP-NARVIKEVA4-BILA-XS",
+     "o": "XS",
+     "p": 89.9
+    },
+    {
+     "sku": "VEBA-ZUP-NARVIKEVA4-BILA-S",
+     "o": "S",
+     "p": 89.9
+    },
+    {
+     "sku": "VEBA-ZUP-NARVIKEVA4-BILA-M",
+     "o": "M",
+     "p": 89.9
+    },
+    {
+     "sku": "VEBA-ZUP-NARVIKEVA4-BILA-L",
+     "o": "L",
+     "p": 95.9
+    }
+   ]
   },
   {
    "h": "kvalitni-funkcni-zupan-veba-prowell-bily",
@@ -40380,7 +42753,35 @@
      "XS, S, M, L, XL, XXL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-ZUP-PROWELL-BILA-XS",
+     "o": "XS",
+     "p": 78.9
+    },
+    {
+     "sku": "VEBA-ZUP-PROWELL-BILA-S",
+     "o": "S",
+     "p": 78.9
+    },
+    {
+     "sku": "VEBA-ZUP-PROWELL-BILA-M",
+     "o": "M",
+     "p": 78.9
+    },
+    {
+     "sku": "VEBA-ZUP-PROWELL-BILA-L",
+     "o": "L",
+     "p": 83.9
+    },
+    {
+     "sku": "VEBA-ZUP-PROWELL-BILA-XL",
+     "o": "XL",
+     "p": 83.9
+    }
+   ]
   },
   {
    "h": "kvalitni-pansky-frote-zupan-veba-ze-100-bavlny-bily",
@@ -40424,7 +42825,30 @@
      "M, L, XL, XXL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-ZUP-NARVIKADAM4-BILA-M",
+     "o": "M",
+     "p": 96.9
+    },
+    {
+     "sku": "VEBA-ZUP-NARVIKADAM4-BILA-L",
+     "o": "L",
+     "p": 101.9
+    },
+    {
+     "sku": "VEBA-ZUP-NARVIKADAM4-BILA-XL",
+     "o": "XL",
+     "p": 101.9
+    },
+    {
+     "sku": "VEBA-ZUP-NARVIKADAM4-BILA-XXL",
+     "o": "XXL",
+     "p": 104.9
+    }
+   ]
   },
   {
    "h": "luxusni-zupan-luin-granitove-sedy",
@@ -40471,7 +42895,30 @@
      "S, M, L, XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-UNIZUP-GRASE-S",
+     "o": "S",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-GRASE-M",
+     "o": "M",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-GRASE-L",
+     "o": "L",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-GRASE-XL",
+     "o": "XL",
+     "p": 185.9
+    }
+   ]
   },
   {
    "h": "luxusni-zupan-luin-pastelove-ruzovy",
@@ -40517,7 +42964,35 @@
      "XS, S, M, L, XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-UNIZUP-PASTRUZ-XS",
+     "o": "XS",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PASTRUZ-S",
+     "o": "S",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PASTRUZ-M",
+     "o": "M",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PASTRUZ-L",
+     "o": "L",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PASTRUZ-XL",
+     "o": "XL",
+     "p": 185.9
+    }
+   ]
   },
   {
    "h": "luxusni-zupan-luin-cerny",
@@ -40564,7 +43039,25 @@
      "S, M, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-UNIZUP-CERN-S",
+     "o": "S",
+     "p": 157.9
+    },
+    {
+     "sku": "LUI-UNIZUP-CERN-M",
+     "o": "M",
+     "p": 157.9
+    },
+    {
+     "sku": "LUI-UNIZUP-CERN-L",
+     "o": "L",
+     "p": 157.9
+    }
+   ]
   },
   {
    "h": "luxusni-zupan-luin-piskovy",
@@ -40611,7 +43104,35 @@
      "XS, S, M, L, XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-UNIZUP-PIS-XS",
+     "o": "XS",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PIS-S",
+     "o": "S",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PIS-M",
+     "o": "M",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PIS-L",
+     "o": "L",
+     "p": 185.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PIS-XL",
+     "o": "XL",
+     "p": 185.9
+    }
+   ]
   },
   {
    "h": "luxusni-zupan-luin-snehove-bily",
@@ -40703,7 +43224,40 @@
      "XS, S, M, L, XL, XXL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-ZUP-RUMBA-BILA-XS",
+     "o": "XS",
+     "p": 72.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-BILA-S",
+     "o": "S",
+     "p": 72.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-BILA-M",
+     "o": "M",
+     "p": 72.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-BILA-L",
+     "o": "L",
+     "p": 75.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-BILA-XL",
+     "o": "XL",
+     "p": 75.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-BILA-XXL",
+     "o": "XXL",
+     "p": 78.9
+    }
+   ]
   },
   {
    "h": "moderni-vaflovy-zupan-veba-ze-100-bavlny-smetanovy",
@@ -40747,7 +43301,40 @@
      "XS, S, M, L, XL, XXL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-XS",
+     "o": "XS",
+     "p": 72.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-S",
+     "o": "S",
+     "p": 72.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-M",
+     "o": "M",
+     "p": 72.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-L",
+     "o": "L",
+     "p": 75.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-XL",
+     "o": "XL",
+     "p": 75.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-XXL",
+     "o": "XXL",
+     "p": 78.9
+    }
+   ]
   },
   {
    "h": "moderni-vaflovy-zupan-veba-ze-100-bavlny-sedy",
@@ -40792,7 +43379,40 @@
      "XS, S, M, L, XL, XXL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-XS-1",
+     "o": "XS",
+     "p": 72.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-S-1",
+     "o": "S",
+     "p": 72.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-M-1",
+     "o": "M",
+     "p": 72.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-L-1",
+     "o": "L",
+     "p": 75.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-XL-1",
+     "o": "XL",
+     "p": 75.9
+    },
+    {
+     "sku": "VEBA-ZUP-RUMBA-SMET-XXL-1",
+     "o": "XXL",
+     "p": 78.9
+    }
+   ]
   },
   {
    "h": "premiovy-damsky-saunovy-zupan-s-kapuci-liebenstein-antracitovy",
@@ -40839,7 +43459,25 @@
      "S, M, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LB-ZUPAN-ANTRACIT-S",
+     "o": "S",
+     "p": 90.9
+    },
+    {
+     "sku": "LB-ZUPAN-ANTRACIT-M",
+     "o": "M",
+     "p": 90.9
+    },
+    {
+     "sku": "LB-ZUPAN-ANTRACIT-L",
+     "o": "L",
+     "p": 90.9
+    }
+   ]
   },
   {
    "h": "premiovy-damsky-saunovy-zupan-s-kapuci-liebenstein-bily",
@@ -40886,7 +43524,25 @@
      "S, M, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LB-ZUPAN-BILY-S",
+     "o": "S",
+     "p": 90.9
+    },
+    {
+     "sku": "LB-ZUPAN-BILY-M",
+     "o": "M",
+     "p": 90.9
+    },
+    {
+     "sku": "LB-ZUPAN-BILY-L",
+     "o": "L",
+     "p": 90.9
+    }
+   ]
   },
   {
    "h": "saunovy-zupan-rento-kenno-bezovo-bily",
@@ -40933,7 +43589,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "REN-ZUPUNI-KENNO-BEZBIL-S-M",
+     "o": "S/M",
+     "p": 47.9
+    },
+    {
+     "sku": "REN-ZUPUNI-KENNO-BEZBIL-L-XL",
+     "o": "L/XL",
+     "p": 50.9
+    }
+   ]
   },
   {
    "h": "saunovy-zupan-rento-kenno-bezovo-cerny",
@@ -40980,7 +43649,25 @@
      "S/M, L/XL, XXL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "REN-ZUPUNI-KENNO-BEZCER-S-M",
+     "o": "S/M",
+     "p": 47.9
+    },
+    {
+     "sku": "REN-ZUPUNI-KENNO-BEZCER-L-XL",
+     "o": "L/XL",
+     "p": 50.9
+    },
+    {
+     "sku": "REN-ZUPUNI-KENNO-BEZCER-XXL",
+     "o": "XXL",
+     "p": 56.9
+    }
+   ]
   },
   {
    "h": "saunovy-zupan-rento-kenno-tmave-modry",
@@ -41025,7 +43712,20 @@
      "S/M, L/XL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "REN-ZUPUNI-KENNO-TMMOD-S-M",
+     "o": "S/M",
+     "p": 47.9
+    },
+    {
+     "sku": "REN-ZUPUNI-KENNO-TMMOD-L-XL",
+     "o": "L/XL",
+     "p": 50.9
+    }
+   ]
   },
   {
    "h": "saunovy-zupan-rento-kenno-cerno-tmave-zeleny",
@@ -41072,7 +43772,25 @@
      "S/M, L/XL, XXL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "REN-ZUPUNI-KENNO-CERTMZEL-S-M",
+     "o": "S/M",
+     "p": 47.9
+    },
+    {
+     "sku": "REN-ZUPUNI-KENNO-CERTMZEL-L-XL",
+     "o": "L/XL",
+     "p": 50.9
+    },
+    {
+     "sku": "REN-ZUPUNI-KENNO-CERTMZEL-XXL",
+     "o": "XXL",
+     "p": 56.9
+    }
+   ]
   },
   {
    "h": "saunovy-zupan-rento-kenno-cerno-sedy",
@@ -41119,7 +43837,25 @@
      "S/M, L/XL, XXL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "REN-ZUPUNI-KENNO-CERSED-S-M",
+     "o": "S/M",
+     "p": 47.9
+    },
+    {
+     "sku": "REN-ZUPUNI-KENNO-CERSED-L-XL",
+     "o": "L/XL",
+     "p": 50.9
+    },
+    {
+     "sku": "REN-ZUPUNI-KENNO-CERSED-XXL",
+     "o": "XXL",
+     "p": 56.9
+    }
+   ]
   },
   {
    "h": "wellsoft-damsky-zupan-veba-bily",
@@ -41163,7 +43899,35 @@
      "S, M, L, XL, XXL"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "VEBA-ZUP-WELSOFT-BILA-S",
+     "o": "S",
+     "p": 36.9
+    },
+    {
+     "sku": "VEBA-ZUP-WELSOFT-BILA-M",
+     "o": "M",
+     "p": 36.9
+    },
+    {
+     "sku": "VEBA-ZUP-WELSOFT-BILA-L",
+     "o": "L",
+     "p": 36.9
+    },
+    {
+     "sku": "VEBA-ZUP-WELSOFT-BILA-XL",
+     "o": "XL",
+     "p": 36.9
+    },
+    {
+     "sku": "VEBA-ZUP-WELSOFT-BILA-XXL",
+     "o": "XXL",
+     "p": 40.9
+    }
+   ]
   },
   {
    "h": "zupan-luin-luxusni-perlove-sedy",
@@ -41210,7 +43974,25 @@
      "S, M, L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Koko",
+   "v": [
+    {
+     "sku": "LUI-UNIZUP-PESED-S",
+     "o": "S",
+     "p": 157.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PESED-M",
+     "o": "M",
+     "p": 157.9
+    },
+    {
+     "sku": "LUI-UNIZUP-PESED-L",
+     "o": "L",
+     "p": 157.9
+    }
+   ]
   },
   {
    "h": "designovy-obklad-drop-z-cerneho-lepeneho-lameloveho-dreva",
@@ -45120,7 +47902,20 @@
      "1 L, 0,2L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "VIR-GUA-WHIRLPOOLANTIFOAM-0-2",
+     "o": "0,2L",
+     "p": 6.9
+    },
+    {
+     "sku": "VIR-GUA-WHIRLPOOLANTIFOAM-1",
+     "o": "1 L",
+     "p": 20.9
+    }
+   ]
   },
   {
    "h": "bezchlorovy-oxidacni-pripravek-guaa-oxi-0-8-1-3-3-2kg",
@@ -45151,7 +47946,25 @@
      "0,8 kg, 1,3 kg, 3,2 Kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Paino",
+   "v": [
+    {
+     "sku": "VIR-GUAa-OXI-0-8kg",
+     "o": "0,8 kg",
+     "p": 24.9
+    },
+    {
+     "sku": "VIR-GUAa-OXI-1-3kg",
+     "o": "1,3 kg",
+     "p": 37.9
+    },
+    {
+     "sku": "VIR-GUAa-OXI-3-2kg",
+     "o": "3,2 kg",
+     "p": 85.9
+    }
+   ]
   },
   {
    "h": "bezchlorovy-pripravek-pro-oxidaci-necistot-guaa-oxishock-1-3-3-2kg",
@@ -45182,7 +47995,20 @@
      "1,3 kg, 3,2 kg"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "VIR-GUAa-oxishock-1-3",
+     "o": "1,3 kg",
+     "p": 37.9
+    },
+    {
+     "sku": "VIR-GUAa-oxishock-3-2",
+     "o": "3,2 kg",
+     "p": 85.9
+    }
+   ]
   },
   {
    "h": "guaa-whirlpool-set-bezchlorova-sada-chemie-pro-virive-vany-2",
@@ -45263,7 +48089,20 @@
      "1 L, 3 L"
     ]
    ],
-   "hidden": false
+   "hidden": false,
+   "vo": "Tilavuus",
+   "v": [
+    {
+     "sku": "VIR-GUAa-whirpool-1",
+     "o": "1 L",
+     "p": 25.9
+    },
+    {
+     "sku": "VIR-GUAa-whirpool-3",
+     "o": "3 L",
+     "p": 70.9
+    }
+   ]
   },
   {
    "h": "sada-virivkove-chemie-drop-na-cca-3-az-4-mesice",
