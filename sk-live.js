@@ -34,7 +34,7 @@
   var buy = D.getElementById('buy');
   var m = location.pathname.match(/\/tuote\/([^\/]+)\.html$/);
   var ext = ''; try { if (D.referrer && new URL(D.referrer).hostname.replace(/^www\./, '') !== ownHost) ext = D.referrer; } catch (e) {}
-  send({ type: 'pv', path: location.pathname, handle: m ? decodeURIComponent(m[1]) : null, sku: buy ? buy.getAttribute('data-s') : null, ref: ext || null });
+  send({ type: 'pv', path: location.pathname, handle: m ? decodeURIComponent(m[1]) : null, sku: buy ? buy.getAttribute('data-s') : null, ref: ext || null, src: source() });
   if (buy) buy.addEventListener('click', function () { send({ type: 'atc', path: location.pathname, handle: buy.getAttribute('data-h'), sku: buy.getAttribute('data-s') }); });
   function cart() { try { return JSON.parse(get('sk_cart')) || []; } catch (e) { return []; } }
   function cartBody(type) {
@@ -92,6 +92,7 @@
     });
     checkoutPage(S);
     trustUI(S);
+    bizUI(S.biz);
     xmasTheme(S);
   }).catch(function () {});
 
@@ -245,6 +246,30 @@
       '<div>' + RETURN + '<span><b>14 vrk palautusoikeus</b>Rahat takaisin 14 päivässä</span></div>' +
       '<div>' + SHIELD + '<span><b>' + (installed ? '10 vuoden takuu' : 'Turvallinen ostos') + '</b>' + (installed ? 'Saunakeskuksen oma takuu' : 'Kuluttajansuojalain mukaiset oikeudet') + '</span></div>' +
       '<div>' + CHAT + '<span><b>Suomalainen asiakaspalvelu</b>Ma–pe 9–17, vastaus 24 h</span></div></div>';
+  }
+  /* company details from the admin panel (Settings › Business details): footer, contact page, checkout */
+  function bizUI(b) {
+    if (!b) return;
+    var parts = [b.legal, b.ytunnus ? 'Y-tunnus ' + b.ytunnus : '', b.phone ? 'puh. ' + b.phone : ''].filter(Boolean);
+    var fb = D.querySelector('footer.foot .fbot');
+    if (fb && parts.length && !D.querySelector('.fbiz')) {
+      var sp = D.createElement('span'); sp.className = 'fbiz'; sp.textContent = parts.join(' · ');
+      fb.insertBefore(sp, fb.firstChild.nextSibling);
+    }
+    var cp = D.querySelector('main.cpage ul');
+    if (cp && !cp.querySelector('.cbiz')) {
+      var rows = [];
+      if (b.phone) rows.push(['Puhelin', '<a href="tel:' + esc(b.phone.replace(/[^0-9+]/g, '')) + '">' + esc(b.phone) + '</a>']);
+      if (b.legal) rows.push(['Yritys', esc(b.legal)]);
+      if (b.ytunnus) rows.push(['Y-tunnus', esc(b.ytunnus)]);
+      rows.reverse().forEach(function (r) { var li = D.createElement('li'); li.className = 'cbiz'; li.innerHTML = r[0] + ': ' + r[1]; cp.insertBefore(li, cp.firstChild); });
+    }
+    if (b.legal || b.ytunnus) D.querySelectorAll('.tbox').forEach(function (tb) {
+      if (tb.querySelector('.tbiz')) return;
+      var p = D.createElement('p'); p.className = 'tbiz'; p.style.cssText = 'margin:10px 0 0;font-size:12.5px;color:#6a6f6c';
+      p.textContent = 'Myyjä: ' + [b.legal, b.ytunnus ? 'Y-tunnus ' + b.ytunnus : '', b.address].filter(Boolean).join(', ');
+      tb.appendChild(p);
+    });
   }
   function trustUI(S) {
     var st = D.createElement('style'); st.textContent = TRUST_CSS; D.head.appendChild(st);

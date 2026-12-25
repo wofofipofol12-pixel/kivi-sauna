@@ -2,7 +2,7 @@
 // newsletter, basket reminders.
 import { SHIP_COUNTRIES } from '../lib/countries.mjs';
 import crypto from 'node:crypto';
-import { q, ready, json, env, SITE, STORE, PRODUCTS, BY_SKU, configure, inventory, getSale, saleLive, priceOf, getSetting, orderNo, BOT, device, isEmail, imageUrl, esc, CUR, money } from '../lib/core.mjs';
+import { q, ready, json, env, SITE, STORE, PRODUCTS, BY_SKU, configure, inventory, getSale, saleLive, priceOf, getSetting, business, orderNo, BOT, device, isEmail, imageUrl, esc, CUR, money } from '../lib/core.mjs';
 import { stripeKeys, checkoutAccount, stripe, automaticTax, API_LATEST, payMethodsSetting } from '../lib/stripe.mjs';
 import { recordStripeSession } from '../lib/orders.mjs';
 import { sendTemplate, templateOn, telegram, tgEsc, adminLink } from '../lib/notify.mjs';
@@ -51,7 +51,7 @@ export default async (req, ctx) => {
 };
 
 async function stock() {
-  const [inv, sale, low, restock, keys, remind] = await Promise.all([inventory(), getSale(), getSetting('low_stock'), getSetting('auto_restock'), stripeKeys(), templateOn('reminder')]);
+  const [inv, sale, low, restock, keys, remind, biz] = await Promise.all([inventory(), getSale(), getSetting('low_stock'), getSetting('auto_restock'), stripeKeys(), templateOn('reminder'), business()]);
   const stockMap = {}, prices = {};
   for (const p of PRODUCTS) {
     const i = inv.get(p.sku);
@@ -60,6 +60,7 @@ async function stock() {
   }
   const live = saleLive(sale);
   return json({ stock: stockMap, prices, low: low == null ? 5 : Number(low), auto_restock: !!(restock && restock.on),
+    biz: biz.show && (biz.legal || biz.ytunnus || biz.phone) ? { legal: biz.legal, ytunnus: biz.ytunnus, phone: biz.phone, address: biz.address, email: biz.email } : null,
     sale: live ? { name: sale.name, pct: sale.pct, cats: sale.cats || {}, strike: !!sale.strike, theme: sale.theme || null, start: sale.start, end: sale.end } : null,
     pay: !!keys.secret, embedded: !!(keys.secret && keys.publishable), methods: keys.secret && keys.publishable ? await payMethods(keys.id) : [], remind, ads: STORE.google_ads_id ? STORE.google_ads_id + (STORE.google_ads_label ? '/' + STORE.google_ads_label : '') : '', ads_id: STORE.google_ads_id || '' }, 200,
     { 'cache-control': 'public, max-age=0, must-revalidate', 'netlify-cdn-cache-control': 'public, s-maxage=20, stale-while-revalidate=40' });
@@ -89,8 +90,9 @@ async function track(req, ctx) {
   if (type !== 'cart') {
     let ref = cut(b.ref, 300);
     try { if (ref && new URL(ref).hostname === new URL(SITE).hostname) ref = null; } catch { ref = null; }
-    await q(`INSERT INTO events (vid, type, path, handle, sku, ref, device, country) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-      [b.vid, type, cut(b.path, 300), cut(b.handle, 160), cut(b.sku, 80), ref, dev, country]);
+    const src = /^[a-z0-9_.:-]{1,80}$/i.test(b.src || '') ? b.src : null;
+    await q(`INSERT INTO events (vid, type, path, handle, sku, ref, device, country, src) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+      [b.vid, type, cut(b.path, 300), cut(b.handle, 160), cut(b.sku, 80), ref, dev, country, src]);
   }
   const kick = maybeKick().catch(() => {});
   if (ctx?.waitUntil) ctx.waitUntil(kick);

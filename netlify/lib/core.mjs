@@ -83,6 +83,8 @@ const SCHEMA = [
   `CREATE UNIQUE INDEX IF NOT EXISTS messages_ext ON messages (ext_id)`,
   `CREATE TABLE IF NOT EXISTS events (id bigserial PRIMARY KEY, ts timestamptz NOT NULL DEFAULT now(), vid text, type text, path text, handle text, sku text, ref text, device text, country text)`,
   `CREATE INDEX IF NOT EXISTS events_ts ON events (ts DESC)`,
+  `ALTER TABLE events ADD COLUMN IF NOT EXISTS src text`,
+  `ALTER TABLE orders ADD COLUMN IF NOT EXISTS refunded_cents int NOT NULL DEFAULT 0`,
   `CREATE INDEX IF NOT EXISTS events_vid ON events (vid, ts DESC)`,
   `CREATE TABLE IF NOT EXISTS carts (vid text PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), items jsonb NOT NULL DEFAULT '[]',
     value_cents int NOT NULL DEFAULT 0, checkout_at timestamptz, ordered_at timestamptz, device text, country text)`,
@@ -182,5 +184,16 @@ export const BOT = /bot|crawl|spider|slurp|headless|lighthouse|curl|wget|python|
 export function device(ua = '') {
   if (/ipad|tablet|kindle|silk/i.test(ua) || (/android/i.test(ua) && !/mobile/i.test(ua))) return 'tablet';
   return /mobi|iphone|android/i.test(ua) ? 'mobile' : 'desktop';
+}
+// Finnish business ID (Y-tunnus): 7 digits, dash, check digit (weights 7,9,10,5,8,4,2; mod 11)
+export function ytunnusOk(v) {
+  const m = /^(\d{7})-(\d)$/.exec(String(v || '').trim()); if (!m) return false;
+  const W = [7, 9, 10, 5, 8, 4, 2], r = m[1].split('').reduce((a, d, i) => a + Number(d) * W[i], 0) % 11;
+  if (r === 1) return false; return (r === 0 ? 0 : 11 - r) === Number(m[2]);
+}
+// company details typed by the owner in the panel (Settings › Business details); shown on the site
+export async function business() {
+  const b = (await getSetting('business')) || {};
+  return { legal: b.legal || '', ytunnus: b.ytunnus || '', phone: b.phone || '', address: b.address || STORE.address || '', email: STORE.email || '', show: b.show !== false };
 }
 export const isEmail = s => /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(String(s || ''));
