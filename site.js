@@ -16,10 +16,12 @@ function fmt(p){var s=p.toFixed(2).replace('.',',');return s.replace(/\B(?=(\d{3
 var root=document.querySelector('[data-root]');var R=root?root.getAttribute('data-root'):'';
 window.SK={get:get,put:put,fmt:fmt,root:R,add:function(it,q){var c=get(),f=c.filter(function(x){return (x.s||x.h)===(it.s||it.h)})[0];if(f)f.q+=q;else{it.q=q;c.push(it)}put(c);open();document.querySelectorAll('.cartbtn').forEach(function(x){x.classList.remove('hit');void x.offsetWidth;x.classList.add('hit')})}};
 var dr=document.getElementById('drawer');
-function open(){if(dr){dr.classList.add('open');dr.setAttribute('aria-hidden','false')}}
-function close(){if(dr){dr.classList.remove('open');dr.setAttribute('aria-hidden','true')}}
+var back=null;
+function open(){if(dr){if(!dr.classList.contains('open'))back=document.activeElement;dr.classList.add('open');dr.setAttribute('aria-hidden','false');dr.querySelector('.x').focus({preventScroll:true})}}
+function close(){if(dr&&dr.classList.contains('open')){if(back&&back.focus)back.focus({preventScroll:true});dr.classList.remove('open');dr.setAttribute('aria-hidden','true')}}
 document.querySelectorAll('[data-cart]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();open()})});
 dr&&dr.addEventListener('click',function(e){if(e.target.closest('.x')||e.target.classList.contains('sh'))close()});
+dr&&dr.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].filter.call(dr.querySelectorAll('button,a[href]'),function(x){return x.offsetParent}),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();if(B.classList.contains('open'))b.click()}});
 function line(it){
   var d=document.createElement('div');d.className='ci';
@@ -34,11 +36,12 @@ function line(it){
   pl.addEventListener('click',function(){var c=get();c.forEach(function(x){if((x.s||x.h)===(it.s||it.h))x.q+=1});put(c)});
   rm.addEventListener('click',function(){put(get().filter(function(x){return (x.s||x.h)!==(it.s||it.h)}))});
   q.appendChild(mi);q.appendChild(qs);q.appendChild(pl);q.appendChild(rm);m.appendChild(q);d.appendChild(m);
-  var p=document.createElement('div');p.style.fontWeight='700';p.textContent=(it.f?'alk. ':'')+fmt(it.p*it.q);d.appendChild(p);return d}
+  var p=document.createElement('div');p.className='cp';p.textContent=(it.f?'alk. ':'')+fmt(it.p*it.q);d.appendChild(p);return d}
 function render(){
   var c=get(),n=0,t=0;c.forEach(function(x){n+=x.q;t+=x.p*x.q});
   document.querySelectorAll('.cartbtn .n').forEach(function(e){e.textContent=n?n:'';if(n)e.removeAttribute('data-z');else e.setAttribute('data-z','')});
   document.querySelectorAll('[data-items]').forEach(function(box){box.textContent='';if(!c.length){var p=document.createElement('p');p.className='empty';p.textContent='Ostoskori on tyhjä.';box.appendChild(p)}c.forEach(function(x){box.appendChild(line(x))})});
+  document.querySelectorAll('[data-cnt]').forEach(function(e){e.textContent=n+(n===1?' tuote':' tuotetta')});
   document.querySelectorAll('[data-total]').forEach(function(e){e.textContent=fmt(t)});
   document.querySelectorAll('[data-need]').forEach(function(e){e.style.display=c.length?'':'none'});
   var ta=document.getElementById('tilaus-tuotteet');if(ta){ta.value=c.map(function(x){return x.q+' × '+x.n+' ('+x.s+') '+(x.f?'alkaen ':'')+fmt(x.p)}).join('\n')}
@@ -51,31 +54,37 @@ if(bb){var qi=document.getElementById('qty');
   bb.addEventListener('click',function(){var d=bb.dataset;SK.add({h:d.h,n:d.n,p:+d.p,f:d.f==='1',s:d.s,c:d.c?+d.c:undefined},Math.max(1,parseInt(qi.value,10)||1))})}
 /* ---- product gallery + full-screen view ---- */
 var th=[].slice.call(document.querySelectorAll('.th')),pim=document.getElementById('pimg'),pmain=pim&&pim.closest('.main'),cur=0;
-function show(i){if(!th.length)return;cur=(i+th.length)%th.length;var x=th[cur];pim.src=x.dataset.src;pmain.className='main '+(x.dataset.fit||'');th.forEach(function(y){y.classList.toggle('on',y===x)});var l=document.querySelector('.lb img');if(l)l.src=x.dataset.src}
-th.forEach(function(x,i){x.addEventListener('click',function(){show(i)})});
+var bento=document.querySelector('.bento');
+function show(i){if(!th.length)return;if(bento){cur=(i+th.length)%th.length;var b=document.querySelector('.lb img');if(b)b.src=th[cur].dataset.src;return}cur=(i+th.length)%th.length;var x=th[cur];pim.src=x.dataset.src;pmain.className='main '+(x.dataset.fit||'');th.forEach(function(y){y.classList.toggle('on',y===x)});var l=document.querySelector('.lb img');if(l)l.src=x.dataset.src}
+th.forEach(function(x,i){x.addEventListener('click',function(){show(i);if(bento)zoom(x.dataset.src)})});
 var ARR=function(d){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'};
-if(pmain)pmain.addEventListener('click',function(){
+if(pmain&&!bento)pmain.addEventListener('click',function(){zoom(pim.src)});
+function zoom(src){
   var d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Tuotekuva');
-  var i=document.createElement('img');i.src=pim.src;i.alt=pim.alt;d.appendChild(i);
+  var i=document.createElement('img');i.src=src;i.alt=pim.alt;d.appendChild(i);
   [['c','Sulje','m6 6 12 12M18 6 6 18',function(){d.close()}]].concat(th.length>1?[['p','Edellinen kuva','M15 5 8 12l7 7',function(){show(cur-1)}],['nx','Seuraava kuva','m9 5 7 7-7 7',function(){show(cur+1)}]]:[]).forEach(function(q){var k=document.createElement('button');k.type='button';k.className=q[0];k.setAttribute('aria-label',q[1]);k.innerHTML=ARR(q[2]);k.addEventListener('click',q[3]);d.appendChild(k)});
   d.addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft')show(cur-1);if(ev.key==='ArrowRight')show(cur+1)});
-  d.addEventListener('close',function(){d.remove()});document.body.appendChild(d);d.showModal()});
+  d.addEventListener('close',function(){d.remove()});document.body.appendChild(d);d.showModal()}
 /* ---- buy bar: price and button stay reachable once the main button has scrolled away ---- */
 if(bb){(function(){
   var pr=document.querySelector('.info .price'),h1=document.querySelector('.info h1'),bar=document.createElement('div');bar.className='bbar';bar.setAttribute('aria-hidden','true');bar.inert=true;
   bar.innerHTML='<div class="in"><img alt=""><div class="bt"><span></span><b></b></div><button type="button" class="btn pri">Lisää ostoskoriin</button></div>';
   bar.querySelector('img').src=pim?pim.src:'';bar.querySelector('.bt span').textContent=h1.textContent;
-  var pb=bar.querySelector('b');function sync(){pb.innerHTML=pr.innerHTML}sync();new MutationObserver(sync).observe(pr,{childList:true,subtree:true,characterData:true});
-  bar.querySelector('button').addEventListener('click',function(){bb.click()});B.appendChild(bar);B.classList.add('has-buy');
-  new IntersectionObserver(function(es){var on=!es[0].isIntersecting&&es[0].boundingClientRect.top<innerHeight;if(es[0].boundingClientRect.top>0&&!es[0].isIntersecting)on=innerWidth<1000;bar.classList.toggle('on',on);bar.inert=!on;bar.setAttribute('aria-hidden',!on)}).observe(bb)})()}
+  var pb=bar.querySelector('b');function sync(){pb.innerHTML=pr.innerHTML;document.querySelectorAll('[data-price]').forEach(function(x){x.innerHTML=pr.innerHTML})}sync();new MutationObserver(sync).observe(pr,{childList:true,subtree:true,characterData:true});
+  var go=bar.querySelector('button'),cfg=document.querySelector('.cfg');function early(){return cfg&&cfg.getBoundingClientRect().top>innerHeight*.4}
+  function lab(){go.textContent=early()?'Valitse varusteet':'Lisää ostoskoriin'}if(cfg){lab();addEventListener('scroll',lab,{passive:true})}
+  go.addEventListener('click',function(){if(early())cfg.scrollIntoView({behavior:'smooth'});else bb.click()});B.appendChild(bar);B.classList.add('has-buy');
+  function place(){var q=bb.getBoundingClientRect(),on=q.bottom<0||q.top>innerHeight&&innerWidth<1000;bar.classList.toggle('on',on);bar.inert=!on;bar.setAttribute('aria-hidden',!on)}place();addEventListener('scroll',place,{passive:true});addEventListener('resize',place)})()}
 /* ---- product cards (search results, catalogue grid, heater calculator share this) ---- */
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 SK.card=function(p,cls){
   var a=el('a','pcard'+(cls?' '+cls:''));a.href=R+'tuote/'+encodeURIComponent(p.h)+'.html';if(p.g)a.dataset.alt=p.g;
   var f=el('div','ph'+(p.x?' photo':'')),im=el('img');im.loading='lazy';im.src=R+'img/p/'+encodeURIComponent(p.h)+'/1.webp';im.alt=p.n;im.width=400;im.height=400;f.appendChild(im);
-  if(!p.a)f.appendChild(el('span','tag no','Tilapäisesti loppu'));if(p.i)f.appendChild(el('span','tag ins','Sis. asennus · 10 v takuu'));
-  a.appendChild(f);a.appendChild(el('p','pb',p.b));a.appendChild(el('h3',null,p.n));
-  var pr=el('p','pp');if(p.f)pr.appendChild(el('small',null,'alkaen '));pr.appendChild(document.createTextNode(fmt(p.p)));a.appendChild(pr);return a};
+  if(!p.a)f.appendChild(el('span','tag no','Tilapäisesti loppu'));
+  a.appendChild(f);a.appendChild(el('p','pb',p.b));a.appendChild(el('h3',null,SK.name(p)));if(p.t)a.appendChild(el('p','pf',p.t));
+  var pr=el('p','pp');if(p.f)pr.appendChild(el('small',null,'alkaen '));pr.appendChild(document.createTextNode(fmt(p.p)));a.appendChild(pr);if(p.i)a.appendChild(el('p','pi','Sis. asennuksen ja 10 vuoden takuun'));return a};
+/* the brand has its own line on a card, so the name does not repeat it */
+SK.name=function(p){var n=p.n,b=p.b||'';if(b&&n.toLowerCase().indexOf(b.toLowerCase()+' ')===0){n=n.slice(b.length+1);n=n.charAt(0).toUpperCase()+n.slice(1)}return n};
 var prodP;SK.products=function(){return prodP||(prodP=fetch(R+'products.json').then(function(r){return r.json()}))};
 /* second photo on hover, loaded only when asked for */
 document.addEventListener('pointerover',function(e){if(e.pointerType==='touch')return;var a=e.target.closest&&e.target.closest('a.pcard[data-alt]');if(!a||a._alt||a.classList.contains('sm'))return;a._alt=1;

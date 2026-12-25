@@ -61,15 +61,50 @@ const HEADER = base.slice(base.indexOf('<div class="topbar">'), base.indexOf('</
 const FOOT = base.slice(base.indexOf('<footer class="foot">'), base.indexOf('</footer>') + '</footer>'.length) + '\n<script src="site.js"></script>\n';
 const ORDER = JSON.parse(base.match(/window\.ORDER=(\[.*?\]);/)[1]);
 
+const SUBS = JSON.parse(base.match(/window\.SUBS=(\{.*?\});/)[1]);
+
+// card texts: brand has its own line, so the name drops it; one line of facts people compare by
+const cardName = p => {
+  let n = p.n;
+  if (p.b && n.toLowerCase().startsWith(p.b.toLowerCase() + ' ')) { n = n.slice(p.b.length + 1); n = n[0].toUpperCase() + n.slice(1); }
+  return n;
+};
+const specOf = (p, k) => (p.spec.find(([x]) => x === k) || [])[1] || '';
+const num = x => String(x).replace('.', ',');
+// "207 cm, 247 cm" → [207, 247]; ranges and combined values are left out because they cannot be drawn or compared
+const cms = v => (!v || /[–/]/.test(v) ? [] : v.split(/,\s+/).map(x => parseFloat(x.replace(',', '.'))).filter(x => x > 0));
+// outer dimensions in cm: { w, d, h, round: 'barrel' | 'tub' | '', more: other lengths }
+function dims(p) {
+  const m = specOf(p, 'Mitat (L×S×K)').replace(/cm/g, '').split('x').map(x => parseFloat(x.trim().replace(',', '.')));
+  if (m.length === 3 && m.every(x => x > 0)) return { w: m[0], d: m[1], h: m[2], round: '', more: [] };
+  const L = cms(specOf(p, 'Pituus')), W = cms(specOf(p, 'Leveys')), D = cms(specOf(p, 'Syvyys')), H = cms(specOf(p, 'Korkeus')), O = cms(specOf(p, 'Halkaisija'));
+  if (O.length && L.length) return { w: O[0], d: L[0], h: O[0], round: 'barrel', more: L.slice(1) };
+  if (O.length && H.length) return { w: O[0], d: O[0], h: H[0], round: 'tub', more: O.slice(1) };
+  const d = D.length ? D : L;
+  if (W.length && d.length && H.length) return { w: W[0], d: d[0], h: H[0], round: '', more: d.slice(1) };
+  return null;
+}
+const seats = p => parseInt(specOf(p, 'Henkilömäärä'), 10) || 0;
+const BIG = new Set(['Saunat', 'Porealtaat ja kylpytynnyrit', 'Uima-altaat']);
+const isBig = p => !!p.i && BIG.has(p.c);
+function fact(p) {
+  if (isBig(p)) {
+    const s = seats(p), D = p.s === 'Vilvoittelu' ? null : dims(p);
+    return [s ? `${s} hlö` : '', D ? (D.round === 'tub' ? `⌀ ${num(D.w)} cm` : D.round === 'barrel' ? `⌀ ${num(D.w)} × ${[D.d, ...D.more].map(num).join('/')} cm` : `${num(D.w)} × ${[D.d, ...D.more].map(num).join('/')} cm`) : ''].filter(Boolean).join(' · ');
+  }
+  const kw = heaterKw(p), kg = specOf(p, 'Kivimäärä enint. (kg)');
+  if (!kw || !kw.length) return '';
+  return [kw.length > 1 ? `${num(kw[0])}–${num(kw[kw.length - 1])} kW` : `${num(kw[0])} kW`, /^\d+([.,]\d+)?$/.test(kg) ? `${kg} kg kiviä` : ''].filter(Boolean).join(' · ');
+}
+
 const depth1 = s => s.replace(/(href|src|action|data-src)="(?!https?:|mailto:|#|\/|data:|\.\.\/)([^"]*)"/g, '$1="../$2"');
 
 function card(p, cls = 'pcard', pre = '') {
   let tag = p.a ? '' : '<span class="tag no">Tilapäisesti loppu</span>';
-  if (p.i) tag += '<span class="tag ins">Sis. asennus · 10 v takuu</span>';
   const from = p.f ? '<small>alkaen </small>' : '';
   const im = p.img[0] || 'favicon.svg';
   const alt = p.img[1] ? ` data-alt="${FIT[p.img[1]] ? 2 : 1}"` : '';
-  return `<a class="${cls}" href="${pre}tuote/${p.h}.html"${alt}><div class="ph${FIT[im] ? ' photo' : ''}"><img loading="lazy" src="${pre}${im}" alt="${E(p.n)}" width="400" height="400">${tag}</div><p class="pb">${E(p.b)}</p><h3>${E(p.n)}</h3><p class="pp">${from}${fmt(p.p)}</p></a>`;
+  return `<a class="${cls}" href="${pre}tuote/${p.h}.html"${alt}><div class="ph${FIT[im] ? ' photo' : ''}"><img loading="lazy" src="${pre}${im}" alt="${E(p.n)}" width="400" height="400">${tag}</div><p class="pb">${E(p.b)}</p><h3>${E(cardName(p))}</h3>${fact(p) ? `<p class="pf">${E(fact(p))}</p>` : ''}<p class="pp">${from}${fmt(p.p)}</p>${p.i ? '<p class="pi">Sis. asennuksen ja 10 vuoden takuun</p>' : ''}</a>`;
 }
 
 const ICON_TOOL = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
@@ -92,15 +127,22 @@ const SERVICE = `<section class="svp" aria-label="Asennus ja takuu">
 // configurator (supplier customizations): component = pick one, addon = optional extras; groups can depend on earlier choices
 const czfmt = d => d ? `${d > 0 ? '+' : '−'}${String(Math.abs(d)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0€` : '';
 function czDefault(e) { return e.o.find(o => o.d === 0) || e.o[0]; }
-function cfgBox(p) {
-  const out = p.cz.map(e => {
-    const req = !!e.r, radio = e.t === 'c', def = req ? czDefault(e) : null;
+const isNone = o => /^Ilman /.test(o.l) && !o.d;
+const isHeater = e => /kiuastyyppi|^kiukaat$/i.test(e.l);
+function cfgGroups(p) {
+  // models that follow from the chosen heater type must be picked, so they get no "nothing chosen" row
+  const types = new Set(p.cz.filter(e => isHeater(e) && e.o.some(isNone)).map(e => e.g));
+  return p.cz.map(e => {
+    const none = e.o.find(isNone), model = e.t === 'c' && !e.r && (e.if || []).some(([g]) => types.has(g));
+    const radio = e.t === 'c', req = !!e.r || (radio && (!!none || model)), def = !radio && !e.r ? null : none || (model ? null : e.r ? czDefault(e) : null);
     const opts = (radio && !req ? [`<label class="co"><input type="radio" name="g${e.g}" value="" data-d="0" checked><span class="mk"></span><span class="cl">Ei valintaa</span></label>`] : []).concat(e.o.map(o =>
       `<label class="co"><input type="${radio ? 'radio' : 'checkbox'}" name="g${e.g}" value="${o.i}" data-d="${o.d}"${def === o ? ' checked' : ''}><span class="mk"></span><span class="cl">${E(o.l)}</span>` +
       (o.q ? `<input class="cq" type="number" min="1" max="20" value="1" aria-label="Määrä" data-q="${o.i}">` : '') + `<span class="cd">${czfmt(o.d)}</span></label>`));
-    return `<fieldset class="cg" data-g="${e.g}"${e.if ? ` data-if='${JSON.stringify(e.if)}' hidden` : ''}><legend>${E(e.l)}${req ? '' : ' <em>(valinnainen)</em>'}</legend>${e.n ? `<p class="cn">${E(e.n)}</p>` : ''}<div class="copts">${opts.join('')}</div></fieldset>`;
-  });
-  return `<section class="cfg" aria-label="Valitse mallit ja varusteet"><p class="ch">Valitse malli ja varusteet</p>${out.join('')}<div class="csumbox" aria-live="polite"><p class="sh">Sinun kokoonpanosi</p><ul></ul><div class="st"><span>Yhteensä</span><b></b></div><p class="csave"></p><button type="button" class="btn cbuy">Lisää ostoskoriin</button></div><p class="csum">Hinta päivittyy valintojesi mukaan. Lisävarusteiden hinnat sisältävät ALV:n.</p></section>`;
+    return `<fieldset class="cg" data-g="${e.g}"${types.has(e.g) ? ' data-type' : ''}${model ? ' data-model' : ''}${e.if ? ` data-if='${JSON.stringify(e.if)}' hidden` : ''}><legend>${E(e.l)}${model ? ' <em>(valitse malli)</em>' : e.r ? '' : ' <em>(valinnainen)</em>'}</legend>${e.n ? `<p class="cn">${E(e.n)}</p>` : ''}<div class="copts">${opts.join('')}</div></fieldset>`;
+  }).join('');
+}
+function cfgBox(p) {
+  return `<section class="cfg" aria-label="Valitse mallit ja varusteet"><p class="ch">Valitse malli ja varusteet</p>${cfgGroups(p)}<div class="csumbox" aria-live="polite"><p class="sh">Sinun kokoonpanosi</p><ul></ul><div class="st"><span>Yhteensä</span><b></b></div><p class="csave"></p><button type="button" class="btn cbuy">Lisää ostoskoriin</button></div><p class="csum">Hinta päivittyy valintojesi mukaan. Lisävarusteiden hinnat sisältävät ALV:n.</p></section>`;
 }
 function vsel(p, V) {
   return `<div class="vsel" data-o="${E(p.vo || 'Malli')}"><p class="vl">${E(p.vo || 'Malli')}: <b>${E(V[0].o)}</b></p><div class="vopts" role="radiogroup" aria-label="${E(p.vo || 'Malli')}">` +
@@ -113,6 +155,87 @@ const ACC = p => [
   ...(p.i ? [['Asennus ja takuu', 'Asennus sisältyy hintaan, ja saat Saunakeskuksen oman 10 vuoden takuun. <a class="lnk" href="takuu.html">Lue takuuehdot</a>']] : []),
   ['Kysyttävää?', `Vastaamme arkisin 24 tunnin kuluessa. <a class="lnk" href="ota-yhteytta.html?tuote=${E(p.sku)}">Kysy tästä tuotteesta</a>`],
 ].map(([q, a], k) => `<details${k ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+// the product drawn to scale next to a 180 cm person, from the outer dimensions in the spec
+function scaleDrawing(p) {
+  const D = p.s === 'Vilvoittelu' ? null : dims(p);
+  if (!D) return '';
+  const { w, d, h, round } = D, dx = round === 'tub' ? 0 : d * .42, dy = round === 'tub' ? 0 : d * .24;
+  const T = Math.max(180, h + dy), person = 62, X = person + 34, W = X + w + dx, f = n => n.toFixed(1);
+  const k = Math.min(400 / W, 270 / T), ox = (500 - W * k) / 2, oy = 330, sx = x => f(ox + x * k), sy = y => f(oy - y * k);
+  let shape;
+  if (round === 'tub') {
+    const rx = w / 2 * k, ry = rx * .24, cx = ox + (X + w / 2) * k, top = oy - h * k;
+    shape = `<path class="b" d="M${f(cx - rx)} ${f(top)}V${f(oy - ry)}A${f(rx)} ${f(ry)} 0 0 0 ${f(cx + rx)} ${f(oy - ry)}V${f(top)}"/><ellipse class="b" cx="${f(cx)}" cy="${f(top)}" rx="${f(rx)}" ry="${f(ry)}"/><ellipse class="l" cx="${f(cx)}" cy="${f(top)}" rx="${f(rx * .9)}" ry="${f(ry * .8)}"/>`;
+  } else {
+    const r = round === 'barrel' ? w / 2 : /kulmikas tynnyri/.test(p.n) ? w * .2 : 0;
+    const len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len; // normal pointing up and left
+    const box = (x, y, c) => `<rect class="${c}" x="${sx(x)}" y="${sy(y + h)}" width="${f(w * k)}" height="${f(h * k)}" rx="${f(r * k)}"/>`;
+    const ul = [X + r + nx * r, h - r + ny * r], lr = [X + w - r - nx * r, r - ny * r], pt = ([a, b]) => `${sx(a)} ${sy(b)}`, bk = ([a, b]) => [a + dx, b + dy];
+    shape = box(X + dx, dy, 'b') + `<path class="fil" d="M${pt(ul)}L${pt(bk(ul))}L${pt(bk(lr))}L${pt(lr)}Z"/><path class="l" d="M${pt(ul)}L${pt(bk(ul))}M${pt(lr)}L${pt(bk(lr))}${r ? '' : `M${pt([X + w, h])}L${pt(bk([X + w, h]))}`}"/>` + box(X, 0, 'b');
+  }
+  const man = `<g transform="translate(${sx(person / 2)} ${sy(0)}) scale(${(k * 1.8).toFixed(3)})"><path class="man" d="M0-100a7.2 7.2 0 1 1 0 14.4 7.2 7.2 0 0 1 0-14.4zM-5-83.500H5q8 0 8.600 8L15.500-48q0 3-2.600 3-2.400 0-2.800-3L8.200-66V-3q0 3-3.500 3T1.200-3L.8-44H-.8L-1.200-3q0 3-3.500 3T-8.200-3V-66l-1.900 18q-.4 3-2.800 3-2.600 0-2.600-3l1.900-27.500q.6-8 8.600-8z"/></g>`;
+  const t = (x, y, s, a = 'middle') => `<text x="${f(x)}" y="${f(y)}" text-anchor="${a}">${s}</text>`;
+  const mid = ox + (X + w / 2) * k;
+  const lab = t(mid, 356, `${round ? '⌀ ' : ''}${num(w)} cm`) + t(ox + person / 2 * k, 356, '180 cm') +
+    (round === 'tub' ? t(ox + (X + w) * k + 10, oy - h * k / 2, `${num(h)} cm`, 'start') : t(ox + (X + w + dx / 2) * k + 14, oy - dy * k / 2 + 14, `${num(d)} cm`, 'start') + (round ? '' : t(ox + (X + w / 2 + dx) * k, oy - (h + dy) * k - 12, `korkeus ${num(h)} cm`)));
+  const more = D.more.length ? (round === 'tub' ? `Kuvassa ⌀ ${num(w)} cm, muut koot ⌀ ${D.more.map(num).join(', ')} cm` : `Kuvassa pituus ${num(d)} cm, muut pituudet ${D.more.map(num).join(', ')} cm`) : 'Ulkomitat oikeassa mittakaavassa';
+  return `<figure class="scale"><svg viewBox="-24 0 560 372" role="img" aria-label="${E(`Mittapiirros: ${num(w)} × ${num(d)} × ${num(h)} cm, vieressä 180 cm pitkä henkilö`)}"><path class="g" d="M-4 330H516"/>${shape}${man}${lab}</svg><figcaption>${more}</figcaption></figure>`;
+}
+
+// saunas, hot tubs and pools: pictures and size first, then the choices next to a live summary
+const GROUPS = [['Mitat ja tila', /mita|pituus|leveys|syvyys|korkeus|halkaisija|tilavuus|henkil|veden m|vesim/i], ['Tekniikka', /jännite|teho|lämmity|asennus|sijoitus/i], ['Toimitus', /toimitus|pakkau/i]];
+function specGroups(p) {
+  const rows = [...(p.b ? [['Merkki', p.b]] : []), ...p.spec], put = [[], [], [], []];
+  for (const r of rows) { const i = /pakkau|toimitus/i.test(r[0]) ? 2 : GROUPS.findIndex(([, re]) => re.test(r[0])); put[i < 0 ? 3 : i].push(r); }
+  put[2].push(['Tuotekoodi', p.v && p.v.length ? p.v[0].sku : p.sku]); if (p.ean) put[2].push(['EAN', p.ean]);
+  return [[GROUPS[0][0], put[0]], ['Materiaali ja väri', put[3]], [GROUPS[1][0], put[1]], ['Toimitus ja tunnisteet', put[2]]].filter(([, r]) => r.length)
+    .map(([t, r]) => `<div><h3>${t}</h3><table class="spec">${r.map(([k, v]) => `<tr><th>${E(k)}</th><td${k === 'Tuotekoodi' ? ' class="sku"' : ''}>${E(v)}</td></tr>`).join('')}</table></div>`).join('');
+}
+function bigBody(p, { imgs, avail, V, CZ, pre, note, buy, crumbs, rel }) {
+  const D = dims(p), draw = scaleDrawing(p), s = seats(p);
+  const shots = [...imgs].sort((a, b) => !!FIT[b] - !!FIT[a]).slice(0, 4).map((im, k) => `<button type="button" class="th ${fitClass(im)}" data-src="${im}" aria-label="Suurenna kuva ${k + 1}"><img${k ? ' loading="lazy"' : ' id="pimg" fetchpriority="high"'} src="${im}" alt="${k ? '' : E(p.n)}" width="1000" height="1000"></button>`).join('');
+  const heater = CZ && CZ.find(e => isHeater(e) && e.o.some(isNone));
+  const facts = [s ? ['Tilaa', `${s} hengelle`] : null, D ? ['Ulkomitat', D.round === 'tub' ? `⌀ ${num(D.w)} × ${num(D.h)} cm` : D.round === 'barrel' ? `⌀ ${num(D.w)} × ${[D.d, ...D.more].map(num).join('/')} cm` : `${num(D.w)} × ${[D.d, ...D.more].map(num).join('/')} × ${num(D.h)} cm`] : null,
+    specOf(p, 'Tilavuus') ? ['Tilavuus', specOf(p, 'Tilavuus').replace(/ L\b/g, ' l')] : specOf(p, 'Materiaali') ? ['Materiaali', specOf(p, 'Materiaali')] : null, heater ? ['Kiuas', 'Valitset itse'] : null, ['Asennus', 'Sisältyy hintaan'], ['Takuu', '10 vuotta']].filter(Boolean).slice(0, 6);
+  const side = (sum) => `<div class="oside"><div class="csumbox" aria-live="polite"><p class="sh">${CZ ? 'Sinun kokoonpanosi' : 'Tilaa asennettuna'}</p>${sum}${avail}${buy}</div><a class="ask" href="ota-yhteytta.html?tuote=${E(p.sku)}">Kysy tuotteesta →</a></div>`;
+  const lead = `<p class="lead">${E(p.d)}</p>${note}`;
+  const order = CZ ? `<section class="cfg bord" id="tilaa" aria-label="Valitse mallit ja varusteet"><div class="bl">${lead}<h2 class="ch">Kokoa omasi</h2>${cfgGroups(p)}<p class="csum">Hinta päivittyy valintojesi mukaan. Lisävarusteiden hinnat sisältävät ALV:n.</p></div>${side('<ul></ul><div class="st"><span>Yhteensä</span><b></b></div><p class="csave"></p>')}</section>`
+    : `<section class="bord" id="tilaa"><div class="bl">${lead}${V ? vsel(p, V) : ''}</div>${side('<p class="bxp" data-price></p>')}</section>`;
+  return `<main class="in pd big">
+ ${crumbs}
+ <div class="info">
+  <div class="btop"><div><p class="bn">${E(p.b)}</p><h1>${E(cardName(p))}</h1></div><div class="bpr"><p class="price">${pre}${fmt(p.p)}</p><p class="vat">sis. ALV 25,5 %, toimituksen ja asennuksen</p></div></div>
+  <div class="bento n${Math.min(imgs.length, 4)}${draw ? ' dr' : ''}">${shots}${draw}</div>
+  <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
+  ${order}
+ </div>
+ ${SERVICE}
+ <section class="bspec"><h2>Tekniset tiedot</h2><div class="sg">${specGroups(p)}</div></section>
+ <section class="bspec acc"><h2>Toimitus ja palautus</h2>${ACC(p)}</section>
+ ${rel}
+</main>
+`;
+}
+
+// heaters with a separate control unit: say so before the buy button and show what fits next to it
+const isUnit = p => /ohjauskesku(s|ssarja)\b/i.test(p.n) && p.c === 'Kiukaat';
+const isStone = p => /kiuaskivet/i.test(p.n) && p.c === 'Kiukaat';
+function needs(p) {
+  if (p.c !== 'Kiukaat' || !heaterKw(p) || isUnit(p)) return '';
+  const own = f => prods.filter(x => x.b === p.b && f(x)), bio = p.s.startsWith('BIO');
+  const unit = specOf(p, 'Ohjauskeskus') === 'Erillinen ohjauskeskus', kg = specOf(p, 'Kivimäärä enint. (kg)');
+  if (!unit && !kg) return '';
+  const units = unit ? own(x => isUnit(x) && (/biosaun/i.test(x.n) === bio || x.s.startsWith('Kiuaskivet'))).sort((a, b) => a.p - b.p).slice(0, 2) : [];
+  const stones = kg ? own(isStone).slice(0, 1) : [], list = [...units, ...stones];
+  const ask = `<a class="lnk" href="ota-yhteytta.html?tuote=${E(p.sku)}">Kysy sopivuus</a>`;
+  return `<section class="need" aria-label="Tarvitset myös"><h2>Tarvitset myös</h2><ul>${unit ? `<li><b>Ohjauskeskus.</b> Tätä kiuasta käytetään erillisellä ohjauskeskuksella. ${units.length ? 'Alla saman merkin ohjauskeskuksia.' : '<a class="lnk" href="tuotteet.html?q=ohjauskeskus">Katso ohjauskeskukset</a>.'} ${ask}</li>` : ''}${kg ? `<li><b>Kiuaskivet,</b> enintään ${E(kg)} kg.${stones.length ? '' : ` <a class="lnk" href="${catlink('Kiukaat', 'Kiuaskivet ja kiuastarvikkeet')}">Katso kiuaskivet</a>`}</li>` : ''}</ul>${list.length ? `<div class="nl">${list.map(x => card(x, 'pcard sm')).join('')}</div>` : ''}</section>`;
+}
+// closest alternatives first: similar price, shared power, in stock
+function related(p) {
+  const kw = heaterKw(p) || [], sc = x => Math.abs(Math.log(x.p / p.p)) + (kw.length && !(heaterKw(x) || []).some(k => kw.includes(k)) ? 1 : 0) + (x.a ? 0 : .5) + (isUnit(x) !== isUnit(p) ? 3 : 0) + (x.s === p.s ? 0 : 5);
+  return prods.filter(x => x.c === p.c && x.h !== p.h).map(x => [sc(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
+}
 
 function page(title, descr, body, active, extraHead) {
   let head = HEAD.replace(/<title>.*?<\/title>/, `<title>${E(title)}</title>`)
@@ -142,8 +265,6 @@ for (const p of prods) {
   const CZ = Array.isArray(p.cz) && p.cz.length ? p.cz : null;
   const pre = p.f && !V && !CZ ? '<span class="from">alkaen</span> ' : '';
   const note = p.f && !V && !CZ ? '<p class="pnote">Hinta on edullisimman mallin hinta. Lopullinen hinta riippuu valitusta koosta, tehosta tai varustelusta – vahvistamme sen ennen maksua.</p>' : '';
-  let rel = prods.filter(x => x.c === p.c && x.s === p.s && x.h !== p.h).slice(0, 4);
-  if (rel.length < 4) rel = rel.concat(prods.filter(x => x.c === p.c && x.h !== p.h && !rel.includes(x)).slice(0, 4 - rel.length));
   const ld = { '@context': 'https://schema.org/', '@type': 'Product', name: p.n, description: p.d, image: imgs.map(im => `${SITE}/${im}`), sku: p.sku,
     brand: { '@type': 'Brand', name: p.b || 'Saunakeskus' },
     offers: { '@type': 'Offer', url, priceCurrency: 'EUR', price: Number(p.p).toFixed(2), availability: p.a ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
@@ -152,22 +273,25 @@ for (const p of prods) {
       hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'FI', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 14 } } };
   if (p.ean) ld.gtin13 = p.ean;
   const sub = p.s ? ` / <a href="${catlink(p.c, p.s)}">${E(p.s)}</a>` : '';
-  const body = `<main class="in pd">
- <nav class="crumbs"><a href="index.html">Etusivu</a> / <a href="${catlink(p.c)}">${E(p.c)}</a>${sub}</nav>
+  const crumbs = `<nav class="crumbs"><a href="index.html">Etusivu</a> / <a href="${catlink(p.c)}">${E(p.c)}</a>${sub}</nav>`;
+  const rel = `<div class="rel"><div class="shead"><h2>Samankaltaisia tuotteita</h2><a class="lnk" href="${catlink(p.c, p.s)}">Näytä kaikki</a></div><div class="prow">${related(p).map(x => card(x)).join('')}</div></div>`;
+  const buy = `<div class="buyrow"><div class="qty"><button type="button" data-d="-1" aria-label="Vähemmän">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Määrä"><button type="button" data-d="1" aria-label="Enemmän">+</button></div>
+   <button class="btn pri" id="buy" data-h="${E(p.h)}" data-n="${E(V ? `${p.n} – ${V[0].o}` : p.n)}" data-p="${Number(V ? V[0].p : p.p).toFixed(2)}" data-f="${p.f && !V && !CZ ? 1 : 0}" data-s="${E(V ? V[0].sku : p.sku)}"${V || CZ ? ` data-base="${E(p.n)}"` : ''}>Lisää ostoskoriin</button></div>`;
+  const body = isBig(p) ? bigBody(p, { imgs, avail, V, CZ, pre, note, buy, crumbs, rel }) : `<main class="in pd">
+ ${crumbs}
  <div class="pd2">
   <div class="gal"><button type="button" class="main ${fitClass(imgs[0])}" style="view-transition-name:pimg" aria-label="Suurenna kuva"><img id="pimg" src="${imgs[0]}" alt="${E(p.n)}" width="1000" height="1000" fetchpriority="high"><span class="zm" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button><div class="thumbs">${thumbs}</div></div>
   <div class="info">
    <p class="bn">${E(p.b)}</p><h1>${E(p.n)}</h1>
    <p class="price">${pre}${fmt(p.p)}</p><p class="vat">sis. ALV 25,5 % · Toimitus Manner-Suomeen 0,00 €</p>${note}${V ? vsel(p, V) : ''}${CZ ? cfgBox(p) : ''}
    <p class="lead">${E(p.d)}</p>${avail}
-   <div class="buyrow"><div class="qty"><button type="button" data-d="-1" aria-label="Vähemmän">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Määrä"><button type="button" data-d="1" aria-label="Enemmän">+</button></div>
-   <button class="btn pri" id="buy" data-h="${E(p.h)}" data-n="${E(V ? `${p.n} – ${V[0].o}` : p.n)}" data-p="${Number(V ? V[0].p : p.p).toFixed(2)}" data-f="${p.f && !V && !CZ ? 1 : 0}" data-s="${E(V ? V[0].sku : p.sku)}"${V || CZ ? ` data-base="${E(p.n)}"` : ''}>Lisää ostoskoriin</button></div>
+   ${needs(p)}${buy}
    <a class="ask" href="ota-yhteytta.html?tuote=${E(p.sku)}">Kysy tuotteesta →</a>${p.i ? SERVICE : ''}
    <ul class="perks">${p.i ? '<li>Toimitus- ja asennusaika sovitaan kanssasi tilauksen vahvistuksen jälkeen</li><li>Toimitus rahtina kotiovelle ja asennus paikan päällä</li>' : '<li>Käsittely 1–2 arkipäivää, kuljetus 2–5 arkipäivää</li>'}<li>Toimitus Manner-Suomeen 0,00 €</li><li>14 vuorokauden palautusoikeus</li></ul>
   </div>
  </div>
  <div class="pdsec"><div><h2>Tekniset tiedot</h2><table class="spec">${spec}</table></div><div class="acc"><h2>Toimitus ja palautus</h2>${ACC(p)}</div></div>
- <div class="rel"><div class="shead"><h2>Samankaltaisia tuotteita</h2><a class="lnk" href="${catlink(p.c, p.s)}">Näytä kaikki</a></div><div class="prow">${rel.map(x => card(x)).join('')}</div></div>
+ ${rel}
 </main>
 `;
   const extra = `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
@@ -175,7 +299,18 @@ for (const p of prods) {
 }
 
 // ---------- products.json (storefront catalogue) ----------
-wr('products.json', JSON.stringify(prods.map(p => ({ h: p.h, k: p.sku, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, ...(FIT[p.img[0]] ? { x: 1 } : {}), ...(p.img[1] ? { g: FIT[p.img[1]] ? 2 : 1 } : {}), ...(heaterKw(p) ? { kw: heaterKw(p) } : {}), ...(p.v ? { v: p.v.map(v => [v.sku, Number(v.p)]) } : {}), a: !!p.a, i: p.i ? 1 : 0 }))));
+// Default order of the shop: main products of each category first, real photos and available ones ahead, brands taking turns.
+const shopOrder = [];
+for (const c of ORDER) for (const s of [...(SUBS[c] || []), null]) {
+  const pool = prods.filter(p => p.c === c && (s ? p.s === s : !(SUBS[c] || []).includes(p.s)));
+  for (const late of [false, true]) {
+    const by = new Map();
+    for (const p of pool.filter(x => (isUnit(x) && x.s !== 'Kiuaskivet ja kiuastarvikkeet' || !x.a) === late).sort((a, b) => !!FIT[b.img[0]] - !!FIT[a.img[0]])) by.set(p.b, [...(by.get(p.b) || []), p]);
+    for (let q = [...by.values()]; q.length; q = q.filter(l => l.length)) for (const l of q) shopOrder.push(l.shift());
+  }
+}
+for (const p of prods) if (!shopOrder.includes(p)) shopOrder.push(p);
+wr('products.json', JSON.stringify(shopOrder.map(p => ({ h: p.h, k: p.sku, n: p.n, b: p.b, c: p.c, s: p.s, p: Number(p.p), f: !!p.f, ...(FIT[p.img[0]] ? { x: 1 } : {}), ...(p.img[1] ? { g: FIT[p.img[1]] ? 2 : 1 } : {}), ...(heaterKw(p) ? { kw: heaterKw(p) } : {}), ...(fact(p) ? { t: fact(p) } : {}), ...(isBig(p) && seats(p) ? { m: seats(p) } : {}), ...(p.v ? { v: p.v.map(v => [v.sku, Number(v.p)]) } : {}), a: !!p.a, i: p.i ? 1 : 0 }))));
 
 // ---------- Google Merchant feed ----------
 // Google product taxonomy ids (https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt)

@@ -118,7 +118,7 @@
     fx.forEach(function (fxi, n) { flakes += '<circle cx="' + fxi + '" cy="2" r="' + (n % 2 ? 1.8 : 2.4) + '" fill="#a9cbe0" style="animation-duration:' + (4.2 + n * .55).toFixed(2) + 's;animation-delay:' + (n * .7).toFixed(1) + 's"/>'; });
     var html = '<g class="xf">' + flakes + '</g>' +
       '<path class="xwire" d="M17 102 L58 66 L99 102" fill="none" stroke="#7a6a58" stroke-width="1" opacity=".55"/><g class="xl">' + lights + '</g>' +
-      '<g transform="translate(-3 7)"><g class="xhat"><path d="M119 48 C121 31 133 20 148 21 C157 22 164 28 169 37 C163 34 157 34 153 37 C152 41 153 45 154 48 Z" fill="#c8102e"/>' +
+      '<g transform="translate(-3 -2)"><g class="xhat"><path d="M119 48 C121 31 133 20 148 21 C157 22 164 28 169 37 C163 34 157 34 153 37 C152 41 153 45 154 48 Z" fill="#c8102e"/>' +
       '<path d="M127 30 C133 24 141 22 148 23" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>' +
       '<rect class="xbrim" x="115" y="45" width="42" height="10" rx="5" fill="#fbfaf7" stroke="#d9d4cc" stroke-width="1"/>' +
       '<circle class="xpom" cx="169" cy="38" r="5.5" fill="#fbfaf7" stroke="#d9d4cc" stroke-width="1"/></g></g>';
@@ -137,17 +137,16 @@
       '.xbar .in{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;position:relative}' +
       '.xbar b{color:#ffe6a3;font-weight:800}.xbar .xcd{display:inline-flex;gap:4px;font-variant-numeric:tabular-nums}.xbar .xcd span{background:rgba(0,0,0,.25);border-radius:6px;padding:2px 6px;min-width:22px;text-align:center}' +
       '.xbar a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:700}' +
-      '.xseal{position:absolute;right:max(4vw,28px);top:calc(var(--hh) + 34px);z-index:3;width:min(210px,24vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;' +
+      '.xseal{position:absolute;right:max(4vw,28px);top:calc(var(--hh) + 34px);z-index:3;width:min(168px,20vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;' +
       'background:radial-gradient(circle at 30% 25%,#c8323f,#8e1622 70%);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(232,196,106,.85),inset 0 0 0 9px rgba(0,0,0,.12);transform:rotate(-8deg);animation:xfloat 6s ease-in-out infinite}' +
       '@keyframes xfloat{0%,100%{transform:rotate(-8deg)}50%{transform:translateY(-8px) rotate(-5deg)}}' +
-      '.xseal .k{font:700 clamp(14px,1.3vw,18px)/1 Sofia Sans,sans-serif;color:#ffe6a3}' +
-      '.xseal .p{font:800 clamp(60px,7vw,98px)/.85 "Sofia Cond",sans-serif;margin:4px 0 6px}' +
-      '.xseal .s{font:600 clamp(13px,1.05vw,15px)/1.3 Sofia Sans,sans-serif;opacity:.95;max-width:15ch;margin:0 auto}' +
+      '.xseal .k{font:700 clamp(13px,1.1vw,16px)/1 Sofia Sans,sans-serif;color:#ffe6a3}' +
+      '.xseal .p{font:800 clamp(46px,4.9vw,68px)/.85 "Sofia Cond",sans-serif;margin:4px 0 6px}' +
+      '.xseal .s{font:600 clamp(11.5px,.95vw,13.5px)/1.25 Sofia Sans,sans-serif;opacity:.95;max-width:15ch;margin:0 auto}' +
       '.xseal svg{display:block;margin:0 auto 6px}' +
-      '.hero .xcta{background:#a51d2b;color:#fff;border-color:#a51d2b}' +
       '.pcard .ph{position:relative}.xrib{position:absolute;left:10px;top:10px;z-index:2;background:#a51d2b;color:#fff;font:700 14px/1 Sofia Sans,sans-serif;padding:6px 8px;border-radius:4px}' +
       '.xnote{display:flex;align-items:center;gap:8px;margin:4px 0 0;color:#8e1622;font-weight:700;font-size:14px}' +
-      '#xsnow{position:absolute;inset:0;pointer-events:none;z-index:2}' +
+      '#xsnow{position:absolute;left:0;top:0;pointer-events:none;z-index:2}' +
       '@media(max-width:760px){.xseal{width:112px;right:12px;top:calc(var(--hh) + 12px);transform:rotate(-8deg);animation:none}.xseal .p{font-size:40px}.xseal .s,.xseal svg{display:none}.xseal .k{font-size:12px}.xbar{font-size:12px}.xbar .in{gap:4px 10px;padding-top:7px;padding-bottom:7px}.xbar .in>svg,.xbar a{display:none}.xbar .xcd span{padding:1px 5px;min-width:0}}' +
       '@media(prefers-reduced-motion:reduce){.xbar:before,.xseal{animation:none}}';
     D.head.appendChild(css);
@@ -162,7 +161,7 @@
     function tick() {
       var t = Math.max(0, end - new Date()), d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60, s2 = Math.floor(t / 1e3) % 60;
       var z = function (n) { return (n < 10 ? '0' : '') + n; };
-      cd.innerHTML = 'Päättyy <span>' + d + ' pv</span><span>' + z(h) + ' h</span><span>' + z(m) + ' min</span><span>' + z(s2) + ' s</span>';
+      cd.innerHTML = d > 0 ? 'Päättyy <span>' + d + ' pv</span><span>' + h + ' h</span>' : 'Päättyy <span>' + z(h) + ' h</span><span>' + z(m) + ' min</span><span>' + z(s2) + ' s</span>';
       if (t <= 0) location.reload();
     }
     tick(); setInterval(tick, 1000);
@@ -170,9 +169,9 @@
     var hero = D.querySelector('section.hero');
     if (hero && !hero.querySelector('.xseal')) {
       var seal = D.createElement('div'); seal.className = 'xseal';
-      seal.innerHTML = '<div>' + STAR + '<div class="k">' + esc(sale.name) + '</div><div class="p">−' + pct + '%</div><div class="s">kaikista tuotteista ' + dd + ' asti</div></div>';
+      seal.innerHTML = '<div><div class="k">' + esc(sale.name) + '</div><div class="p">−' + pct + '%</div><div class="s">kaikista tuotteista ' + dd + ' asti</div></div>';
       hero.appendChild(seal);
-      var cta = hero.querySelector('.cta a'); if (cta) { cta.classList.add('xcta'); }
+      
     }
     // product cards: corner ribbon
     function rib(a) { var ph = a.querySelector('.ph'); if (ph && !ph.querySelector('.xrib')) { var r = D.createElement('span'); r.className = 'xrib'; r.textContent = '−' + pct + ' %'; ph.appendChild(r); } }
@@ -186,18 +185,24 @@
     // product page: when the offer ends
     var vat = D.querySelector('.info .vat');
     if (vat && !D.querySelector('.xnote')) { var n = D.createElement('p'); n.className = 'xnote'; n.innerHTML = STAR + 'Joulutarjous voimassa ' + dd + ' asti'; vat.parentNode.insertBefore(n, vat.nextSibling); }
-    // light snowfall
+    // it snows outside the sauna window of the hero photo (the phone crop has no window)
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!hero) return;
+    if (!hero || innerWidth <= 760) return;
     var c = D.createElement('canvas'); c.id = 'xsnow'; c.setAttribute('aria-hidden', 'true'); hero.appendChild(c);
-    var x = c.getContext('2d'), W, H, flakes = [], N = innerWidth < 700 ? 35 : 70;
-    function size() { W = c.width = hero.clientWidth; H = c.height = hero.clientHeight; }
+    var x = c.getContext('2d'), W, H, flakes = [], N = 60;
+    var pane;
+    // window corners in the 2400 × 1602 photo, mapped like object-fit: cover at 50% 60%
+    function size() {
+      var sc = hero.querySelector('.scene') || hero, w = sc.clientWidth, h = sc.clientHeight, k = Math.max(w / 2400, h / 1602), ox = (w - 2400 * k) / 2, oy = (h - 1602 * k) * .6;
+      pane = [[0, 365], [380, 480], [380, 648], [0, 615]].map(function (q) { return [q[0] * k + ox, q[1] * k + oy]; });
+      W = c.width = Math.max(1, Math.ceil(pane[1][0])); H = c.height = Math.max(1, Math.ceil(pane[2][1]));
+    }
     size(); addEventListener('resize', size);
-    for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28 });
+    for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 1.7, v: .25 + Math.random() * .6, w: Math.random() * 6.28 });
     function frame() {
       if (!D.hidden) {
-        x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.85)'; 
-        flakes.forEach(function (f) { f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .4; if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; } x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); });
+        x.clearRect(0, 0, W, H); x.save(); x.beginPath(); pane.forEach(function (q, i) { x[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); x.clip(); x.fillStyle = 'rgba(255,255,255,.9)';
+        flakes.forEach(function (f) { f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .4; if (f.y > H + 5) { f.y = pane[0][1] - 5; f.x = Math.random() * W; } x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); }); x.restore();
       }
       requestAnimationFrame(frame);
     }
@@ -318,18 +323,21 @@
     var sku = buy.getAttribute('data-s'), base = buy.getAttribute('data-base') || buy.getAttribute('data-n'), baseP = parseFloat(buy.getAttribute('data-p'));
     var groups = box.querySelectorAll('.cg');
     function update() {
-      var chosen = {}, code = [], labels = [], extra = 0;
+      var chosen = {}, code = [], labels = [], extra = 0, typed = null;
+      box._missing = null;
       Array.prototype.forEach.call(groups, function (g) {
         var id = +g.getAttribute('data-g'), cond = g.getAttribute('data-if'), vis = true;
         if (cond) try { vis = JSON.parse(cond).every(function (c) { return (chosen[c[0]] || []).some(function (i) { return c[1].indexOf(i) >= 0; }); }); } catch (e) {}
         g.hidden = !vis; chosen[id] = [];
         if (!vis) return;
+        // a heater type only opens the model list below it: until a model is chosen no heater is included
+        if (g.hasAttribute('data-model')) { if (!g.querySelector('input:checked')) box._missing = box._missing || g; else if (typed) labels = labels.filter(function (x) { return x !== typed; }); }
         g.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (inp) {
           if (!inp.value) return;
           var oid = +inp.value, qi = g.querySelector('input[data-q="' + oid + '"]'), qn = qi ? Math.max(1, Math.min(20, parseInt(qi.value, 10) || 1)) : 1;
           chosen[id].push(oid); extra += (+inp.getAttribute('data-d') || 0) * qn;
           code.push(id + '.' + oid + (qn > 1 ? 'x' + qn : ''));
-          var l = inp.parentNode.querySelector('.cl'); if (l) labels.push(l.textContent + (qn > 1 ? ' ×' + qn : ''));
+          var l = inp.parentNode.querySelector('.cl'); if (l && (!/^Ilman /.test(l.textContent) || g.hasAttribute('data-type'))) { labels.push(l.textContent + (qn > 1 ? ' ×' + qn : '')); if (g.hasAttribute('data-type')) typed = l.textContent; }
         });
       });
       buy.setAttribute('data-s', code.length ? sku + '~' + code.join('_') : sku);
@@ -345,10 +353,12 @@
       var ul = sb.querySelector('ul'), tb = sb.querySelector('.st b'), sv = sb.querySelector('.csave'), rows = ['<li><span>' + esc(base) + '</span><span>' + fmt(Math.round(baseP * 100)) + '</span></li>'];
       Array.prototype.forEach.call(groups, function (g) {
         if (g.hidden) return;
+        if (g === box._missing) { rows.push('<li class="miss"><span>Kiuasmalli</span><span>valitse</span></li>'); return; }
         g.querySelectorAll('input:checked').forEach(function (inp) {
           if (!inp.value) return;
+          if (g.hasAttribute('data-type') && !/^Ilman /.test(inp.parentNode.querySelector('.cl').textContent)) return;
           var lab = inp.parentNode, qi = lab.querySelector('.cq'), q = qi ? Math.max(1, parseInt(qi.value, 10) || 1) : 1, cd = lab.querySelector('.cd');
-          rows.push('<li><span>' + esc(lab.querySelector('.cl').textContent) + (q > 1 ? ' ×' + q : '') + '</span><span>' + (cd && cd.textContent ? esc(cd.textContent) : 'sisältyy') + '</span></li>');
+          rows.push('<li><span>' + esc(lab.querySelector('.cl').textContent) + (q > 1 ? ' ×' + q : '') + '</span><span>' + (cd && cd.textContent ? esc(cd.textContent) : '') + '</span></li>');
         });
       });
       var html = rows.join(''); if (ul.innerHTML !== html) ul.innerHTML = html;
@@ -361,7 +371,14 @@
     }
     window.SK_CZSUM = sum;
     var cb = sb && sb.querySelector('.cbuy'); if (cb) cb.addEventListener('click', function () { buy.click(); });
-    function changed() { update(); var pe = D.querySelector('.info .price'); if (pe) { pe.classList.remove('bump'); void pe.offsetWidth; pe.classList.add('bump'); } }
+    // the basket never gets a sauna whose heater type is chosen but the model is not
+    D.addEventListener('click', function (e) {
+      var g = box._missing; if (!g || !e.target.closest || !e.target.closest('#buy, .cbuy')) return;
+      e.preventDefault(); e.stopPropagation();
+      if (!g.querySelector('.cneed')) { var m = D.createElement('p'); m.className = 'cneed'; m.setAttribute('role', 'alert'); m.textContent = 'Valitse kiuasmalli tai vaihda kohtaan ”Ilman kiuasta”.'; g.querySelector('legend').after(m); }
+      g.scrollIntoView({ block: 'center', behavior: 'smooth' }); g.querySelector('input').focus({ preventScroll: true });
+    }, true);
+    function changed() { box.querySelectorAll('.cneed').forEach(function (x) { x.remove(); }); update(); var pe = D.querySelector('.info .price'); if (pe) { pe.classList.remove('bump'); void pe.offsetWidth; pe.classList.add('bump'); } }
     box.addEventListener('change', changed); box.addEventListener('input', function (e) { if (e.target.classList.contains('cq')) changed(); });
     // a hidden group's radios go back to their default so a later re-show starts clean
     update();
