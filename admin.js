@@ -204,7 +204,7 @@
     var p = (location.hash || '#dashboard').slice(1).split('?')[0];
     if (!PAGES[p]) p = 'dashboard';
     stopTimer();
-    if (state.page !== p) state.ui = {};
+    if (state.page !== p) { state.ui = {}; if (typeof LV !== 'undefined') LV.seen = null; }
     var qs = new URLSearchParams((location.hash.split('?')[1]) || '');
     if (qs.get('open')) state.ui.open = qs.get('open');
     if (qs.get('q')) state.ui.q = qs.get('q');
@@ -309,21 +309,107 @@
     }
   };
 
+  /* ---------- Live: who is on the store right now ---------- */
+  var LV = { paused: false, sound: localStorage.getItem('sk_lv_sound') === '1', seen: null, every: 5000 };
+  var ccName = (function () { try { var d = new Intl.DisplayNames(['en'], { type: 'region' }); return function (c) { try { return d.of(c); } catch (e) { return c; } }; } catch (e) { return function (c) { return c; }; } })();
+  function flag(cc) { return cc && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint.apply(null, cc.split('').map(function (c) { return 127397 + c.charCodeAt(0); })) : '🌐'; }
+  var DEV = { mobile: '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>', tablet: '<svg viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>',
+    desktop: '<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M8.5 20h7M12 16.5V20"/></svg>' };
+  function devIcon(d) { return '<span class="lv-dev" title="' + esc(d || 'device') + '">' + (DEV[d] || DEV.desktop) + '</span>'; }
+  function dur(a, b) { var s = Math.max(0, (new Date(b) - new Date(a)) / 1000); return s < 60 ? Math.round(s) + ' s' : s < 3600 ? Math.floor(s / 60) + ' min' : Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; }
+  var STAGES = [['browse', 'Browsing'], ['product', 'Product'], ['cart', 'Basket'], ['checkout', 'Checkout'], ['paid', 'Paid']];
+  function stepper(st) {
+    var i = STAGES.map(function (x) { return x[0]; }).indexOf(st);
+    return '<ol class="lv-steps">' + STAGES.map(function (x, j) { return '<li class="' + (j < i ? 'done' : j === i ? 'cur' : '') + '">' + x[1] + '</li>'; }).join('') + '</ol>';
+  }
+  function spark(series) {
+    var W = 600, H = 92, n = series.length || 1, bw = W / n, max = Math.max.apply(null, series.map(function (s) { return s.v; }).concat([1]));
+    var bars = series.map(function (s, i) { var h = s.v ? Math.max(4, s.v / max * (H - 10)) : 2; return '<rect x="' + (i * bw + 1).toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" class="' + (i === n - 1 ? 'now' : s.v ? '' : 'z') + '"><title>' + esc(new Date(s.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: STORE.tz })) + ' · ' + s.v + ' visitor' + (s.v === 1 ? '' : 's') + '</title></rect>'; }).join('');
+    return '<svg class="lv-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Visitors per minute, last 60 minutes">' + bars + '</svg><div class="lv-axis"><span>60 min ago</span><span>30 min</span><span>now</span></div>';
+  }
+  function bars(rows, label, val) {
+    if (!rows.length) return empty('Nobody yet.');
+    var max = Math.max.apply(null, rows.map(val).concat([1]));
+    return '<div class="lv-bars">' + rows.map(function (r) { return '<div class="lv-bar"><div class="lv-bl">' + label(r) + '</div><b>' + num(val(r)) + '</b><i style="width:' + Math.max(3, val(r) / max * 100) + '%"></i></div>'; }).join('') + '</div>';
+  }
+  function funnel(f) {
+    var rows = [['Visitors', f.visit], ['Viewed a product', f.product], ['Added to basket', f.cart], ['Reached checkout', f.checkout], ['Paid', f.paid]], top = Math.max(f.visit, 1);
+    return '<div class="lv-fun">' + rows.map(function (r, i) {
+      var prev = i ? rows[i - 1][1] : 0, w = Math.max(2, r[1] / top * 100);
+      return '<div class="lv-fr"><div class="lv-fl"><span>' + r[0] + '</span><b>' + num(r[1]) + '</b>' + (i ? '<em>' + pct(r[1], prev) + '</em>' : '') + '</div><div class="lv-ft"><i style="width:' + w + '%"></i></div></div>';
+    }).join('') + '</div>';
+  }
+  var EVI = { pv: ['👁', 'view'], atc: ['🛒', 'cart'], co: ['💳', 'co'], order: ['💶', 'paid'] };
+  function evLine(e, isNew) {
+    var x = EVI[e.type] || ['•', ''], what;
+    if (e.type === 'pv') what = 'Viewing <b>' + esc(e.page) + '</b>';
+    else if (e.type === 'atc') what = 'Added <b>' + esc(e.title) + '</b> to the basket';
+    else if (e.type === 'co') what = '<b>Started checkout</b>';
+    else if (e.type === 'order') what = '<b>New order ' + esc(e.title) + '</b> · ' + money(e.value) + (e.test ? ' ' + badge('TEST', 'test') : '');
+    else what = esc(e.type);
+    return '<li class="lv-ev ' + x[1] + (isNew ? ' new' : '') + '"><span class="lv-ei">' + x[0] + '</span><div>' + what + '<small>' + (e.country ? flag(e.country) + ' ' : '') + (e.vid ? 'Visitor ' + esc(e.vid.slice(0, 4).toUpperCase()) + ' · ' : '') + ago(e.ts) + '</small></div></li>';
+  }
+  function visitorCard(v) {
+    var idle = Date.now() - new Date(v.last).getTime() > 300000, cur = v.pages[0] || { t: '—', kind: 'page' }, prev = v.pages.slice(1, 4);
+    return '<article class="lv-v ' + (idle ? 'idle ' : '') + 'st-' + v.stage + '" data-vid="' + esc(v.vid) + '">' +
+      '<div class="lv-av"><span>' + flag(v.country) + '</span><i class="' + (idle ? '' : 'on') + '"></i></div>' +
+      '<div class="lv-vm">' +
+        '<div class="lv-vt">' + (cur.img ? '<img src="' + esc(cur.img) + '" alt="" loading="lazy">' : '') + '<div><a href="' + esc(cur.path || '/') + '" target="_blank" rel="noopener">' + esc(cur.t) + '</a>' +
+        '<div class="lv-meta">' + devIcon(v.device) + '<span>' + esc(v.country ? ccName(v.country) : 'Unknown country') + '</span><span class="lv-src' + (v.ads ? ' ads' : '') + '">' + esc(v.src_label) + '</span><span>' + v.views + ' page' + (v.views === 1 ? '' : 's') + ' · ' + dur(v.first, v.last) + ' on site</span><span>' + (idle ? 'idle, last seen ' + ago(v.last) : 'active ' + ago(v.last)) + '</span></div></div></div>' +
+        (prev.length ? '<div class="lv-trail">' + prev.map(function (p) { return '<span>' + esc(p.t.length > 46 ? p.t.slice(0, 44) + '…' : p.t) + '</span>'; }).join('') + '</div>' : '') +
+        stepper(v.stage) +
+      '</div>' +
+      '<div class="lv-vc">' + (v.cart ? '<b>' + money(v.cart) + '</b><small>in basket</small>' + (v.items.length ? '<ul>' + v.items.map(function (i) { return '<li>' + i.qty + ' × ' + esc(i.name.length > 34 ? i.name.slice(0, 32) + '…' : i.name) + '</li>'; }).join('') + '</ul>' : '') : '<small>No basket</small>') + '</div>' +
+    '</article>';
+  }
+  function chime(kind) {
+    if (!LV.sound) return;
+    try {
+      var A = window.AudioContext || window.webkitAudioContext, ctx = LV.ctx || (LV.ctx = new A()), t = ctx.currentTime;
+      (kind === 'order' ? [660, 880, 1320] : kind === 'co' ? [660, 990] : [880]).forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(0.0001, t + i * .12); g.gain.exponentialRampToValueAtTime(.18, t + i * .12 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .12 + .35); o.start(t + i * .12); o.stop(t + i * .12 + .4);
+      });
+    } catch (e) {}
+  }
   PAGES.live = {
-    title: 'Live', sub: 'Updates every 10 seconds. A visitor counts as on the site for 5 minutes after their last page.', every: 10000,
+    title: 'Live', sub: 'Your store right now. Refreshes every 5 seconds; a visitor counts as active for 5 minutes after their last page.', every: 5000,
+    tools: function () {
+      return '<div class="lv-tools"><span class="lv-ring' + (LV.paused ? ' off' : '') + '" title="Next refresh"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle class="p" cx="10" cy="10" r="8"/></svg></span>' +
+        '<button class="btn" id="lvpause">' + (LV.paused ? '▶ Resume' : '❚❚ Pause') + '</button><button class="btn' + (LV.sound ? ' on' : '') + '" id="lvsound" title="Play a sound when someone adds to basket, starts checkout or pays">' + (LV.sound ? '🔔 Sound on' : '🔕 Sound off') + '</button></div>';
+    },
     render: function (d) {
-      var k = d.kpi, h = '<div class="kpis">' + kpi('On the site now', num(k.now), 'active in the last 5 minutes') + kpi('Last 30 minutes', num(k.last30), 'visitors') + kpi('Open carts', num(k.carts), money(k.carts_value)) + '</div>';
-      h += panel('Visitors — last 30 minutes', 'Max 100', '', table(['', 'Visitor', 'Current page', 'Came from', '#Views', '#Cart', '#Last seen'], d.visitors.map(function (v) {
-        var on = Date.now() - new Date(v.last).getTime() < 300000, ref = '';
-        try { ref = v.ref ? new URL(v.ref).hostname.replace(/^www\./, '') : 'Direct'; } catch (e) { ref = 'Direct'; }
-        return '<tr>' + td('<span class="gdot ' + (on ? 'on' : '') + '"></span>') + td('<span class="vid">' + esc(v.vid.slice(0, 6)) + '</span><div class="hint">' + esc(v.country || '??') + ' · ' + esc(v.device || '') + '</div>') +
-          td(v.path ? '<a href="' + esc(v.path) + '" target="_blank" rel="noopener">' + esc(v.path) + '</a>' : '—') + td(esc(ref)) + td(v.views, 1) + td(v.cart ? money(v.cart) : '—', 1) + td(ago(v.last), 1) + '</tr>';
-      }), { empty: 'Nobody on the site in the last 30 minutes.' }), true);
-      h += panel('Activity — latest events', '', '', d.events.length ? '<div class="act">' + d.events.map(function (e) {
-        var what = e.type === 'pv' ? 'Viewed ' + esc(e.path || '') : e.type === 'atc' ? 'Added <b>' + esc(e.title) + '</b> to the basket' : e.type === 'co' ? 'Started checkout' : esc(e.type);
-        return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><time>' + date(e.ts) + '</time>' + what + ' <span class="vid">· ' + esc((e.vid || '').slice(0, 6)) + '</span></div>';
-      }).join('') + '</div>' : empty('No activity yet.'));
+      var k = d.kpi, first = LV.seen === null, seen = LV.seen || {}, fresh = [];
+      d.events.forEach(function (e) { var id = String(e.id); if (!seen[id] && !first) fresh.push(e); });
+      LV.seen = {}; d.events.forEach(function (e) { LV.seen[String(e.id)] = 1; });
+      var loud = fresh.filter(function (e) { return e.type !== 'pv'; });
+      if (loud.length) chime(loud.some(function (e) { return e.type === 'order'; }) ? 'order' : loud.some(function (e) { return e.type === 'co'; }) ? 'co' : 'atc');
+      var conv = k.today_visitors ? pct(k.today_orders, k.today_visitors) : '—';
+      var h = '<div class="lv-top"><section class="lv-hero"><div class="lv-live"><i></i>LIVE</div><div class="lv-now"><b>' + num(k.now) + '</b><span>' + (k.now === 1 ? 'visitor' : 'visitors') + ' on the site now</span></div>' +
+        '<div class="lv-sub">' + num(k.last30) + ' in the last 30 minutes</div>' + spark(d.series) + '</section>' +
+        '<div class="lv-k">' +
+          '<div class="lv-kc hot"><span>In checkout now</span><b>' + num(k.checkout) + '</b><small>' + (k.checkout ? money(k.checkout_value) + ' at the payment step' : 'nobody paying right now') + '</small></div>' +
+          '<div class="lv-kc"><span>Open baskets</span><b>' + num(k.carts) + '</b><small>' + money(k.carts_value) + ' waiting, last 30 min</small></div>' +
+          '<div class="lv-kc"><span>Visitors today</span><b>' + num(k.today_visitors) + '</b><small>' + num(k.today_views) + ' pages viewed</small></div>' +
+          '<div class="lv-kc ok"><span>Sales today</span><b>' + money(k.today_sales) + '</b><small>' + num(k.today_orders) + ' order' + (k.today_orders === 1 ? '' : 's') + ' · conversion ' + conv + '</small></div>' +
+        '</div></div>';
+      var vs = d.visitors, act = vs.filter(function (v) { return Date.now() - new Date(v.last).getTime() <= 300000; }).length;
+      h += '<div class="lv-grid"><div>' + panel('Who is on the site', act + ' active · ' + (vs.length - act) + ' idle in the last 30 minutes', '',
+        vs.length ? '<div class="lv-vs">' + vs.map(visitorCard).join('') + '</div>' : '<div class="lv-emptyv"><div class="lv-radar"><i></i><i></i><i></i></div><p>Nobody on the site right now.</p><small>New visitors appear here within 5 seconds.</small></div>', true) +
+        '</div>' +
+        '<aside>' + panel('Activity stream', 'Baskets, checkouts and page views as they happen', '', d.events.length ? '<ul class="lv-feed">' + d.events.map(function (e) { return evLine(e, fresh.indexOf(e) >= 0); }).join('') + '</ul>' : empty('No activity yet.')) +
+        panel('Today’s funnel', 'From first visit to payment', '', funnel(d.funnel)) +
+        panel('Where they are', 'Last 30 minutes', '', bars(d.countries, function (r) { return flag(r.cc) + ' ' + esc(r.cc === '??' ? 'Unknown' : ccName(r.cc)); }, function (r) { return r.n; })) +
+        panel('Pages being viewed', 'Last 30 minutes', '', bars(d.pages, function (r) { return '<a href="' + esc(r.path) + '" target="_blank" rel="noopener">' + esc(r.t) + '</a>'; }, function (r) { return r.n; })) +
+        panel('Where visitors came from', 'Today', '', bars(d.sources, function (r) { return esc(r.label); }, function (r) { return r.n; })) + '</aside></div>';
       return h;
+    },
+    bind: function () {
+      var ring = $('.lv-ring .p'); if (ring && !LV.paused) { ring.style.animation = 'none'; void ring.getBoundingClientRect(); ring.style.animation = ''; }
+      var pb = $('#lvpause'); if (pb) pb.onclick = function () {
+        LV.paused = !LV.paused; stopTimer(); if (!LV.paused) { state.timer = setInterval(function () { load(true); }, PAGES.live.every); load(true); } else { $('#tools').innerHTML = PAGES.live.tools(); PAGES.live.bind(); }
+      };
+      var sb = $('#lvsound'); if (sb) sb.onclick = function () { LV.sound = !LV.sound; localStorage.setItem('sk_lv_sound', LV.sound ? '1' : '0'); if (LV.sound) chime('atc'); $('#tools').innerHTML = PAGES.live.tools(); PAGES.live.bind(); };
     }
   };
 
