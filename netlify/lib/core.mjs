@@ -12,7 +12,7 @@ export const CUR = STORE.currency;
 // ---------- catalogue ----------
 // A product with sizes / power options (field v) becomes one entry per variant: own SKU, price, stock and name.
 export const PRODUCTS = CATALOG_FILE.products.filter(p => !p.hidden).flatMap(p => {
-  const base = { handle: p.h, brand: p.b, dept: p.c, sub: p.s, available: !!p.a, img: p.img || [], desc: p.d, install: !!p.i };
+  const base = { handle: p.h, brand: p.b, dept: p.c, sub: p.s, available: !!p.a, img: p.img || [], desc: p.d, install: !!p.i, demo: !!p.demo };
   if (!Array.isArray(p.v) || !p.v.length) return [{ ...base, sku: p.sku, name: p.n, price_cents: Math.round(p.p * 100), from: !!p.f, ean: p.ean || '', gid: p.gid || '', cz: Array.isArray(p.cz) && p.cz.length ? p.cz : null }];
   return p.v.map((v, i) => ({ ...base, sku: v.sku, name: `${p.n} – ${v.o}`, variant: v.o, option: p.vo || '', group: p.sku, price_cents: Math.round(v.p * 100), from: false,
     ean: i === 0 ? p.ean || '' : '', gid: i === 0 ? p.gid || '' : '' }));

@@ -1,6 +1,6 @@
 // Background jobs: basket reminders and email retries. Run by the scheduled function every 15 minutes
 // and kicked by normal site traffic at most every 5 minutes.
-import { q, SITE, TZ, getSetting, setSetting, money } from './core.mjs';
+import { q, STORE, SITE, TZ, getSetting, setSetting, money } from './core.mjs';
 import { findSession } from './stripe.mjs';
 import { sendTemplate, templateOn, telegram, tgEsc, adminLink, notifyConfig, tgOn } from './notify.mjs';
 
@@ -83,7 +83,7 @@ async function ownerAlerts() {
       const top = await q(`SELECT i->>'name' AS name, sum((i->>'qty')::int)::int AS n FROM orders, jsonb_array_elements(items) i
         WHERE (created_at AT TIME ZONE $1)::date = ${day} AND status NOT IN ('cancelled','refunded') AND livemode GROUP BY 1 ORDER BY 2 DESC LIMIT 3`, [TZ]);
       const conv = k.visitors ? (Math.round(k.orders / k.visitors * 1000) / 10) + ' %' : '—';
-      await telegram([`📊 <b>Today at Saunakeskus</b> · ${today.split('-').reverse().join('.')}`, '',
+      await telegram([`📊 <b>Today at ${STORE.name}</b> · ${today.split('-').reverse().join('.')}`, '',
         `💶 Revenue: <b>${money(k.revenue)}</b>`, `🛒 Orders: <b>${k.orders}</b>`, `👀 Visitors: <b>${k.visitors}</b> · conversion ${conv}`,
         `⏳ Unfinished checkouts: ${k.unfinished}`, `✉️ Messages: ${k.messages}`, `📬 Newsletter signups: ${k.signups}`, `🚚 Orders waiting to ship: <b>${k.to_ship}</b>`,
         ...(top.length ? ['', '<b>Best sellers today</b>', ...top.map(t => `• ${t.n} × ${tgEsc(t.name)}`)] : [])].join('\n'),

@@ -1,4 +1,4 @@
-/* Saunakeskus live layer: first-party analytics (no cookies), live stock / prices / sale from /api/stock,
+/* Kokkiva live layer: first-party analytics (no cookies), live stock / prices / sale from /api/stock,
    Stripe payment on the cart page, basket reminders, newsletter box. Loaded on every page (added at build). */
 (function () {
   var LS = window.localStorage, D = document;
@@ -63,7 +63,7 @@
   fetch('/api/stock').then(function (r) { return r.ok ? r.json() : null; }).then(function (S) {
     if (!S) return; window.SK_LIVE = S; initAds(S);
     window.SK_PRICE = function (p) { return priceFor(S, p.k, Math.round(p.p * 100), p.c).pay / 100; };
-    if (S.sale) D.documentElement.style.setProperty('--sale', S.sale.theme === 'christmas' ? '#a51d2b' : '#c43f18');
+    if (S.sale) D.documentElement.style.setProperty('--sale', S.sale.theme === 'christmas' ? '#a51d2b' : '#b3261e');
     if (S.sale && S.sale.theme === 'christmas') D.documentElement.classList.add('xmas');
     D.dispatchEvent(new Event('sk-live'));
     // product page
@@ -77,8 +77,8 @@
         var p = C[decodeURIComponent(mm[1])]; if (!p || !p.k) return;
         var pr = priceFor(S, p.k, Math.round(p.p * 100), p.c), pp = a.querySelector('.pp');
         if (pp && (pr.pct || pr.pay !== Math.round(p.p * 100))) pp.innerHTML = priceHtml(S, pr, p.f) || ((p.f ? '<small>alkaen </small>' : '') + fmt(pr.pay));
-        var st = S.stock[p.k], ph = a.querySelector('.ph'), tag = ph && ph.querySelector('.tag.no');
-        if (ph && st !== undefined) { if (st <= 0 && !tag) { var t = D.createElement('span'); t.className = 'tag no'; t.textContent = 'Tilapäisesti loppu'; ph.appendChild(t); } else if (st > 0 && tag) tag.remove(); }
+        var st = S.stock[p.k], ps = a.querySelector('.ps');
+        if (ps && st !== undefined) { ps.classList.toggle('no', st <= 0); ps.textContent = st > 0 ? 'Varastossa' : 'Tilapäisesti loppu'; }
       }
       D.querySelectorAll('a.pcard').forEach(fix);
       new MutationObserver(function () { D.querySelectorAll('a.pcard').forEach(fix); }).observe(D.body, { childList: true, subtree: true });
@@ -98,33 +98,6 @@
 
 
   /* ---------- seasonal campaign look (sale.theme = 'christmas'): banner + countdown, hero seal, snow, card ribbons ---------- */
-  /* Christmas logo: Santa hat dropping onto the wordmark, twinkling lights along the roof, soft snowfall */
-  function xmasLogo() {
-    var st = D.createElement('style');
-    st.textContent =
-      '.logo1 .xhat{transform-box:view-box;transform-origin:136px 52px;animation:xhatin .9s cubic-bezier(.3,1.5,.5,1) 1.5s both,xhatw 3.6s ease-in-out 2.6s infinite}' +
-      '@keyframes xhatin{from{transform:translateY(-46px) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}@keyframes xhatw{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}' +
-      '.logo1 .xpom{transform-box:fill-box;transform-origin:center;animation:xpom 1.8s ease-in-out 2.6s infinite}@keyframes xpom{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,2.5px)}}' +
-      '.logo1 .xl circle{opacity:0;animation:xlon .3s ease forwards,xtw 1.6s ease-in-out infinite}.logo1 .xwire{stroke-dasharray:140;stroke-dashoffset:140;animation:ldraw 1s ease .9s forwards}' +
-      '@keyframes xlon{to{opacity:1}}@keyframes xtw{0%,100%{filter:none;opacity:1}50%{opacity:.35}}' +
-      '.logo1 .xf circle{animation:xfall linear infinite;opacity:0}@keyframes xfall{0%{transform:translate(0,-8px);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translate(6px,104px);opacity:0}}' +
-      '.foot .logo1 .xbrim{fill:#fff;stroke:none}' +
-      '@media(prefers-reduced-motion:reduce){.logo1 .xhat,.logo1 .xpom,.logo1 .xl circle,.logo1 .xf circle,.logo1 .xwire{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}.logo1 .xf{display:none}}';
-    D.head.appendChild(st);
-    var cols = ['#e0393e', '#f2c14e', '#2f9e63'], lights = '', k = 0, t, x, y;
-    // bulbs hang just under both roof slopes (roof: 14,96 → 58,56 → 102,96)
-    for (t = 0.14; t < 0.95; t += 0.135, k++) { x = 14 + 44 * t; y = 96 - 40 * t + 10; lights += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.4" fill="' + cols[k % 3] + '" style="animation-delay:' + (1 + k * .07).toFixed(2) + 's,' + (k % 3 * .5).toFixed(1) + 's"/>'; }
-    for (t = 0.95; t > 0.1; t -= 0.135, k++) { x = 102 - 44 * t; y = 96 - 40 * t + 10; lights += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.4" fill="' + cols[k % 3] + '" style="animation-delay:' + (1 + k * .07).toFixed(2) + 's,' + (k % 3 * .5).toFixed(1) + 's"/>'; }
-    var flakes = '', fx = [8, 30, 92, 112, 196, 262, 318];
-    fx.forEach(function (fxi, n) { flakes += '<circle cx="' + fxi + '" cy="2" r="' + (n % 2 ? 1.8 : 2.4) + '" fill="#a9cbe0" style="animation-duration:' + (4.2 + n * .55).toFixed(2) + 's;animation-delay:' + (n * .7).toFixed(1) + 's"/>'; });
-    var html = '<g class="xf">' + flakes + '</g>' +
-      '<path class="xwire" d="M17 102 L58 66 L99 102" fill="none" stroke="#7a6a58" stroke-width="1" opacity=".55"/><g class="xl">' + lights + '</g>' +
-      '<g transform="translate(-3 -2)"><g class="xhat"><path d="M119 48 C121 31 133 20 148 21 C157 22 164 28 169 37 C163 34 157 34 153 37 C152 41 153 45 154 48 Z" fill="#c8102e"/>' +
-      '<path d="M127 30 C133 24 141 22 148 23" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<rect class="xbrim" x="115" y="45" width="42" height="10" rx="5" fill="#fbfaf7" stroke="#d9d4cc" stroke-width="1"/>' +
-      '<circle class="xpom" cx="169" cy="38" r="5.5" fill="#fbfaf7" stroke="#d9d4cc" stroke-width="1"/></g></g>';
-    D.querySelectorAll('svg.logo1').forEach(function (sv) { if (sv._x) return; sv._x = 1; sv.insertAdjacentHTML('beforeend', html); });
-  }
   function xmasTheme(S) {
     var sale = S.sale; if (!sale || sale.theme !== 'christmas') return;
     var end = new Date(sale.end), pct = +sale.pct || 0;
@@ -132,7 +105,7 @@
     var STAR = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8c46a" d="m12 2 2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 16.3 6.1 20l1.7-6.7L2.5 8.9l6.9-.5z"/></svg>';
     var css = D.createElement('style');
     css.textContent =
-      '.xbar{background:linear-gradient(90deg,#7d1420,#a51d2b 50%,#7d1420);color:#fff;font:600 15px/1.3 Sofia Sans,system-ui,sans-serif;position:relative;overflow:hidden}' +
+      '.xbar{background:linear-gradient(90deg,#7d1420,#a51d2b 50%,#7d1420);color:#fff;font:600 15px/1.3 Inter,system-ui,sans-serif;position:relative;overflow:hidden}' +
       '.xbar:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-100%);animation:xshine 4.5s ease-in-out infinite}' +
       '@keyframes xshine{60%,100%{transform:translateX(100%)}}' +
       '.xbar .in{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;position:relative}' +
@@ -141,17 +114,16 @@
       '.xseal{position:absolute;right:max(4vw,28px);top:calc(var(--hh) + 34px);z-index:3;width:min(168px,20vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;' +
       'background:radial-gradient(circle at 30% 25%,#c8323f,#8e1622 70%);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(232,196,106,.85),inset 0 0 0 9px rgba(0,0,0,.12);transform:rotate(-8deg);animation:xfloat 6s ease-in-out infinite}' +
       '@keyframes xfloat{0%,100%{transform:rotate(-8deg)}50%{transform:translateY(-8px) rotate(-5deg)}}' +
-      '.xseal .k{font:700 clamp(13px,1.1vw,16px)/1 Sofia Sans,sans-serif;color:#ffe6a3}' +
-      '.xseal .p{font:800 clamp(46px,4.9vw,68px)/.85 "Sofia Cond",sans-serif;margin:4px 0 6px}' +
-      '.xseal .s{font:600 clamp(11.5px,.95vw,13.5px)/1.25 Sofia Sans,sans-serif;opacity:.95;max-width:15ch;margin:0 auto}' +
+      '.xseal .k{font:700 clamp(13px,1.1vw,16px)/1 Inter,sans-serif;color:#ffe6a3}' +
+      '.xseal .p{font:800 clamp(46px,4.9vw,68px)/.85 Archivo,sans-serif;margin:4px 0 6px}' +
+      '.xseal .s{font:600 clamp(11.5px,.95vw,13.5px)/1.25 Inter,sans-serif;opacity:.95;max-width:15ch;margin:0 auto}' +
       '.xseal svg{display:block;margin:0 auto 6px}' +
-      '.pcard .ph{position:relative}.xrib{position:absolute;left:10px;top:10px;z-index:2;background:#a51d2b;color:#fff;font:700 14px/1 Sofia Sans,sans-serif;padding:6px 8px;border-radius:4px}' +
+      '.pcard .ph{position:relative}.xrib{position:absolute;left:10px;top:10px;z-index:2;background:#a51d2b;color:#fff;font:700 14px/1 Inter,sans-serif;padding:6px 8px;border-radius:4px}' +
       '.xnote{display:flex;align-items:center;gap:8px;margin:4px 0 0;color:#8e1622;font-weight:700;font-size:14px}' +
       '#xsnow{position:absolute;left:0;top:0;pointer-events:none;z-index:2}' +
       '@media(max-width:760px){.xseal{width:112px;right:12px;top:calc(var(--hh) + 12px);transform:rotate(-8deg);animation:none}.xseal .p{font-size:40px}.xseal .s,.xseal svg{display:none}.xseal .k{font-size:12px}.xbar{font-size:12px}.xbar .in{gap:4px 10px;padding-top:7px;padding-bottom:7px}.xbar .in>svg,.xbar a{display:none}.xbar .xcd span{padding:1px 5px;min-width:0}}' +
       '@media(prefers-reduced-motion:reduce){.xbar:before,.xseal{animation:none}}';
     D.head.appendChild(css);
-    xmasLogo();
     // top banner with live countdown (replaces the USP bar while the campaign runs)
     var top = D.querySelector('.topbar');
     var bar = D.createElement('div'); bar.className = 'xbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Joulukampanja');
@@ -186,28 +158,6 @@
     // product page: when the offer ends
     var vat = D.querySelector('.info .vat');
     if (vat && !D.querySelector('.xnote')) { var n = D.createElement('p'); n.className = 'xnote'; n.innerHTML = STAR + 'Joulutarjous voimassa ' + dd + ' asti'; vat.parentNode.insertBefore(n, vat.nextSibling); }
-    // it snows outside the sauna window of the hero photo (the phone crop has no window)
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!hero || innerWidth <= 760) return;
-    var c = D.createElement('canvas'); c.id = 'xsnow'; c.setAttribute('aria-hidden', 'true'); hero.appendChild(c);
-    var x = c.getContext('2d'), W, H, flakes = [], N = 60;
-    var pane;
-    // window corners in the 2400 × 1602 photo, mapped like object-fit: cover at 50% 60%
-    function size() {
-      var sc = hero.querySelector('.scene') || hero, w = sc.clientWidth, h = sc.clientHeight, k = Math.max(w / 2400, h / 1602), ox = (w - 2400 * k) / 2, oy = (h - 1602 * k) * .6;
-      pane = [[0, 365], [380, 480], [380, 648], [0, 615]].map(function (q) { return [q[0] * k + ox, q[1] * k + oy]; });
-      W = c.width = Math.max(1, Math.ceil(pane[1][0])); H = c.height = Math.max(1, Math.ceil(pane[2][1]));
-    }
-    size(); addEventListener('resize', size);
-    for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 1.7, v: .25 + Math.random() * .6, w: Math.random() * 6.28 });
-    function frame() {
-      if (!D.hidden) {
-        x.clearRect(0, 0, W, H); x.save(); x.beginPath(); pane.forEach(function (q, i) { x[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); x.clip(); x.fillStyle = 'rgba(255,255,255,.9)';
-        flakes.forEach(function (f) { f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .4; if (f.y > H + 5) { f.y = pane[0][1] - 5; f.x = Math.random() * W; } x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); }); x.restore();
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
   }
 
   /* ---------- trust: payment marks, guarantees and contact on product, cart and footer ---------- */
@@ -230,22 +180,22 @@
   var CHAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
   var LOCK2 = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var TRUST_CSS =
-    'img.pm{display:block;height:26px;width:auto}i.pm{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:6px;border:1px solid #c4cec8;background:#fff;font:800 11.5px/1 Sofia Sans,system-ui,sans-serif;font-style:normal;color:#003087}' +
+    'img.pm{display:block;height:26px;width:auto}i.pm{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:6px;border:1px solid #a59d86;background:#fff;font:800 11.5px/1 Inter,system-ui,sans-serif;font-style:normal;color:#003087}' +
     '.pmrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
-    '.tbox{margin:18px 0 0;border:1.5px solid #c4cec8;border-radius:6px;padding:16px 18px;display:grid;gap:12px;background:#fff}' +
-    '.tbox .tbh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#17201c}.tbox .tbh svg{color:#1f3d31}' +
-    '.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:2px}.tgrid div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:#55615b}.tgrid b{display:block;color:#17201c;font-size:14px}.tgrid svg{flex:none;color:#1f3d31;margin-top:1px}' +
-    '.tcontact{font-size:13.5px;color:#55615b;border-top:1px solid #d7deda;padding-top:12px}.tcontact a{color:#1f3d31;font-weight:700}' +
+    '.tbox{margin:18px 0 0;border:1.5px solid #a59d86;border-radius:6px;padding:16px 18px;display:grid;gap:12px;background:#fff}' +
+    '.tbox .tbh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#14233f}.tbox .tbh svg{color:#14233f}' +
+    '.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:2px}.tgrid div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:#55607a}.tgrid b{display:block;color:#14233f;font-size:14px}.tgrid svg{flex:none;color:#14233f;margin-top:1px}' +
+    '.tcontact{font-size:13.5px;color:#55607a;border-top:1px solid #e4dcc6;padding-top:12px}.tcontact a{color:#14233f;font-weight:700}' +
     'aside.sum .tbox{background:#fff;margin-top:18px}aside.sum .tgrid{grid-template-columns:1fr}' +
-    '.fpay{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px;border-top:1px solid rgba(255,255,255,.12)}' +
-    '.fpay .ft{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.78);font-size:13.5px}' +
-    '.fbot #sk-cookie-link{margin:0!important}.fpay+.fbot{border-top:1px solid rgba(255,255,255,.12)}' +
+    '.fpay{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px;border-top:1px solid #e4dcc6}' +
+    '.fpay .ft{display:flex;align-items:center;gap:8px;color:#55607a;font-size:13.5px}' +
+    '.fbot #sk-cookie-link{margin:0!important}.fpay+.fbot{border-top:1px solid #e4dcc6}' +
     '@media(max-width:600px){.tgrid{grid-template-columns:1fr}}';
-  function trustGrid(installed) {
+  function trustGrid() {
     return '<div class="tgrid">' +
-      '<div>' + TRUCK + '<span><b>Ilmainen toimitus</b>' + (installed ? 'Toimitus ja asennus Manner-Suomeen' : 'Manner-Suomeen, 2–5 arkipäivää') + '</span></div>' +
+      '<div>' + TRUCK + '<span><b>Ilmainen toimitus</b>' + 'Manner-Suomeen, 2–5 arkipäivää' + '</span></div>' +
       '<div>' + RETURN + '<span><b>14 vrk palautusoikeus</b>Rahat takaisin 14 päivässä</span></div>' +
-      '<div>' + SHIELD + '<span><b>' + (installed ? '10 vuoden takuu' : 'Turvallinen ostos') + '</b>' + (installed ? 'Saunakeskuksen oma takuu' : 'Kuluttajansuojalain mukaiset oikeudet') + '</span></div>' +
+      '<div>' + SHIELD + '<span><b>' + 'Turvallinen ostos' + '</b>' + 'Kuluttajansuojalain mukaiset oikeudet' + '</span></div>' +
       '<div>' + CHAT + '<span><b>Suomalainen asiakaspalvelu</b>Ma–pe 9–17, vastaus 24 h</span></div></div>';
   }
   /* company details from the admin panel (Settings › Business details): footer, contact page, checkout */
@@ -278,19 +228,17 @@
     // product page: payment + guarantees under the buy button
     var ask = buy && D.querySelector('.info .ask');
     if (ask && !D.querySelector('.tbox')) {
-      var installed = !!D.querySelector('.svp');
       var b = D.createElement('div'); b.className = 'tbox';
-      b.innerHTML = '<div class="tbh">' + LOCK2 + 'Turvallinen maksu</div><div class="pmrow">' + marks + '</div>' + (installed ? '' : trustGrid(false)) +
+      b.innerHTML = '<div class="tbh">' + LOCK2 + 'Turvallinen maksu</div><div class="pmrow">' + marks + '</div>' + trustGrid() +
         '<div class="tcontact">Kysyttävää ennen ostoa? <a href="mailto:support@saunakeskus.com">support@saunakeskus.com</a> · Mittatie 23, Vantaa</div>';
       ask.parentNode.insertBefore(b, ask.nextSibling);
     }
     // basket / checkout: why buy here, next to the order summary
     var sum = D.querySelector('aside.sum');
     if (sum && !sum.querySelector('.tbox')) {
-      var big = cart().some(function (x) { return x.p >= 1000; });
       var t = D.createElement('div'); t.className = 'tbox';
-      t.innerHTML = '<div class="tbh">' + LOCK2 + 'Turvallinen maksu</div><div class="pmrow">' + marks + '</div>' + trustGrid(big) +
-        '<div class="tcontact">Saunakeskus · Mittatie 23, 01260 Vantaa<br><a href="mailto:support@saunakeskus.com">support@saunakeskus.com</a> · Ma–pe 9–17</div>';
+      t.innerHTML = '<div class="tbh">' + LOCK2 + 'Turvallinen maksu</div><div class="pmrow">' + marks + '</div>' + trustGrid() +
+        '<div class="tcontact">Kokkiva · Mittatie 23, 01260 Vantaa<br><a href="mailto:support@saunakeskus.com">support@saunakeskus.com</a> · Ma–pe 9–17</div>';
       sum.appendChild(t);
     }
     // footer: accepted payment methods
@@ -313,13 +261,10 @@
     buy.setAttribute('data-p', (pr.pay / 100).toFixed(2));
     if (!S) return;
     var st = S.stock[sku], av = D.querySelector('.info .av');
-    if (av && st !== undefined && av.getAttribute('data-ins')) {
-      av.className = st > 0 ? 'av ok' : 'av no';
-      av.textContent = st > 0 ? '● Saatavilla – toimitus- ja asennusaika sovitaan kanssasi' : '● Tilaustuote – toimitus- ja asennusaika sovitaan kanssasi';
-    } else if (av && st !== undefined) {
-      if (st <= 0) { av.className = 'av no'; av.textContent = '● Tilapäisesti loppu – voit silti tilata, ilmoitamme toimitusajan'; }
-      else if (!S.auto_restock && S.low > 0 && st <= S.low) { av.className = 'av ok'; av.textContent = '● Vain ' + st + ' jäljellä varastossa'; }
-      else { av.className = 'av ok'; av.textContent = '● Varastossa – lähetetään 1–2 arkipäivässä'; }
+    if (av && st !== undefined) {
+      if (st <= 0) { av.className = 'av no'; av.textContent = 'Tilapäisesti loppu – voit silti tilata, ilmoitamme toimitusajan'; }
+      else if (!S.auto_restock && S.low > 0 && st <= S.low) { av.className = 'av ok'; av.textContent = 'Vain ' + st + ' jäljellä varastossa'; }
+      else { av.className = 'av ok'; av.textContent = 'Varastossa – lähetetään 1–2 arkipäivässä'; }
     }
     var ld = D.querySelector('script[type="application/ld+json"]');
     if (ld) try { var j = JSON.parse(ld.textContent); j.sku = sku; j.offers.price = (pr.pay / 100).toFixed(2); if (st !== undefined) j.offers.availability = st > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'; ld.textContent = JSON.stringify(j); } catch (e) {}
@@ -379,7 +324,7 @@
       var ul = sb.querySelector('ul'), tb = sb.querySelector('.st b'), sv = sb.querySelector('.csave'), rows = ['<li><span>' + esc(base) + '</span><span>' + fmt(Math.round(baseP * 100)) + '</span></li>'];
       Array.prototype.forEach.call(groups, function (g) {
         if (g.hidden) return;
-        if (g === box._missing) { rows.push('<li class="miss"><span>Kiuasmalli</span><span>valitse</span></li>'); return; }
+        if (g === box._missing) { rows.push('<li class="miss"><span>Malli</span><span>valitse</span></li>'); return; }
         g.querySelectorAll('input:checked').forEach(function (inp) {
           if (!inp.value) return;
           if (g.hasAttribute('data-type') && !/^Ilman /.test(inp.parentNode.querySelector('.cl').textContent)) return;
@@ -397,11 +342,11 @@
     }
     window.SK_CZSUM = sum;
     var cb = sb && sb.querySelector('.cbuy'); if (cb) cb.addEventListener('click', function () { buy.click(); });
-    // the basket never gets a sauna whose heater type is chosen but the model is not
+    // the basket never gets a product whose required model has not been picked
     D.addEventListener('click', function (e) {
       var g = box._missing; if (!g || !e.target.closest || !e.target.closest('#buy, .cbuy')) return;
       e.preventDefault(); e.stopPropagation();
-      if (!g.querySelector('.cneed')) { var m = D.createElement('p'); m.className = 'cneed'; m.setAttribute('role', 'alert'); m.textContent = 'Valitse kiuasmalli tai vaihda kohtaan ”Ilman kiuasta”.'; g.querySelector('legend').after(m); }
+      if (!g.querySelector('.cneed')) { var m = D.createElement('p'); m.className = 'cneed'; m.setAttribute('role', 'alert'); m.textContent = 'Valitse malli ennen ostoskoriin lisäämistä.'; g.querySelector('legend').after(m); }
       g.scrollIntoView({ block: 'center', behavior: 'smooth' }); g.querySelector('input').focus({ preventScroll: true });
     }, true);
     function changed() { box.querySelectorAll('.cneed').forEach(function (x) { x.remove(); }); update(); var pe = D.querySelector('.info .price'); if (pe) { pe.classList.remove('bump'); void pe.offsetWidth; pe.classList.add('bump'); } }
@@ -411,22 +356,22 @@
   })();
 
   /* ---------- cart page: pay on our own page (Stripe Payment Element), hosted Stripe page as fallback, plain order form otherwise ---------- */
-  var CO_CSS = '.co-steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 6px;counter-reset:s;font-size:13.5px;font-weight:600;color:var(--muted,#55615b)}' +
-    '.co-steps li{display:flex;align-items:center;gap:8px;flex:1;padding:10px 0;border-top:3px solid var(--line,#c4cec8)}' +
+  var CO_CSS = '.co-steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 6px;counter-reset:s;font-size:13.5px;font-weight:600;color:var(--muted,#55607a)}' +
+    '.co-steps li{display:flex;align-items:center;gap:8px;flex:1;padding:10px 0;border-top:3px solid var(--line,#a59d86)}' +
     '.co-steps li i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--sand,#f4f1ec);font-size:12px}' +
-    '.co-steps li.on{color:var(--ink,#17201c);border-color:var(--green,#1f3d31)}.co-steps li.on i{background:var(--green,#1f3d31);color:#fff}' +
-    '.co-steps li.done{color:var(--green,#1f3d31);border-color:var(--green,#1f3d31)}.co-steps li.done i{background:#dfe8e2;color:var(--green,#1f3d31)}' +
+    '.co-steps li.on{color:var(--ink,#14233f);border-color:var(--green,#14233f)}.co-steps li.on i{background:var(--green,#14233f);color:#fff}' +
+    '.co-steps li.done{color:var(--green,#14233f);border-color:var(--green,#14233f)}.co-steps li.done i{background:#e9e2cf;color:var(--green,#14233f)}' +
     '.co-pay{display:grid;gap:18px;margin-top:20px}.co-pay[hidden]{display:none}' +
-    '.co-card{border:1.5px solid var(--line,#c4cec8);border-radius:6px;padding:18px 20px;background:#fff}' +
-    '.co-card h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.co-card h3 button{border:0;background:none;color:var(--green,#1f3d31);font:600 13.5px Sofia Sans,sans-serif;text-decoration:underline;cursor:pointer;padding:0}' +
-    '.co-card p{margin:0;color:var(--muted,#55615b);font-size:14.5px;line-height:1.5}' +
-    '.co-methods{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}.co-methods span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--sand,#f4f1ec);color:var(--ink,#17201c)}' +
-    '#co-element{min-height:120px}.co-load{display:flex;align-items:center;gap:10px;color:var(--muted,#55615b);font-size:14px;padding:30px 0}' +
-    '.co-load:before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line,#c4cec8);border-top-color:var(--green,#1f3d31);animation:cospin .8s linear infinite}@keyframes cospin{to{transform:rotate(1turn)}}' +
+    '.co-card{border:1.5px solid var(--line,#a59d86);border-radius:6px;padding:18px 20px;background:#fff}' +
+    '.co-card h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.co-card h3 button{border:0;background:none;color:var(--green,#14233f);font:600 13.5px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0}' +
+    '.co-card p{margin:0;color:var(--muted,#55607a);font-size:14.5px;line-height:1.5}' +
+    '.co-methods{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}.co-methods span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--sand,#f4f1ec);color:var(--ink,#14233f)}' +
+    '#co-element{min-height:120px}.co-load{display:flex;align-items:center;gap:10px;color:var(--muted,#55607a);font-size:14px;padding:30px 0}' +
+    '.co-load:before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line,#a59d86);border-top-color:var(--green,#14233f);animation:cospin .8s linear infinite}@keyframes cospin{to{transform:rotate(1turn)}}' +
     '.co-err{background:#fdf0ea;color:#9a3f1c;border-radius:6px;padding:12px 14px;font-size:14px}.co-err[hidden]{display:none}' +
     '.co-paybtn{width:100%;min-height:56px;font-size:16.5px;display:flex;align-items:center;justify-content:center;gap:9px}.co-pay [data-pay]:before{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.4%27 stroke-linecap=%27round%27%3E%3Crect x=%274%27 y=%2711%27 width=%2716%27 height=%2710%27 rx=%272%27/%3E%3Cpath d=%27M8 11V7a4 4 0 0 1 8 0v4%27/%3E%3C/svg%3E") center/contain no-repeat}.co-paybtn[disabled]{opacity:.55;cursor:default}' +
-    '.co-trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;color:var(--muted,#55615b);font-size:13px}.co-trust span{display:flex;align-items:center;gap:6px}' +
-    '.co-trust svg{color:var(--green,#1f3d31)}.sum.co-lock .ci .q button{display:none}';
+    '.co-trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;color:var(--muted,#55607a);font-size:13px}.co-trust span{display:flex;align-items:center;gap:6px}' +
+    '.co-trust svg{color:var(--green,#14233f)}.sum.co-lock .ci .q button{display:none}';
   var LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var TICK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   var COUNTRIES = {FI:'Suomi',SE:'Ruotsi',NO:'Norja',DK:'Tanska',EE:'Viro',LV:'Latvia',LT:'Liettua',DE:'Saksa',PL:'Puola',NL:'Alankomaat',BE:'Belgia',LU:'Luxemburg',FR:'Ranska',AT:'Itävalta',CH:'Sveitsi',LI:'Liechtenstein',CZ:'Tšekki',SK:'Slovakia',HU:'Unkari',SI:'Slovenia',HR:'Kroatia',IT:'Italia',ES:'Espanja',PT:'Portugali',IE:'Irlanti',GB:'Iso-Britannia',IS:'Islanti',GR:'Kreikka',CY:'Kypros',MT:'Malta',RO:'Romania',BG:'Bulgaria'};
@@ -457,7 +402,7 @@
     if (intro) intro.textContent = 'Tarkista tuotteet, anna toimitustiedot ja maksa turvallisesti. Toimitus Manner-Suomeen 0,00 € – tilausvahvistus tulee heti sähköpostiisi.';
     var st = D.createElement('style'); st.textContent = CO_CSS; D.head.appendChild(st);
     var mp = f.querySelector('select[name="maksutapa"]'); if (mp) { mp.closest('label').style.display = 'none'; mp.disabled = true; }
-    var notes = f.querySelector('textarea[name="lisatiedot"]'); if (notes) notes.placeholder = 'Esim. toimitusohjeet tai toivottu asennusaika';
+    var notes = f.querySelector('textarea[name="lisatiedot"]'); if (notes) notes.placeholder = 'Esim. toimitusohjeet';
     var label = S.embedded ? 'Jatka maksamaan' : 'Siirry maksamaan';
     if (btn) { btn.textContent = label; btn.classList.add('co-paybtn'); }
     if (S.methods && S.methods.length && btn) {
@@ -482,7 +427,7 @@
       '<div class="co-err" role="alert" hidden></div>' +
       '<button type="button" class="btn pri co-paybtn" data-pay disabled>Maksa</button>' +
       '<div class="co-trust"><span>' + LOCK + 'Suojattu SSL-yhteys</span><span>' + TICK + 'Maksut käsittelee Stripe</span><span>' + TICK + '14 päivän palautusoikeus</span></div>' +
-      '<p class="small-note" style="text-align:center;margin:0">Painamalla Maksa hyväksyt tilauksen ja <a href="toimitus-ja-palautusehdot.html">toimitusehdot</a>. Korttitietosi eivät tallennu Saunakeskukselle.</p>';
+      '<p class="small-note" style="text-align:center;margin:0">Painamalla Maksa hyväksyt tilauksen ja <a href="toimitus-ja-palautusehdot.html">toimitusehdot</a>. Korttitietosi eivät tallennu Kokkiva-kauppaan.</p>';
     f.parentNode.insertBefore(pay, f.nextSibling);
     var errBox = pay.querySelector('.co-err'), payBtn = pay.querySelector('[data-pay]'), sum = D.querySelector('aside.sum');
     function showErr(m) { errBox.textContent = m; errBox.hidden = !m; }
@@ -522,13 +467,13 @@
         var stripe = Stripe(j.pk, { locale: 'fi' });
         var opts = { clientSecret: j.clientSecret, elementsOptions: { fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..800&display=swap' }], appearance: {
           theme: 'flat', labels: 'above',
-          variables: { colorPrimary: '#1f3d31', colorText: '#17201c', colorTextSecondary: '#55615b', colorTextPlaceholder: '#9aa09c', colorDanger: '#b4471f', colorBackground: '#ffffff',
-            fontFamily: '"Sofia Sans", system-ui, sans-serif', fontSizeBase: '16px', fontWeightNormal: '500', borderRadius: '6px', spacingUnit: '4px', gridRowSpacing: '14px', focusBoxShadow: 'none', focusOutline: 'none' },
-          rules: { '.Input': { border: '1.5px solid #c4cec8', boxShadow: 'none', padding: '14px 15px', backgroundColor: '#fff' }, '.Input:focus': { borderColor: '#1f3d31' }, '.Input--invalid': { borderColor: '#b4471f' },
-            '.Label': { fontWeight: '700', fontSize: '14px', color: '#17201c', marginBottom: '6px' },
-            '.AccordionItem': { border: '1.5px solid #c4cec8', boxShadow: 'none', borderRadius: '6px', padding: '16px 18px', backgroundColor: '#fff' },
-            '.AccordionItem--selected': { borderColor: '#1f3d31', backgroundColor: '#f6f9f7' }, '.AccordionItemHeader': { fontWeight: '700' },
-            '.RadioIconOuter--checked': { stroke: '#1f3d31' }, '.RadioIconInner--checked': { fill: '#1f3d31' } } } } };
+          variables: { colorPrimary: '#14233f', colorText: '#14233f', colorTextSecondary: '#55607a', colorTextPlaceholder: '#9aa09c', colorDanger: '#b4471f', colorBackground: '#ffffff',
+            fontFamily: '"Inter", system-ui, sans-serif', fontSizeBase: '16px', fontWeightNormal: '500', borderRadius: '6px', spacingUnit: '4px', gridRowSpacing: '14px', focusBoxShadow: 'none', focusOutline: 'none' },
+          rules: { '.Input': { border: '1.5px solid #a59d86', boxShadow: 'none', padding: '14px 15px', backgroundColor: '#fff' }, '.Input:focus': { borderColor: '#14233f' }, '.Input--invalid': { borderColor: '#b4471f' },
+            '.Label': { fontWeight: '700', fontSize: '14px', color: '#14233f', marginBottom: '6px' },
+            '.AccordionItem': { border: '1.5px solid #a59d86', boxShadow: 'none', borderRadius: '6px', padding: '16px 18px', backgroundColor: '#fff' },
+            '.AccordionItem--selected': { borderColor: '#14233f', backgroundColor: '#fbf9f3' }, '.AccordionItemHeader': { fontWeight: '700' },
+            '.RadioIconOuter--checked': { stroke: '#14233f' }, '.RadioIconInner--checked': { fill: '#14233f' } } } } };
         var init = stripe.initCheckoutElementsSdk || stripe.initCheckout;
         return Promise.resolve(init.call(stripe, opts)).then(function (checkout) {
           if (token !== cur) return;
@@ -615,10 +560,10 @@
   function cookieBanner() {
     if (D.getElementById('sk-cookie')) return;
     var b = D.createElement('div'); b.id = 'sk-cookie'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Evästeet');
-    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:380px;margin:0;background:#fff;color:#1d2620;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 18px;font:13.5px/1.5 Sofia Sans,sans-serif';
-    b.innerHTML = '<b style="font-size:16px">Evästeet</b><p style="margin:6px 0 14px">Käytämme välttämättömien evästeiden lisäksi Google Ads -evästeitä mainonnan tehokkuuden mittaamiseen. Voit hyväksyä ne tai jatkaa vain välttämättömillä. <a href="/tietosuojaseloste.html" style="color:#1f3d31">Lue lisää</a></p>' +
+    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:380px;margin:0;background:#fff;color:#1d2620;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 18px;font:13.5px/1.5 Inter,sans-serif';
+    b.innerHTML = '<b style="font-size:16px">Evästeet</b><p style="margin:6px 0 14px">Käytämme välttämättömien evästeiden lisäksi Google Ads -evästeitä mainonnan tehokkuuden mittaamiseen. Voit hyväksyä ne tai jatkaa vain välttämättömillä. <a href="/tietosuojaseloste.html" style="color:#14233f">Lue lisää</a></p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button data-c="no" style="padding:10px 16px;border-radius:6px;border:1px solid #cfd5d0;background:#fff;color:#1d2620;font-weight:600;cursor:pointer">Vain välttämättömät</button>' +
-      '<button data-c="yes" style="padding:10px 18px;border-radius:6px;border:0;background:#1f3d31;color:#fff;font-weight:700;cursor:pointer">Hyväksy kaikki</button></div>';
+      '<button data-c="yes" style="padding:10px 18px;border-radius:6px;border:0;background:#14233f;color:#fff;font-weight:700;cursor:pointer">Hyväksy kaikki</button></div>';
     D.body.appendChild(b);
     b.addEventListener('click', function (e) { var c = e.target.getAttribute && e.target.getAttribute('data-c'); if (c) consent(c === 'yes'); });
   }
@@ -645,10 +590,10 @@
   (function () {
     var foot = D.querySelector('footer.foot .fcols'); if (!foot || D.getElementById('sk-news')) return;
     var w = D.createElement('div'); w.id = 'sk-news';
-    w.style.cssText = 'grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.15);padding-top:22px;margin-top:8px';
-    w.innerHTML = '<div><b style="font-size:17px">Tilaa uutiskirje</b><div style="opacity:.75;font-size:14px">Uutuudet, kampanjat ja saunavinkit ensimmäisenä.</div></div>' +
-      '<form style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" required placeholder="Sähköpostiosoite" aria-label="Sähköpostiosoite" style="padding:11px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:inherit;min-width:240px">' +
-      '<button style="padding:11px 18px;border-radius:6px;border:0;background:#c43f18;color:#fff;font-weight:700;cursor:pointer">Tilaa</button></form>';
+    w.style.cssText = 'grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e4dcc6;padding-top:22px;margin-top:8px';
+    w.innerHTML = '<div><b style="font-size:17px">Tilaa uutiskirje</b><div style="opacity:.75;font-size:14px">Uutuudet, kampanjat ja keittiövinkit ensimmäisenä.</div></div>' +
+      '<form style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" required placeholder="Sähköpostiosoite" aria-label="Sähköpostiosoite" style="padding:11px 14px;border-radius:6px;border:1px solid #a59d86;background:#fff;color:inherit;min-width:240px">' +
+      '<button style="padding:11px 18px;border-radius:6px;border:0;background:#14233f;color:#fff;font-weight:700;cursor:pointer">Tilaa</button></form>';
     foot.appendChild(w);
     var fm = w.querySelector('form');
     fm.addEventListener('submit', function (e) {

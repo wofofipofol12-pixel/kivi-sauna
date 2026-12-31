@@ -142,14 +142,14 @@ async function healthChecks() {
   else {
     const live = /^(sk|rk)_live_/.test(act.secret);
     add('stripe_live', 'Payments', 'Stripe takes real payments (live key)', live ? 'ok' : 'bad', live ? `${act.label} uses a live key.` : `${act.label} uses a TEST key: real customers cannot pay.`, '#stripe');
-    add('stripe_pk', 'Payments', 'Payment form on our own page', act.publishable ? 'ok' : 'warn', act.publishable ? 'Publishable key saved: customers pay on saunakeskus.com.' : 'No publishable key: customers are sent to Stripe’s own page.', '#stripe');
+    add('stripe_pk', 'Payments', 'Payment form on our own page', act.publishable ? 'ok' : 'warn', act.publishable ? 'Publishable key saved: customers pay on your own site.' : 'No publishable key: customers are sent to Stripe’s own page.', '#stripe');
     const [account, hooks, dom] = await Promise.all([safe(stripe('account', { key: act.secret })), safe(stripe('webhook_endpoints', { params: { limit: 100 }, key: act.secret })),
       safe(stripe('payment_method_domains', { params: { domain_name: new URL(SITE).hostname, limit: 5 }, key: act.secret }))]);
     if (account.error) add('stripe_account', 'Payments', 'Stripe account can be read', 'bad', account.error, '#stripe');
     else {
       const name = account.settings?.dashboard?.display_name || account.business_profile?.name || '';
       const desc = account.settings?.payments?.statement_descriptor || '';
-      const ours = s => /sauna/i.test(s || '');
+      const ours = s => (s || '').toLowerCase().includes(STORE.name.toLowerCase());
       add('stripe_name', 'Trust', 'Customers see your store name at payment', ours(name) && (!desc || ours(desc)) ? 'ok' : 'bad',
         `Stripe shows the business as “${name || '—'}”${desc ? ` and card statements say “${desc}”` : ''}. ${ours(name) ? '' : 'A different name at payment looks like a scam. Change it in Stripe › Settings › Business › Public details.'}`, '#stripe');
       const due = [...(account.requirements?.currently_due || []), ...(account.requirements?.past_due || [])];
@@ -165,11 +165,11 @@ async function healthChecks() {
     add('stripe_wallet', 'Payments', 'Apple Pay / Google Pay domain', !dom.error && (dom.data || [])[0]?.enabled ? 'ok' : 'warn', !dom.error && (dom.data || [])[0] ? 'Domain registered in Stripe.' : 'Domain not registered: Apple Pay can’t show.', '#stripe');
   }
   const [o] = await q(`SELECT count(*) FILTER (WHERE livemode AND paid)::int AS live, max(created_at) FILTER (WHERE livemode AND paid) AS last FROM orders`);
-  add('first_order', 'Payments', 'A real paid order has gone through', o.live ? 'ok' : 'warn', o.live ? `${o.live} real paid order${o.live === 1 ? '' : 's'}, last ${new Date(o.last).toISOString().slice(0, 10)}.` : 'No real paid order yet. Buy something cheap yourself (e.g. a sauna scent), check the email and this panel, then refund it here.', '#orders');
+  add('first_order', 'Payments', 'A real paid order has gone through', o.live ? 'ok' : 'warn', o.live ? `${o.live} real paid order${o.live === 1 ? '' : 's'}, last ${new Date(o.last).toISOString().slice(0, 10)}.` : 'No real paid order yet. Buy something cheap yourself (e.g. a frying pan), check the email and this panel, then refund it here.', '#orders');
   const b = await business();
   add('biz_name', 'Trust', 'Company name on the site', b.legal ? 'ok' : 'bad', b.legal ? b.legal : 'Finnish buyers look for the company name (Oy / Tmi). Without it the shop looks fake.', '#settings');
   add('biz_ytunnus', 'Trust', 'Y-tunnus on the site', b.ytunnus && ytunnusOk(b.ytunnus) ? 'ok' : 'bad', b.ytunnus ? (ytunnusOk(b.ytunnus) ? b.ytunnus : `${b.ytunnus} is not a valid Y-tunnus.`) : 'Missing. Finnish consumer advice tells buyers to check the Y-tunnus before paying.', '#settings');
-  add('biz_phone', 'Trust', 'Phone number on the site', b.phone ? 'ok' : 'warn', b.phone || 'Missing. Big purchases (saunas, hot tubs) are rarely made without a number to call.', '#settings');
+  add('biz_phone', 'Trust', 'Phone number on the site', b.phone ? 'ok' : 'warn', b.phone || 'Missing. Big purchases (ovens, fridges) are rarely made without a number to call.', '#settings');
   add('biz_show', 'Trust', 'Company details shown in the footer', b.show && (b.legal || b.ytunnus) ? 'ok' : 'warn', b.show ? (b.legal || b.ytunnus ? 'Shown on every page, on the contact page and at checkout.' : 'Nothing to show yet.') : 'Hidden by you.', '#settings');
   const cfg = await notifyConfig();
   add('email', 'Customers', 'Order emails are sent', cfg.resend ? (cfg.resend.domain_status === 'verified' ? 'ok' : 'warn') : 'bad', cfg.resend ? `From ${cfg.resend.from_email}, domain ${cfg.resend.domain_status || 'not checked'}.` : 'Resend is not connected: customers get no order confirmation.', '#notify');
@@ -695,7 +695,7 @@ const ACTIONS = {
   async telegram_test({ kind }) {
     const samples = {
       order: () => orderAlert({ id: 0, total_cents: 128990, livemode: false, paid: true, stripe_account: 'Stripe 1', shipping_cents: 0, source: 'google_ads',
-        items: [{ qty: 1, name: 'Harvia Cilindro PC70E sähkökiuas', total_cents: 119000 }, { qty: 2, name: 'Saunakiulu ja kauha', total_cents: 9990 }],
+        items: [{ qty: 1, name: 'Espressokone kahvimyllyllä', total_cents: 119000 }, { qty: 2, name: 'Paistinpannu 28 cm', total_cents: 9990 }],
         name: 'Matti Meikäläinen', email: 'matti@example.fi', phone: '+358 40 123 4567', shipping: { name: 'Matti Meikäläinen', address: { line1: 'Mannerheimintie 1', postal_code: '00100', city: 'Helsinki', country: 'FI' } } }),
     };
     const text = (samples[kind] ? '🧪 <i>Sample alert</i>\n\n' + samples[kind]() : `🔔 <b>Test alert</b> from the ${tgEsc(STORE.name)} admin panel.\nIf you see this, alerts work.`);
