@@ -75,14 +75,14 @@ if(bb){(function(){
   function lab(){go.textContent=early()?'Valitse varusteet':'Lisää ostoskoriin'}if(cfg){lab();addEventListener('scroll',lab,{passive:true})}
   go.addEventListener('click',function(){if(early())cfg.scrollIntoView({behavior:'smooth'});else bb.click()});B.appendChild(bar);B.classList.add('has-buy');
   function place(){var q=bb.getBoundingClientRect(),on=q.bottom<0||q.top>innerHeight&&innerWidth<1000;bar.classList.toggle('on',on);bar.inert=!on;bar.setAttribute('aria-hidden',!on)}place();addEventListener('scroll',place,{passive:true});addEventListener('resize',place)})()}
-/* ---- product cards (search results, catalogue grid, heater calculator share this) ---- */
+/* ---- product cards (search results, catalogue grid, home page share this) ---- */
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 SK.card=function(p,cls){
   var a=el('a','pcard'+(cls?' '+cls:''));a.href=R+'tuote/'+encodeURIComponent(p.h)+'.html';if(p.g)a.dataset.alt=p.g;
   var f=el('div','ph'+(p.x?' photo':'')),im=el('img');im.loading='lazy';im.src=R+'img/p/'+encodeURIComponent(p.h)+'/1.webp';im.alt=p.n;im.width=400;im.height=400;f.appendChild(im);
-  if(!p.a)f.appendChild(el('span','tag no','Tilapäisesti loppu'));
+  
   a.appendChild(f);a.appendChild(el('p','pb',p.b));a.appendChild(el('h3',null,SK.name(p)));if(p.t)a.appendChild(el('p','pf',p.t));
-  var pr=el('p','pp');if(p.f)pr.appendChild(el('small',null,'alkaen '));pr.appendChild(document.createTextNode(fmt(p.p)));a.appendChild(pr);if(p.i)a.appendChild(el('p','pi','Sis. asennuksen ja 10 vuoden takuun'));return a};
+  var pr=el('p','pp');if(p.f)pr.appendChild(el('small',null,'alkaen '));pr.appendChild(document.createTextNode(fmt(p.p)));a.appendChild(pr);a.appendChild(el('p','ps'+(p.a?'':' no'),p.a?'Varastossa':'Tilapäisesti loppu'));return a};
 /* the brand has its own line on a card, so the name does not repeat it */
 SK.name=function(p){var n=p.n,b=p.b||'';if(b&&n.toLowerCase().indexOf(b.toLowerCase()+' ')===0){n=n.slice(b.length+1);n=n.charAt(0).toUpperCase()+n.slice(1)}return n};
 var prodP;SK.products=function(){return prodP||(prodP=fetch(R+'products.json').then(function(r){return r.json()}))};
@@ -95,10 +95,9 @@ addEventListener('pageshow',function(){document.querySelectorAll('.pcard .ph').f
 document.querySelectorAll('[data-rail]').forEach(function(x){var r=x.closest('section').querySelector('.rail');x.addEventListener('click',function(){r.scrollBy({left:x.dataset.rail*r.clientWidth*.7,behavior:'smooth'})});
   function st(){x.disabled=+x.dataset.rail<0?r.scrollLeft<8:r.scrollLeft+r.clientWidth>r.scrollWidth-8}r.addEventListener('scroll',st,{passive:true});st();if(window.ResizeObserver)new ResizeObserver(st).observe(r)});
 // search: Finnish word forms, compounds and intent ranking
-var HEADS=['kiuas','sauna','allas','amme','tynnyri','tuoksu','pyyhe','kivet','takki','hattu','kiulu','kauha','tuoli','peitto','tyyny','lakana','mittari','kello','valaisin','ohjauskeskus'];
-var ALIAS={kiuas:['kiuas','kiuka'],kiukaat:['kiuas','kiuka'],kiukaan:['kiuas','kiuka'],kiuasta:['kiuas','kiuka'],kiukaita:['kiuas','kiuka'],allas:['allas','alta'],altaat:['allas','alta'],poreallas:['poreal'],porealtaat:['poreal'],pyyhe:['pyyhe','pyyhk'],pyyhkeet:['pyyhe','pyyhk'],kivet:['kivet','kiviä'],kiuaskivet:['kiuaskiv']};
-var HEAT=['Sähkökiukaat','Puukiukaat','BIO-saunan kiukaat'];
-var INTENT=[[['kiuas','kiuka'],HEAT],[['sauna'],['Ulkosaunat','Sisäsaunat']],[['poreal','tynnyri'],['DROP-ympärivuotiset porealtaat','VESI-kylpytynnyrit']],[['allas','alta'],['Maanpäälliset ja puoliupotettavat altaat','Maanpäälliset minialtaat','DROP-ympärivuotiset porealtaat']],[['kiuaskiv'],['Kiuaskivet ja kiuastarvikkeet']]];
+var HEADS=['kone','uuni','keitin','kaappi','imuri','sekoitin','paahdin','puristin','pannu','kattila','mylly','taso','tuuletin','grilli','veitsi','hana'];
+var ALIAS={keitin:['keitin','keittim'],keittimet:['keitin','keittim'],kaappi:['kaappi','kaapi','kaapp'],kaapit:['kaappi','kaapi','kaapp'],sekoitin:['sekoitin','sekoittim'],sekoittimet:['sekoitin','sekoittim'],paahdin:['paahdin','paahtim'],puristin:['puristin','puristim'],tuuletin:['tuuletin','tuulettim'],kone:['kone'],koneet:['kone'],uuni:['uuni'],uunit:['uuni'],imuri:['imuri'],imurit:['imuri'],pannu:['pannu'],pannut:['pannu'],
+airfryer:['airfryer','ilmafrit'],ilmafritteerauskeitin:['airfryer','ilmafrit'],espressokeitin:['espresso'],kahvinkeitin:['kahvi'],kahvikone:['kahvi','espresso'],leivänpaahdin:['leivänpaah'],mikro:['mikro'],jääkaappi:['jääkaap'],pakastin:['pakastin','pakastim']};
 function tok(t){
   var o={t:t,a:ALIAS[t]||(t.length>5?[t,t.slice(0,t.length-2)]:[t]),pre:null,head:null};
   if(!ALIAS[t])for(var i=0;i<HEADS.length;i++){var h=HEADS[i],j=t.indexOf(h);if(j>2&&t.length-j-h.length<=3){o.pre=t.slice(0,j);o.head=ALIAS[h]||[h];break}}
@@ -111,11 +110,10 @@ function score(p,toks){
     var o=toks[i],best=0,keys=o.a.slice();
     o.a.forEach(function(x){best=Math.max(best,wscore(name,x)||(hay.indexOf(x)>=0?2:0))});
     if(o.head){var hb=0;o.head.forEach(function(x){hb=Math.max(hb,wscore(name,x)||(hay.indexOf(x)>=0?2:0))});
-      if(hb&&hay.indexOf(o.pre)>=0)best=Math.max(best,hb+2);else if(hb&&o.pre==='sauna')best=Math.max(best,hb);keys=keys.concat(o.head)}
-    if(!best)return 0;sc+=best;
-    INTENT.forEach(function(it){if(it[0].some(function(k){return keys.indexOf(k)>=0}))if(it[1].indexOf(p.s)>=0)sc+=6})}
+      if(hb&&hay.indexOf(o.pre)>=0)best=Math.max(best,hb+2);keys=keys.concat(o.head)}
+    if(!best)return 0;sc+=best;}
   return sc}
-SK.search=function(P,q){var t=qtoks(q),kw=(q.match(/\d+(?:[.,]\d+)?/g)||[]).map(function(x){return parseFloat(x.replace(',','.'))});if(!t.length)return P.slice();return P.map(function(p){var s=score(p,t);return[s&&p.kw&&kw.some(function(k){return p.kw.indexOf(k)>=0})?s+12:s,p]}).filter(function(x){return x[0]>0}).sort(function(x,y){return(y[0]-x[0])||(y[1].a-x[1].a)}).map(function(x){return x[1]})};
+SK.search=function(P,q){var t=qtoks(q);if(!t.length)return P.slice();return P.map(function(p){return[score(p,t),p]}).filter(function(x){return x[0]>0}).sort(function(x,y){return(y[0]-x[0])||(y[1].a-x[1].a)}).map(function(x){return x[1]})};
 /* ---- instant search ---- */
 var fd=document.getElementById('find'),fq=document.getElementById('findq'),fr=document.getElementById('findres');
 if(fd&&fd.showModal){

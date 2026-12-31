@@ -19,12 +19,12 @@ a{color:${C.green}}</style></head>
 <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px">
 <tr><td align="center" style="padding:0 0 14px;${F};font-size:12px;color:${C.muted};letter-spacing:.2px">Ilmainen toimitus Manner-Suomeen &nbsp;·&nbsp; 14 päivän palautusoikeus &nbsp;·&nbsp; Suomalainen verkkokauppa</td></tr>
 <tr><td style="background:#ffffff;border-radius:16px 16px 0 0;border-bottom:1px solid ${C.line}" align="center" class="px">
-  <a href="${SITE}" style="display:block;padding:26px 0 22px;text-decoration:none"><img src="${SITE}/img/email/logo.png" width="180" height="54" alt="Saunakeskus" style="display:block;border:0;width:180px;height:auto;margin:0 auto;${F};font-size:24px;color:${C.ink}"></a>
+  <a href="${SITE}" style="display:block;padding:26px 0 22px;text-decoration:none"><img src="${SITE}/img/email/logo.png" width="180" height="54" alt="${esc(STORE.name)}" style="display:block;border:0;width:180px;height:auto;margin:0 auto;${F};font-size:24px;color:${C.ink}"></a>
 </td></tr>
 <tr><td style="background:#ffffff;padding:36px 40px 8px;${F};color:${C.ink};font-size:15px;line-height:1.65" class="px">${body}</td></tr>
 ${help()}
 <tr><td style="background:${C.green};border-radius:0 0 16px 16px;padding:30px 40px 28px;${F};color:#cfd8d2;font-size:12px;line-height:1.7" class="px" align="center">
-  <a href="${SITE}" style="text-decoration:none"><img src="${SITE}/img/email/logo-white.png" width="140" height="42" alt="Saunakeskus" style="display:block;border:0;width:140px;height:auto;margin:0 auto 16px;color:#fff;${F};font-size:18px"></a>
+  <a href="${SITE}" style="text-decoration:none"><img src="${SITE}/img/email/logo-white.png" width="140" height="42" alt="${esc(STORE.name)}" style="display:block;border:0;width:140px;height:auto;margin:0 auto 16px;color:#fff;${F};font-size:18px"></a>
   <p style="margin:0 0 12px">${[['Tuotteet', '/tuotteet.html'], ['Toimitus ja palautukset', STORE.returns_path || '/toimitus-ja-palautusehdot.html'], ['Takuu', '/takuu.html'], ['Ota yhteyttä', '/ota-yhteytta.html']]
     .map(([t, h]) => `<a href="${SITE}${h}" style="color:#ffffff;text-decoration:none;font-weight:600">${t}</a>`).join('&nbsp;&nbsp;·&nbsp;&nbsp;')}</p>
   <p style="margin:0">${esc(STORE.name)} · ${esc(STORE.address || '')}<br><a href="mailto:${esc(STORE.email)}" style="color:#cfd8d2">${esc(STORE.email)}</a> · ma–pe 9–17</p>
@@ -73,7 +73,7 @@ function items(list, { prices = true } = {}) {
       <td valign="top" style="padding:14px 10px;border-bottom:1px solid ${C.line};${F};font-size:14px;line-height:1.45">
         <a href="${esc(href)}" style="color:${C.ink};text-decoration:none;font-weight:600">${esc(i.name)}</a>
         <div style="color:${C.muted};font-size:13px;margin-top:3px">Määrä: ${i.qty || 1}${prices && i.qty > 1 ? ` · ${money(unit)} / kpl` : ''}</div>
-        ${p?.install ? `<div style="margin-top:6px;font-size:12px;color:${C.green};font-weight:600">&#10003; Asennus ja 10 vuoden takuu</div>` : ''}</td>
+        ${p?.install ? `<div style="margin-top:6px;font-size:12px;color:${C.green};font-weight:600">&#10003; Asennus sisältyy</div>` : ''}</td>
       ${prices ? `<td valign="top" align="right" style="padding:14px 0;border-bottom:1px solid ${C.line};${F};font-size:14px;font-weight:600;white-space:nowrap">${money(total)}</td>` : ''}</tr>`;
   }).join('')}</table>`;
 }
@@ -115,7 +115,7 @@ function trackUrl(carrier, no) {
   return `https://www.google.com/search?q=${encodeURIComponent(`${carrier || ''} ${no || ''} seuranta`)}`;
 }
 const hasInstall = o => (o.items || []).some(i => BY_SKU.get(String(i.sku || "").split("~")[0])?.install);
-const installNote = `<b>Asennus sisältyy.</b> Asentajamme ottaa sinuun yhteyttä ja sopii asennusajan. Tuotteella on myös meidän 10 vuoden takuumme (${link(SITE + '/takuu.html', 'lue lisää')}).`;
+const installNote = `<b>Asennus sisältyy.</b> Asentajamme ottaa sinuun yhteyttä ja sopii asennusajan.`;
 
 // ---------- templates ----------
 export function renderEmail(kind, d) {
@@ -166,15 +166,15 @@ export function renderEmail(kind, d) {
       section('Perutut tuotteet') + items(o.items) +
       p(`Peruitko vahingossa tai haluatko tilata uudelleen? Vastaa tähän viestiin, niin autamme.`, 'margin-top:22px') +
       button(SITE + '/tuotteet.html', 'Takaisin kauppaan', C.green) }) };
-    case 'contact': return { subject: 'Saimme viestisi – Saunakeskus', html: layout({ title: 'Viesti vastaanotettu', preheader: 'Kiitos viestistäsi! Vastaamme arkisin 24 tunnin kuluessa.', body:
+    case 'contact': return { subject: `Saimme viestisi – ${STORE.name}`, html: layout({ title: 'Viesti vastaanotettu', preheader: 'Kiitos viestistäsi! Vastaamme arkisin 24 tunnin kuluessa.', body:
       eyebrow('Asiakaspalvelu') + h1('Kiitos viestistäsi!') +
       p(`${hi(d.name)} saimme viestisi ja asiantuntijamme vastaa sinulle <b>arkisin 24 tunnin kuluessa</b> (ma–pe klo 9–17).`, `color:${C.muted}`) +
       section('Viestisi') + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:${C.soft};border-radius:12px;padding:18px 20px;${F};font-size:14px;line-height:1.6;color:#3b443e;font-style:italic">${esc(d.message || '').replace(/\n/g, '<br>')}</td></tr></table>` +
-      section('Sillä välin') + steps([`Katso ${link(SITE + (STORE.returns_path || '/toimitus-ja-palautusehdot.html'), 'toimitus- ja palautusehdot')}.`, `Tutustu ${link(SITE + '/takuu.html', '10 vuoden takuuseemme')} saunoille ja kiukaille.`, `Selaa ${link(SITE + '/tuotteet.html', 'koko valikoimaa')}.`]) }) };
-    case 'welcome': return { subject: 'Tervetuloa Saunakeskukseen! 🔥', html: layout({ title: 'Tervetuloa', preheader: 'Kiitos, että liityit! Saat ensimmäisenä tiedon uutuuksista ja tarjouksista.', footerNote: `Saat tämän viestin, koska tilasit uutiskirjeemme. <a href="${esc(d.unsub || SITE)}" style="color:#ffffff">Peru tilaus</a>`, body:
-      eyebrow('Uutiskirje') + h1('Tervetuloa löylyihin!') +
-      p('Kiitos, että liityit Saunakeskuksen uutiskirjeeseen. Saat meiltä ensimmäisenä tiedon uutuuksista, kampanjoista ja parhaat saunavinkit suoraan sähköpostiisi.', `color:${C.muted}`) +
-      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 4px"><tr>${[['🚚', 'Ilmainen toimitus', 'Manner-Suomeen'], ['🛠️', 'Asennus', 'saunoille ja kiukaille'], ['🛡️', '10 vuoden takuu', 'isoille tuotteille']].map(([ic, t, s]) =>
+      section('Sillä välin') + steps([`Katso ${link(SITE + (STORE.returns_path || '/toimitus-ja-palautusehdot.html'), 'toimitus- ja palautusehdot')}.`, `Lue ${link(SITE + '/takuu.html', 'takuusta ja virhevastuusta')}.`, `Selaa ${link(SITE + '/tuotteet.html', 'koko valikoimaa')}.`]) }) };
+    case 'welcome': return { subject: `Tervetuloa! – ${STORE.name}`, html: layout({ title: 'Tervetuloa', preheader: 'Kiitos, että liityit! Saat ensimmäisenä tiedon uutuuksista ja tarjouksista.', footerNote: `Saat tämän viestin, koska tilasit uutiskirjeemme. <a href="${esc(d.unsub || SITE)}" style="color:#ffffff">Peru tilaus</a>`, body:
+      eyebrow('Uutiskirje') + h1('Tervetuloa!') +
+      p(`Kiitos, että liityit uutiskirjeemme tilaajaksi (${esc(STORE.name)}). Saat meiltä ensimmäisenä tiedon uutuuksista, kampanjoista ja parhaat keittiövinkit suoraan sähköpostiisi.`, `color:${C.muted}`) +
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 4px"><tr>${[['🚚', 'Ilmainen toimitus', 'Manner-Suomeen'], ['↩️', '14 vrk palautus', 'kuluttajansuojalain mukaan'], ['🔒', 'Turvallinen maksu', 'salattu kassa']].map(([ic, t, s]) =>
         `<td class="wc" width="33%" align="center" valign="top" style="padding:18px 8px;background:${C.soft};border-radius:12px;${F}"><div style="font-size:24px">${ic}</div><div style="font-size:14px;font-weight:700;margin-top:6px">${t}</div><div style="font-size:12px;color:${C.muted}">${s}</div></td>`).join('<td width="10" class="hide-m"></td>')}</tr></table>` +
       button(SITE + '/tuotteet.html', 'Tutustu valikoimaan') }) };
     case 'reminder': return { subject: 'Ostoskorisi odottaa sinua', html: layout({ title: 'Ostoskorisi odottaa', preheader: 'Tuotteesi ovat vielä tallessa. Jatka tilausta siitä, mihin jäit.', footerNote: `Lähetämme tämän muistutuksen vain kerran. <a href="${esc(d.stop || SITE)}" style="color:#ffffff">Älä lähetä muistutuksia</a>`, body:
@@ -197,5 +197,5 @@ export function sampleData() {
   const order = { id: 1, name: 'Matti Meikäläinen', email: 'matti@example.com', phone: '+358 40 123 4567', items: lines, paid: true, created_at: new Date().toISOString(),
     subtotal_cents: total, tax_cents: Math.round(total - total / 1.255), total_cents: total, shipping_cents: 0, tracking_carrier: 'Posti', tracking_number: 'JJFI64000012345678',
     shipping: { name: 'Matti Meikäläinen', address: { line1: 'Esimerkkikatu 1 A 2', postal_code: '00100', city: 'Helsinki', country: 'FI' } } };
-  return { order, name: 'Matti Meikäläinen', message: 'Hei! Onko tämä kiuas saatavilla ensi viikolla, ja sisältyykö asennus hintaan?', items: lines, link: SITE + '/ostoskori.html', stop: SITE, unsub: SITE };
+  return { order, name: 'Matti Meikäläinen', message: 'Hei! Onko tämä uuni saatavilla ensi viikolla?', items: lines, link: SITE + '/ostoskori.html', stop: SITE, unsub: SITE };
 }

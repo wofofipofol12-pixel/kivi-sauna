@@ -1,0 +1,8 @@
+[
+  {"n":"Kahvi","d":"Espressokoneet, kahvinkeittimet ja kahvimyllyt.","tone":"green","s":["Espresso- ja kahvikoneet","Kahvimyllyt"]},
+  {"n":"Ruoanlaitto","d":"Uunit, keittotasot, airfryerit, pizzauunit ja keittoastiat.","tone":"sand","s":["Uunit ja liedet","Keittotasot","Liesituulettimet","Mikroaaltouunit","Airfryerit","Monitoimikeittimet ja grillit","Pizzauunit","Pannut ja kattilat"]},
+  {"n":"Ruoan valmistelu","d":"Yleiskoneet, tehosekoittimet, vedenkeittimet ja keittiön pienkoneet.","tone":"blue","s":["Yleiskoneet","Monitoimikoneet","Tehosekoittimet","Mehupuristimet","Vedenkeittimet ja leivänpaahtimet","Jäätelö- ja juomakoneet","Veitset ja aterimet","Astiat","Keittiötarvikkeet"]},
+  {"n":"Kylmälaitteet","d":"Jääkaapit, pakastimet ja viinikaapit.","tone":"gold","s":["Jääkaapit ja pakastimet","Viinikaapit"]},
+  {"n":"Siivous ja pyykki","d":"Astianpesukoneet, pyykinpesu, imurit ja robotti-imurit.","tone":"sand","s":["Astianpesukoneet","Pyykinpesu ja kuivaus","Silitys ja höyrypesu","Robotti-imurit","Imurit ja lattianpesurit","Ikkunanpesurit"]},
+  {"n":"Koti ja puutarha","d":"Ilmanpuhdistimet, hanat, jäteastiat ja ulkokeittiö.","tone":"green","s":["Ilmanpuhdistus","Hanat","Jäteastiat","Puutarha ja ulkotilat"]}
+]

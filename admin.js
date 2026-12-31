@@ -683,7 +683,7 @@
         d.depts.map(function (dp) { var v = s.cats && s.cats[dp] !== undefined ? s.cats[dp] : ''; return '<tr><td>' + esc(dp) + '</td><td class="num"><input class="in" style="width:150px;text-align:right" data-dept="' + esc(dp) + '" type="number" min="0" max="90" step="1" placeholder="main" value="' + esc(v) + '"></td></tr>'; }).join('') +
         '</tbody></table></div>' +
         '<label class="switch"><input type="checkbox" name="strike"' + (s.strike ? ' checked' : '') + '><i></i>Show the regular price crossed out</label>' +
-        '<label class="switch"><input type="checkbox" name="theme"' + (s.theme === 'christmas' ? ' checked' : '') + '><i></i>Christmas look on the site (banner, countdown, snow)</label>' +
+        '<label class="switch"><input type="checkbox" name="theme"' + (s.theme === 'christmas' ? ' checked' : '') + '><i></i>Christmas look on the site (banner, countdown)</label>' +
         '<div class="tools"><button class="btn pri" id="ssave">Save</button>' + (s.enabled ? '<button class="btn danger" type="button" id="sstop">Stop sale</button>' : '') + '</div></form>');
       return h;
     },
@@ -760,7 +760,7 @@
   function tgPanel(d) {
     var t = d.telegram, edit = !t || state.ui.tgEdit;
     var steps = '<ol class="steps">' +
-      '<li><b>Create the bot.</b> In Telegram open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>, send <span class="mono">/newbot</span>, give it a name (for example "Saunakeskus alerts") and copy the token it sends you.</li>' +
+      '<li><b>Create the bot.</b> In Telegram open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>, send <span class="mono">/newbot</span>, give it a name (for example "Kokkiva alerts") and copy the token it sends you.</li>' +
       '<li><b>Paste the token below</b> and click <b>Find my group</b>.</li>' +
       '<li><b>Add the bot to your group:</b> group › Add members › search the bot\'s name. Then send <span class="mono">/start</span> in the group.</li>' +
       '<li>Click <b>Find my group</b> again, pick the group and click <b>Connect</b>. A welcome message arrives in the group.</li></ol>';
@@ -941,7 +941,7 @@
           '<p class="hint" style="margin-top:10px">Each Stripe account registers the domain once.</p>');
       }
       var act0 = d.accounts.filter(function (a) { return a.active; })[0], PM = d.pay_methods_all || {}, on = d.pay_methods || [];
-      h += panel('Checkout on saunakeskus.com', 'Customers pay on your own cart page (Stripe Payment Element, styled like the store). Only methods used in Finland.',
+      h += panel('Checkout on your site', 'Customers pay on your own cart page (Stripe Payment Element, styled like the store). Only methods used in Finland.',
         act0 && act0.publishable ? badge('On your site', 'ok') : badge('Stripe page', 'warn'),
         (act0 && !act0.publishable ? '<p class="note" style="margin-top:0">The active account has no publishable key, so customers are sent to the Stripe payment page. Click <b>Add publishable key</b> on the account to pay on your own page.</p>' : '') +
         '<form class="form" id="pmf">' + Object.keys(PM).map(function (m) {
@@ -985,7 +985,7 @@
     render: function (d) {
       var s = d.store, c = d.connections, r = d.restock, yes = function (b, t) { return b ? badge(t || 'Connected', 'ok') : badge('Not set'); };
       var b = d.business || {}, h = panel('Business details', 'Shown in the footer of every page, on the contact page, at checkout and on receipts. Finnish buyers check these before paying.', b.legal && b.ytunnus ? badge('On the site', 'ok') : badge('Missing', 'warn'),
-        '<form class="form bizf" id="bf"><div class="g2"><label>Company name<input class="in" name="legal" placeholder="Saunakeskus Oy" value="' + esc(b.legal) + '"></label><label>Y-tunnus<input class="in" name="ytunnus" placeholder="1234567-8" value="' + esc(b.ytunnus) + '"><small id="yt"></small></label>' +
+        '<form class="form bizf" id="bf"><div class="g2"><label>Company name<input class="in" name="legal" placeholder="Yritys Oy" value="' + esc(b.legal) + '"></label><label>Y-tunnus<input class="in" name="ytunnus" placeholder="1234567-8" value="' + esc(b.ytunnus) + '"><small id="yt"></small></label>' +
         '<label>Phone<input class="in" name="phone" placeholder="+358 40 123 4567" value="' + esc(b.phone) + '"></label><label>Address<input class="in" name="address" value="' + esc(b.address) + '"></label></div>' +
         '<label class="switch"><input type="checkbox" name="show"' + (b.show !== false ? ' checked' : '') + '><i></i>Show on the site</label><div class="tools"><button class="btn pri">Save</button></div></form>');
       h += '<div class="cards">' + panel('Store', 'Read-only', '', '<div class="kv"><div>Name</div><div>' + esc(s.name) + '</div><div>Email</div><div>' + esc(s.email) + '</div><div>Phone</div><div>' + esc(s.phone || '—') + '</div><div>Address</div><div>' + esc(s.address) + '</div>' +
